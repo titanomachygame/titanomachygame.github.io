@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Factions &amp; 48 Gods — Titanomachy Wiki</title>
-  <meta name="description" content="Guide to the 4 Factions and 48 playable Patrons in Titanomachy: War of the Gods — Olympians, Titans, Gaia, and Prometheus.">
+  <meta name="description" content="Complete interactive database of all 4 Factions and 48 playable Patrons in Titanomachy: War of the Gods — filter by faction, AI Battle Style, and unique powers.">
   <link rel="canonical" href="https://titanomachygame.github.io/factions.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -16,37 +16,44 @@
     <main class="content">
       <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>Factions &amp; 48 Gods</span></nav>
       <h1 class="page-title">Factions &amp; 48 Gods</h1>
-      <p class="page-lead">Every match begins by selecting one of <strong>48 playable Patrons</strong> across four symmetric factions. All 48 gods are unlocked from the start, fully voiced, and paired with hand-painted win/loss portraits.</p>
+      <p class="page-lead">Every match begins by selecting one of <strong>48 playable Patrons</strong> across four symmetric factions. All 48 gods are unlocked from the start, fully voiced, and paired with hand-painted portraits and unique powers.</p>
 
       <h2>The Four Pantheons</h2>
-      <div class="faction-grid">
-        <div class="faction-card olympus">
-          <h3>⚡ The Olympians (12 Gods)</h3>
-          <div class="faction-meta">Home: Mount Olympus · Monster: Boreas Wyrm (Thrace)</div>
-          <p>Thunder, sky dominion, and Aether mastery. Strong mid-game scaling through Aether-rich realms and decisive strikes.</p>
+      <div class="faction-grid" id="factions-grid">
+        <div class="faction-card olympus"><h3>The Olympians</h3><p>Loading faction passives…</p></div>
+      </div>
+
+      <h2>All 48 Playable Patrons</h2>
+      <div class="roster-controls" aria-label="Filter patrons">
+        <div class="filter-row" id="fac-filters">
+          <span class="filter-label">Faction</span>
+          <button class="f-pill active" data-fac="all" type="button">All (48)</button>
+          <button class="f-pill" data-fac="olympus" type="button">⚡ Olympians (12)</button>
+          <button class="f-pill" data-fac="titans" type="button">🔥 Titans (12)</button>
+          <button class="f-pill" data-fac="gaia" type="button">🌿 Gaia (12)</button>
+          <button class="f-pill" data-fac="prometheus" type="button">🔮 Prometheus (12)</button>
         </div>
-        <div class="faction-card titans">
-          <h3>🔥 The Titans (12 Gods)</h3>
-          <div class="faction-meta">Home: Mount Othrys · Monster: Minotaur (Crete)</div>
-          <p>Ancient sovereigns rewarded for aggressive expansion and victorious battles across the central realms.</p>
+        <div class="filter-row" id="persona-filters">
+          <span class="filter-label">AI Style</span>
+          <button class="f-pill active" data-persona="all" type="button">All Styles</button>
+          <button class="f-pill" data-persona="warrior" type="button">⚔️ Warrior</button>
+          <button class="f-pill" data-persona="builder" type="button">🏛️ Builder</button>
+          <button class="f-pill" data-persona="merchant" type="button">🪙 Merchant</button>
+          <button class="f-pill" data-persona="seer" type="button">👁️ Seer</button>
         </div>
-        <div class="faction-card gaia">
-          <h3>🌿 Primordials of Gaia (12 Gods)</h3>
-          <div class="faction-meta">Home: Primordial Shore · Monster: Kraken of the Cyclades</div>
-          <p>Earth and sea powers that thrive along coastal strongholds and enduring territorial control.</p>
-        </div>
-        <div class="faction-card prometheus">
-          <h3>🔮 Heroes of Prometheus (12 Gods)</h3>
-          <div class="faction-meta">Home: Mycenae · Monster: Python of Delphi</div>
-          <p>Mortal ingenuity, stolen fire, and Mycenaean resilience — excelling at relics, economy, and clever turn sequencing.</p>
+        <div class="roster-search-row">
+          <input class="roster-search" id="god-search" type="search" placeholder="Filter by god name, title, or ability keyword (e.g. Aegis, Relic, Bolt, Glory)…">
+          <span class="roster-count" id="roster-count">Loading 48 Patrons…</span>
         </div>
       </div>
 
+      <div class="gods-grid" id="gods-grid"></div>
+
       <h2>AI Battle Styles (Personas)</h2>
-      <p>Each of the 48 gods fights with one of four distinct AI personalities when controlled by the computer:</p>
+      <p>When controlled by the AI, each Patron follows one of four strategic personas:</p>
       <div class="wiki-table-wrap">
         <table class="wiki-table">
-          <thead><tr><th>Style</th><th>Behavior</th></tr></thead>
+          <thead><tr><th>Style</th><th>Strategic Tendency</th></tr></thead>
           <tbody>
             <tr><td><strong>Warrior</strong></td><td>Prioritizes combat cards, troop levies, and aggressive border pressure.</td></tr>
             <tr><td><strong>Builder</strong></td><td>Focuses on Monuments, Great Wonders, and long-term realm development.</td></tr>
@@ -56,10 +63,6 @@
         </table>
       </div>
 
-      <div class="callout">
-        <strong>Full 48-God Interactive Roster (Coming Next):</strong> Next upload will populate the complete searchable &amp; filterable database of all 48 Patrons with their portraits, unique powers, and battle styles directly from the game data.
-      </div>
-
       <footer class="wiki-footer">
         <span>Next: <a href="map.html">Map &amp; 17 Realms →</a></span>
         <span><a href="index.html">Wiki Home</a></span>
@@ -67,6 +70,135 @@
     </main>
     <aside class="toc-rail" id="wiki-toc"></aside>
   </div>
+
   <script src="assets/wiki.js"></script>
+  <script>
+  (() => {
+    const FAC_LABEL = {
+      olympus: 'Olympians',
+      titans: 'Titans',
+      gaia: 'Gaia',
+      prometheus: 'Prometheus',
+    };
+    const state = { fac: 'all', persona: 'all', q: '' };
+    let patrons = [];
+
+    const grid = document.getElementById('gods-grid');
+    const facGrid = document.getElementById('factions-grid');
+    const countEl = document.getElementById('roster-count');
+    const searchEl = document.getElementById('god-search');
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    const render = () => {
+      const term = state.q.trim().toLowerCase();
+      const list = patrons.filter(g => {
+        if (state.fac !== 'all' && g.fac !== state.fac) return false;
+        if (state.persona !== 'all' && g.persona !== state.persona) return false;
+        if (term && !(g.name + ' ' + g.title + ' ' + g.power + ' ' + g.persona + ' ' + (FAC_LABEL[g.fac] || '')).toLowerCase().includes(term)) return false;
+        return true;
+      });
+
+      countEl.textContent = `Showing ${list.length} of ${patrons.length} Patrons`;
+      if (!list.length) {
+        grid.innerHTML = '<div class="callout" style="grid-column:1/-1">No Patrons match the active filters. Try clearing your search or selecting All.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(g => `
+        <article class="god-card ${esc(g.fac)}" id="god-${esc(g.id)}">
+          <div class="god-top">
+            <img class="god-avatar" src="${esc(g.img)}" alt="${esc(g.name)} portrait" loading="lazy" width="68" height="68"
+                 data-lb-img="${esc(g.img)}" data-lb-cap="${esc(g.name)} — ${esc(g.title)} (${esc(FAC_LABEL[g.fac] || g.fac)})">
+            <div class="god-head-text">
+              <div class="god-name">${esc(g.name)}</div>
+              <div class="god-title">${esc(g.title)}</div>
+              <div class="god-tags">
+                <span class="g-tag">${esc(FAC_LABEL[g.fac] || g.fac)}</span>
+                <span class="g-tag persona-${esc(g.persona)}">${esc(g.persona)}</span>
+              </div>
+            </div>
+          </div>
+          <div class="god-power">${esc(g.power)}</div>
+        </article>
+      `).join('');
+    };
+
+    const focusHash = () => {
+      if (!location.hash.startsWith('#god-')) return;
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      document.querySelectorAll('.god-card.highlight').forEach(el => el.classList.remove('highlight'));
+      target.classList.add('highlight');
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    // Delegate portrait lightbox clicks
+    grid.addEventListener('click', (e) => {
+      const img = e.target.closest('[data-lb-img]');
+      if (!img) return;
+      const lb = document.querySelector('.lightbox');
+      if (!lb) return;
+      lb.querySelector('img').src = img.getAttribute('data-lb-img');
+      lb.querySelector('.lightbox-cap').textContent = img.getAttribute('data-lb-cap') || '';
+      lb.classList.add('open');
+    });
+
+    document.getElementById('fac-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-fac]');
+      if (!btn) return;
+      state.fac = btn.getAttribute('data-fac');
+      document.querySelectorAll('#fac-filters .f-pill').forEach(b => b.classList.toggle('active', b === btn));
+      render();
+    });
+
+    document.getElementById('persona-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-persona]');
+      if (!btn) return;
+      state.persona = btn.getAttribute('data-persona');
+      document.querySelectorAll('#persona-filters .f-pill').forEach(b => b.classList.toggle('active', b === btn));
+      render();
+    });
+
+    searchEl.addEventListener('input', () => {
+      state.q = searchEl.value;
+      render();
+    });
+
+    window.addEventListener('hashchange', () => {
+      if (location.hash.startsWith('#god-')) {
+        state.fac = 'all'; state.persona = 'all'; state.q = '';
+        searchEl.value = '';
+        document.querySelectorAll('#fac-filters .f-pill').forEach(b => b.classList.toggle('active', b.dataset.fac === 'all'));
+        document.querySelectorAll('#persona-filters .f-pill').forEach(b => b.classList.toggle('active', b.dataset.persona === 'all'));
+        render();
+        setTimeout(focusHash, 40);
+      }
+    });
+
+    fetch('assets/data/gods.json')
+      .then(r => r.json())
+      .then(data => {
+        facGrid.innerHTML = (data.factions || []).map(f => `
+          <div class="faction-card ${esc(f.id)}">
+            <div class="faction-head">
+              <img src="${esc(f.icon)}" alt="${esc(f.name)} emblem" width="46" height="46">
+              <div>
+                <h3>${esc(f.name)}</h3>
+                <div class="faction-meta">${esc(f.lead)} · 12 Patrons</div>
+              </div>
+            </div>
+            <p>${esc(f.power.replace(/^Faction:\s*/i, ''))}</p>
+          </div>
+        `).join('');
+        patrons = data.patrons || [];
+        render();
+        setTimeout(focusHash, 60);
+      })
+      .catch(() => {
+        countEl.textContent = 'Failed to load patron database.';
+      });
+  })();
+  </script>
 </body>
 </html>

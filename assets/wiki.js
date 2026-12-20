@@ -139,13 +139,35 @@
   const input = modal.querySelector('#wiki-search-input');
   const resultsEl = modal.querySelector('#wiki-search-results');
 
+  let fullIndex = [...SEARCH_INDEX];
+  let godsLoaded = false;
+
+  const loadGodsIndex = async () => {
+    if (godsLoaded) return;
+    godsLoaded = true;
+    try {
+      const resp = await fetch('assets/data/gods.json');
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const facNames = Object.fromEntries((data.factions || []).map(f => [f.id, f.name]));
+      const godHits = (data.patrons || []).map(g => ({
+        title: `${g.name} — ${g.title}`,
+        cat: `Patron · ${facNames[g.fac] || g.fac} · ${g.persona}`,
+        href: `factions.html#god-${g.id}`,
+        desc: g.power,
+      }));
+      fullIndex = [...SEARCH_INDEX, ...godHits];
+      if (modal.classList.contains('open')) renderHits(input.value);
+    } catch (_) {}
+  };
+
   const renderHits = (q) => {
     const term = q.trim().toLowerCase();
     const hits = term
-      ? SEARCH_INDEX.filter(x => (x.title + ' ' + x.desc + ' ' + x.cat).toLowerCase().includes(term))
+      ? fullIndex.filter(x => (x.title + ' ' + x.desc + ' ' + x.cat).toLowerCase().includes(term)).slice(0, 20)
       : SEARCH_INDEX;
     if (!hits.length) {
-      resultsEl.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:13px">No matching wiki pages found.</div>';
+      resultsEl.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:13px">No matching wiki pages or gods found.</div>';
       return;
     }
     resultsEl.innerHTML = hits.map(h => `
@@ -161,6 +183,7 @@
     modal.classList.add('open');
     input.value = '';
     renderHits('');
+    loadGodsIndex();
     setTimeout(() => input.focus(), 20);
   };
   const closeSearch = () => modal.classList.remove('open');
@@ -168,6 +191,9 @@
   document.getElementById('search-open')?.addEventListener('click', openSearch);
   modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
   input.addEventListener('input', () => renderHits(input.value));
+  resultsEl.addEventListener('click', (e) => {
+    if (e.target.closest('.search-hit')) closeSearch();
+  });
 
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {

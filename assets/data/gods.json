@@ -1,0 +1,518 @@
+{
+  "factions": [
+    {
+      "id": "olympus",
+      "name": "The Olympians",
+      "lead": "Relic Forgers & Divine Order",
+      "color": "#e8c26a",
+      "power": "Faction: +2 bonus Glory per Relic forged · Sanctuaries unlock up to 5 Fate Cards · +1 Glory per Year per Aether region (Duel: max 4 & +1 starting Troop).",
+      "icon": "assets/img/gods/fac_olympus.webp"
+    },
+    {
+      "id": "titans",
+      "name": "Titans of Othrys",
+      "lead": "Siege Empire & Iron Fortresses",
+      "color": "#d46233",
+      "power": "Faction: Citadels (Tier II+) block +1 extra Hit · +2 Glory & +1 Aether on every battle victory · Holding Othrys yields yearly Glory & Aether (+2 starting Aether in 4-player wars).",
+      "icon": "assets/img/gods/fac_titans.webp"
+    },
+    {
+      "id": "gaia",
+      "name": "Gaia & Primordials",
+      "lead": "Forces of Nature & The Abyss",
+      "color": "#5ea89b",
+      "power": "Faction: +1 Aether on every Stone & Wave action · +1 bonus Glory on Wave & Eclipse strikes · Ruling Seas & the Primordial Shore yields yearly Glory (+1 per Sea in Duels).",
+      "icon": "assets/img/gods/fac_gaia.webp"
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus & Heroes",
+      "lead": "The Mortal Rebellion",
+      "color": "#f09a3e",
+      "power": "Faction: Steal +1 Aether whenever a rival builds a Monument · Double Glory from Fire & Oracle actions · Ruling Mycenae yields yearly Glory (Duel: +1 starting Troop & +3 Aether).",
+      "icon": "assets/img/gods/fac_prometheus.webp"
+    }
+  ],
+  "patrons": [
+    {
+      "id": "zeus",
+      "fac": "olympus",
+      "name": "Zeus",
+      "title": "Thunderlord",
+      "color": "#ffe28a",
+      "power": "+1 guaranteed Hit on every Bolt attack.",
+      "persona": "warrior",
+      "img": "assets/img/gods/zeus.webp"
+    },
+    {
+      "id": "athena",
+      "fac": "olympus",
+      "name": "Athena",
+      "title": "Aegis Architect",
+      "color": "#f0d48a",
+      "power": "Building/upgrading a Monument automatically grants a free Aegis Shield.",
+      "persona": "builder",
+      "img": "assets/img/gods/athena.webp"
+    },
+    {
+      "id": "poseidon",
+      "fac": "olympus",
+      "name": "Poseidon",
+      "title": "Earthshaker",
+      "color": "#6ad8c4",
+      "power": "Wave sweeps 2 enemy troops (instead of 1) & grants +4 Aether if holding a Sea.",
+      "persona": "merchant",
+      "img": "assets/img/gods/poseidon.webp"
+    },
+    {
+      "id": "apollo",
+      "fac": "olympus",
+      "name": "Apollo",
+      "title": "Prophetic Sun",
+      "color": "#ffd275",
+      "power": "Oracle grants +2 extra Glory & +2 Free Redraws.",
+      "persona": "seer",
+      "img": "assets/img/gods/apollo.webp"
+    },
+    {
+      "id": "hades",
+      "fac": "olympus",
+      "name": "Hades",
+      "title": "Lord of the Underworld",
+      "color": "#a985e6",
+      "power": "+1 Aether for every troop you lose in battle · Tartarus Relics cost -2 Aether.",
+      "persona": "merchant",
+      "img": "assets/img/gods/hades.webp"
+    },
+    {
+      "id": "ares",
+      "fac": "olympus",
+      "name": "Ares",
+      "title": "God of War",
+      "color": "#e05344",
+      "power": "Winning a battle revives 1 lost troop & awards +2 bonus Glory.",
+      "persona": "warrior",
+      "img": "assets/img/gods/ares.webp"
+    },
+    {
+      "id": "hera",
+      "fac": "olympus",
+      "name": "Hera",
+      "title": "Queen of Olympus",
+      "color": "#d8b4fe",
+      "power": "Hold the most regions at Year end to claim +3 bonus Glory & +2 Aether.",
+      "persona": "builder",
+      "img": "assets/img/gods/hera.webp"
+    },
+    {
+      "id": "artemis",
+      "fac": "olympus",
+      "name": "Artemis",
+      "title": "Silver Huntress",
+      "color": "#a5f3fc",
+      "power": "Wings sky-attacks ignore enemy Aegis Shields & Citadel armor.",
+      "persona": "warrior",
+      "img": "assets/img/gods/artemis.webp"
+    },
+    {
+      "id": "hephaestus",
+      "fac": "olympus",
+      "name": "Hephaestus",
+      "title": "Master of the Forge",
+      "color": "#fb923c",
+      "power": "All Relics & Boons cost -2 Aether · New Monuments start at Tier II!",
+      "persona": "builder",
+      "img": "assets/img/gods/hephaestus.webp"
+    },
+    {
+      "id": "aphrodite",
+      "fac": "olympus",
+      "name": "Aphrodite",
+      "title": "Golden Enchantress",
+      "color": "#f9a8d4",
+      "power": "Truces are FREE (0 Aether) & each active Truce awards +2 Glory every Year.",
+      "persona": "merchant",
+      "img": "assets/img/gods/aphrodite.webp"
+    },
+    {
+      "id": "dionysus",
+      "fac": "olympus",
+      "name": "Dionysus",
+      "title": "Lord of Ecstasy",
+      "color": "#c084fc",
+      "power": "Fire & Oracle convert 1 enemy troop on the map to defect to your side!",
+      "persona": "merchant",
+      "img": "assets/img/gods/dionysus.webp"
+    },
+    {
+      "id": "demeter",
+      "fac": "olympus",
+      "name": "Demeter",
+      "title": "Bountiful Harvest",
+      "color": "#86efac",
+      "power": "At Year end, sprout +2 free troops in your weakest region.",
+      "persona": "builder",
+      "img": "assets/img/gods/demeter.webp"
+    },
+    {
+      "id": "kronos",
+      "fac": "titans",
+      "name": "Kronos",
+      "title": "Devourer of Time",
+      "color": "#e87344",
+      "power": "Once per Year, your first used Fate Card echoes — play it a 2nd time!",
+      "persona": "warrior",
+      "img": "assets/img/gods/kronos.webp"
+    },
+    {
+      "id": "atlas",
+      "fac": "titans",
+      "name": "Atlas",
+      "title": "Pillar of Heaven",
+      "color": "#d98448",
+      "power": "Bolt marches up to 5 troops (instead of 3) · Your Citadels can never be razed.",
+      "persona": "builder",
+      "img": "assets/img/gods/atlas.webp"
+    },
+    {
+      "id": "hyperion",
+      "fac": "titans",
+      "name": "Hyperion",
+      "title": "Solar Titan",
+      "color": "#f59e0b",
+      "power": "Fire grants +2 Hits (instead of +1) in your next battle & burns -1 enemy Aether.",
+      "persona": "seer",
+      "img": "assets/img/gods/hyperion.webp"
+    },
+    {
+      "id": "rhea",
+      "fac": "titans",
+      "name": "Rhea",
+      "title": "Mother of Crowns",
+      "color": "#fb7185",
+      "power": "At Year end, every Monument you own automatically spawns +1 free troop.",
+      "persona": "builder",
+      "img": "assets/img/gods/rhea.webp"
+    },
+    {
+      "id": "helios",
+      "fac": "titans",
+      "name": "Helios",
+      "title": "Chariot of the Sun",
+      "color": "#fcd34d",
+      "power": "Wings sky-leaps up to 4 troops anywhere on the map & grants +1 Glory per flight.",
+      "persona": "merchant",
+      "img": "assets/img/gods/helios.webp"
+    },
+    {
+      "id": "hecate",
+      "fac": "titans",
+      "name": "Hecate",
+      "title": "Crossroads Witch",
+      "color": "#2dd4bf",
+      "power": "Eclipse strikes 2 enemy troops (instead of 1) & steals +3 Aether.",
+      "persona": "seer",
+      "img": "assets/img/gods/hecate.webp"
+    },
+    {
+      "id": "selene",
+      "fac": "titans",
+      "name": "Selene",
+      "title": "Silver Moon",
+      "color": "#cbd5e1",
+      "power": "Aegis grants +2 Aether & reflects 1 Hit back at any attacker!",
+      "persona": "seer",
+      "img": "assets/img/gods/selene.webp"
+    },
+    {
+      "id": "iapetus",
+      "fac": "titans",
+      "name": "Iapetus",
+      "title": "The Shatterer",
+      "color": "#ef4444",
+      "power": "Razing an enemy Monument awards +4 bonus Glory & +3 Aether!",
+      "persona": "warrior",
+      "img": "assets/img/gods/iapetus.webp"
+    },
+    {
+      "id": "themis",
+      "fac": "titans",
+      "name": "Themis",
+      "title": "Divine Law",
+      "color": "#fde68a",
+      "power": "Immune to Aether theft · Gain +2 Glory whenever any Truce is signed.",
+      "persona": "builder",
+      "img": "assets/img/gods/themis.webp"
+    },
+    {
+      "id": "mnemosyne",
+      "fac": "titans",
+      "name": "Mnemosyne",
+      "title": "Keeper of Memory",
+      "color": "#93c5fd",
+      "power": "Ancient memory grants +1 extra Fate Card every single Year!",
+      "persona": "seer",
+      "img": "assets/img/gods/mnemosyne.webp"
+    },
+    {
+      "id": "coeus",
+      "fac": "titans",
+      "name": "Coeus",
+      "title": "Celestial Axis",
+      "color": "#60a5fa",
+      "power": "Start every turn with +2 extra Free Redraws to shape your Fate Cards.",
+      "persona": "seer",
+      "img": "assets/img/gods/coeus.webp"
+    },
+    {
+      "id": "phoebe",
+      "fac": "titans",
+      "name": "Phoebe",
+      "title": "Bright Oracle",
+      "color": "#fef08a",
+      "power": "Holding Dodona or Delphi yields +2 extra Glory & +2 extra Aether every Year.",
+      "persona": "seer",
+      "img": "assets/img/gods/phoebe.webp"
+    },
+    {
+      "id": "gaia",
+      "fac": "gaia",
+      "name": "Gaia",
+      "title": "Living Earth",
+      "color": "#6bc4a6",
+      "power": "Building a Monument with Stone simultaneously musters +2 troops there.",
+      "persona": "builder",
+      "img": "assets/img/gods/gaia.webp"
+    },
+    {
+      "id": "okeanos",
+      "fac": "gaia",
+      "name": "Okeanos",
+      "title": "Endless Tide",
+      "color": "#52b8c4",
+      "power": "All coastal regions (Aegean, Euboea, Pelion, Tartarus) connect directly +2 Aether per Year.",
+      "persona": "merchant",
+      "img": "assets/img/gods/okeanos.webp"
+    },
+    {
+      "id": "nyx",
+      "fac": "gaia",
+      "name": "Nyx",
+      "title": "Veil of Night",
+      "color": "#818cf8",
+      "power": "Your regions with ≤2 troops ambush attackers (-1 enemy Hit in combat).",
+      "persona": "seer",
+      "img": "assets/img/gods/nyx.webp"
+    },
+    {
+      "id": "erebus",
+      "fac": "gaia",
+      "name": "Erebus",
+      "title": "Abyssal Drain",
+      "color": "#94a3b8",
+      "power": "Every Eclipse or Aegis steals 1 Glory directly from the current leader!",
+      "persona": "warrior",
+      "img": "assets/img/gods/erebus.webp"
+    },
+    {
+      "id": "uranus",
+      "fac": "gaia",
+      "name": "Uranus",
+      "title": "Starry Vault",
+      "color": "#38bdf8",
+      "power": "Start from Year 1 with 4 Fate Cards · Every Wings grants a free Aegis Shield!",
+      "persona": "seer",
+      "img": "assets/img/gods/uranus.webp"
+    },
+    {
+      "id": "thanatos",
+      "fac": "gaia",
+      "name": "Thanatos",
+      "title": "Reaper’s Toll",
+      "color": "#cbd5e1",
+      "power": "Every battle deals +1 extra loss to both sides, but each enemy slain gives +1 Glory!",
+      "persona": "seer",
+      "img": "assets/img/gods/thanatos.webp"
+    },
+    {
+      "id": "nemesis",
+      "fac": "gaia",
+      "name": "Nemesis",
+      "title": "Divine Retribution",
+      "color": "#f87171",
+      "power": "Whenever a rival defeats you in battle, they immediately lose -2 Glory & -2 Aether!",
+      "persona": "warrior",
+      "img": "assets/img/gods/nemesis.webp"
+    },
+    {
+      "id": "tartarus",
+      "fac": "gaia",
+      "name": "Tartarus",
+      "title": "Lord of the Abyss",
+      "color": "#fb923c",
+      "power": "When Fracture hits 10/10, immediately claim +5 Glory & +4 troops at Tartarus Gates!",
+      "persona": "warrior",
+      "img": "assets/img/gods/tartarus.webp"
+    },
+    {
+      "id": "aether",
+      "fac": "gaia",
+      "name": "Aether",
+      "title": "Upper Sky",
+      "color": "#7dd3fc",
+      "power": "Begin with +5 Aether & generate +2 extra Aether every single Year!",
+      "persona": "merchant",
+      "img": "assets/img/gods/aether.webp"
+    },
+    {
+      "id": "hemera",
+      "fac": "gaia",
+      "name": "Hemera",
+      "title": "Light of Day",
+      "color": "#fde047",
+      "power": "At the dawn of each Year, shatter all enemy Aegis Shields across the map!",
+      "persona": "seer",
+      "img": "assets/img/gods/hemera.webp"
+    },
+    {
+      "id": "pontus",
+      "fac": "gaia",
+      "name": "Pontus",
+      "title": "Deep Sea",
+      "color": "#2dd4bf",
+      "power": "Your sea regions (Aegean & Euboea) block -2 enemy Hits against land attacks!",
+      "persona": "merchant",
+      "img": "assets/img/gods/pontus.webp"
+    },
+    {
+      "id": "hypnos",
+      "fac": "gaia",
+      "name": "Hypnos",
+      "title": "Lord of Slumber",
+      "color": "#c4b5fd",
+      "power": "Enemies defending against your attacks lose -1 defense Hit (drowsy guard).",
+      "persona": "seer",
+      "img": "assets/img/gods/hypnos.webp"
+    },
+    {
+      "id": "prometheus",
+      "fac": "prometheus",
+      "name": "Prometheus",
+      "title": "Fire-Bringer",
+      "color": "#f5a14c",
+      "power": "Every Fire card sparks a Mortal Uprising (+2 troops at Dodona/Delphi) & +3 Glory.",
+      "persona": "builder",
+      "img": "assets/img/gods/prometheus.webp"
+    },
+    {
+      "id": "heracles",
+      "fac": "prometheus",
+      "name": "Heracles",
+      "title": "Twelve Labors",
+      "color": "#f59e0b",
+      "power": "Your ★ Champion deals +2 Hits in battle & double damage to Typhon (+3 bonus Glory)!",
+      "persona": "warrior",
+      "img": "assets/img/gods/heracles.webp"
+    },
+    {
+      "id": "achilles",
+      "fac": "prometheus",
+      "name": "Achilles",
+      "title": "Invulnerable Spear",
+      "color": "#fbbf24",
+      "power": "In your FIRST battle every Year, you lose ZERO troops (invulnerable)!",
+      "persona": "warrior",
+      "img": "assets/img/gods/achilles.webp"
+    },
+    {
+      "id": "odysseus",
+      "fac": "prometheus",
+      "name": "Odysseus",
+      "title": "Trojan Strategem",
+      "color": "#60a5fa",
+      "power": "Cunning foresight: your Tarot Tactic always gains +1 bonus combat Hit!",
+      "persona": "merchant",
+      "img": "assets/img/gods/odysseus.webp"
+    },
+    {
+      "id": "perseus",
+      "fac": "prometheus",
+      "name": "Perseus",
+      "title": "Gorgon’s Gaze",
+      "color": "#93c5fd",
+      "power": "Aegis also petrifies a random enemy frontline (-1 enemy troop & +1 Glory)!",
+      "persona": "warrior",
+      "img": "assets/img/gods/perseus.webp"
+    },
+    {
+      "id": "pandora",
+      "fac": "prometheus",
+      "name": "Pandora",
+      "title": "The Forbidden Box",
+      "color": "#fde047",
+      "power": "Every Year dawn opens Pandora’s Gift (+4 Aether, +3 Glory, or +3 Capital troops)!",
+      "persona": "merchant",
+      "img": "assets/img/gods/pandora.webp"
+    },
+    {
+      "id": "orpheus",
+      "fac": "prometheus",
+      "name": "Orpheus",
+      "title": "Golden Lyre",
+      "color": "#f472b6",
+      "power": "Oracle enchants the strongest rival into a FREE 1-Year Truce!",
+      "persona": "seer",
+      "img": "assets/img/gods/orpheus.webp"
+    },
+    {
+      "id": "theseus",
+      "fac": "prometheus",
+      "name": "Theseus",
+      "title": "Slayer of Minotaur",
+      "color": "#38bdf8",
+      "power": "Every time you march into an empty/unruled region, claim +2 Glory & +1 free troop!",
+      "persona": "warrior",
+      "img": "assets/img/gods/theseus.webp"
+    },
+    {
+      "id": "atalanta",
+      "fac": "prometheus",
+      "name": "Atalanta",
+      "title": "Swift Huntress",
+      "color": "#4ade80",
+      "power": "Non-combat Bolt/Wings marches refund +1 Aether & +1 Glory (unmatched speed)!",
+      "persona": "warrior",
+      "img": "assets/img/gods/atalanta.webp"
+    },
+    {
+      "id": "jason",
+      "fac": "prometheus",
+      "name": "Jason",
+      "title": "Captain of Argonauts",
+      "color": "#facc15",
+      "power": "Every Relic you forge summons +3 Argonaut troops at your Capital & +1 Redraw!",
+      "persona": "builder",
+      "img": "assets/img/gods/jason.webp"
+    },
+    {
+      "id": "chiron",
+      "fac": "prometheus",
+      "name": "Chiron",
+      "title": "Immortal Mentor",
+      "color": "#86efac",
+      "power": "Your Divine Blessings & Boons grant +2 bonus Glory each time you claim one!",
+      "persona": "seer",
+      "img": "assets/img/gods/chiron.webp"
+    },
+    {
+      "id": "asclepius",
+      "fac": "prometheus",
+      "name": "Asclepius",
+      "title": "Master of Healing",
+      "color": "#34d399",
+      "power": "After EVERY battle, half your fallen troops (rounded up) heal back at your Capital!",
+      "persona": "builder",
+      "img": "assets/img/gods/asclepius.webp"
+    }
+  ]
+}
