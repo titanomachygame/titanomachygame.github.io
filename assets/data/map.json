@@ -1,0 +1,538 @@
+{
+  "provinces": [
+    {
+      "id": "heavens",
+      "name": "Northern Heavens",
+      "color": "#e8c26a",
+      "nodes": [
+        "olympus",
+        "thrace",
+        "peneus",
+        "dodona"
+      ],
+      "bonus": "+1 Free Redraw & +1 Glory per Year"
+    },
+    {
+      "id": "heartland",
+      "name": "Mortal Heartland",
+      "color": "#f09a3e",
+      "nodes": [
+        "mycenae",
+        "delphi",
+        "corinth",
+        "parnassus"
+      ],
+      "bonus": "+1 Glory per Year & +1 Troop per Year"
+    },
+    {
+      "id": "ironlands",
+      "name": "Volcanic Ironlands",
+      "color": "#d46233",
+      "nodes": [
+        "othrys",
+        "ida",
+        "euboea",
+        "thessaly"
+      ],
+      "bonus": "+1 Defense Armor & -1 Aether Vault"
+    },
+    {
+      "id": "pelagos",
+      "name": "Primordial Pelagos",
+      "color": "#5ea89b",
+      "nodes": [
+        "pontus",
+        "cyclades",
+        "aegean",
+        "pelion"
+      ],
+      "bonus": "+3 Aether & +1 Glory per Year"
+    }
+  ],
+  "realms": [
+    {
+      "id": "olympus",
+      "name": "Mount Olympus",
+      "suit": "aether",
+      "province": "heavens",
+      "home": "olympus",
+      "tartarus": false,
+      "x": 21,
+      "y": 27,
+      "yieldCode": null,
+      "yieldText": "Special",
+      "perk": "+1 Aether per Year Capital",
+      "perkTag": "+1 Aether",
+      "special": "Capital of the Olympians: they earn 1 extra Aether every Year while they hold it.",
+      "traits": [
+        "Home Capital",
+        "Mountain"
+      ],
+      "adj": [
+        "thrace",
+        "aegean",
+        "dodona"
+      ],
+      "monster": null
+    },
+    {
+      "id": "thrace",
+      "name": "Thracian Peaks",
+      "suit": "aether",
+      "province": "heavens",
+      "home": null,
+      "tartarus": false,
+      "x": 38,
+      "y": 29,
+      "yieldCode": "tr",
+      "yieldText": "+1 Troop / Year",
+      "perk": "+1 Hit when attacking from here",
+      "perkTag": "+1⚔",
+      "special": "Frontier peaks: every attack launched from here strikes one extra blow.",
+      "traits": [
+        "Monster Lair",
+        "Mountain"
+      ],
+      "adj": [
+        "olympus",
+        "aegean"
+      ],
+      "monster": "wyrm"
+    },
+    {
+      "id": "dodona",
+      "name": "Oak of Dodona",
+      "suit": "aether",
+      "province": "heavens",
+      "home": null,
+      "tartarus": false,
+      "x": 14,
+      "y": 45,
+      "yieldCode": "vp",
+      "yieldText": "+1 Glory / Year",
+      "perk": "+1 Glory on Oracle",
+      "perkTag": "+1 Glory",
+      "special": "",
+      "traits": [
+        "Oracle"
+      ],
+      "adj": [
+        "olympus",
+        "mycenae",
+        "delphi",
+        "peneus",
+        "parnassus"
+      ],
+      "monster": null
+    },
+    {
+      "id": "peneus",
+      "name": "Peneus Gorge",
+      "suit": "aether",
+      "province": "heavens",
+      "home": null,
+      "tartarus": false,
+      "x": 31,
+      "y": 44,
+      "yieldCode": "vp",
+      "yieldText": "+1 Glory / Year",
+      "perk": "+1 Def (Gorge)",
+      "perkTag": "+1🛡",
+      "special": "",
+      "traits": [
+        "Narrow Pass"
+      ],
+      "adj": [
+        "aegean",
+        "dodona",
+        "pelion",
+        "parnassus"
+      ],
+      "monster": null
+    },
+    {
+      "id": "parnassus",
+      "name": "Mount Parnassus",
+      "suit": "aether",
+      "province": "heartland",
+      "home": null,
+      "tartarus": false,
+      "x": 31,
+      "y": 64,
+      "yieldCode": "vp",
+      "yieldText": "+1 Glory / Year",
+      "perk": "+1 Glory on Boon buy",
+      "perkTag": "+1 Glory",
+      "special": "Home of the Muses: earn 1 Glory whenever you buy a Boon.",
+      "traits": [
+        "Mountain"
+      ],
+      "adj": [
+        "dodona",
+        "peneus",
+        "thessaly",
+        "corinth"
+      ],
+      "monster": null
+    },
+    {
+      "id": "thessaly",
+      "name": "Thessalian Plain",
+      "suit": "chthon",
+      "province": "ironlands",
+      "home": null,
+      "tartarus": false,
+      "x": 63,
+      "y": 68,
+      "yieldCode": "ae",
+      "yieldText": "+1 Aether / Year",
+      "perk": "+1 March capacity",
+      "perkTag": "+1🐎",
+      "special": "",
+      "traits": [
+        "Cavalry Plain"
+      ],
+      "adj": [
+        "pelion",
+        "parnassus",
+        "euboea",
+        "corinth"
+      ],
+      "monster": null
+    },
+    {
+      "id": "delphi",
+      "name": "Delphic Crags",
+      "suit": "aether",
+      "province": "heartland",
+      "home": null,
+      "tartarus": false,
+      "x": 9,
+      "y": 64,
+      "yieldCode": "ae",
+      "yieldText": "+1 Aether / Year",
+      "perk": "+1 Glory on Oracle",
+      "perkTag": "+1 Glory",
+      "special": "",
+      "traits": [
+        "Monster Lair",
+        "Oracle"
+      ],
+      "adj": [
+        "mycenae",
+        "dodona"
+      ],
+      "monster": "python"
+    },
+    {
+      "id": "mycenae",
+      "name": "Mycenae & Arcadia",
+      "suit": "aether",
+      "province": "heartland",
+      "home": "prometheus",
+      "tartarus": false,
+      "x": 19,
+      "y": 84,
+      "yieldCode": null,
+      "yieldText": "Special",
+      "perk": "+1 Troop on Muster",
+      "perkTag": "+1⚔",
+      "special": "Capital of the Heroes: they earn 1 extra Aether every Year while they hold it, and mustering here raises one extra troop.",
+      "traits": [
+        "Home Capital"
+      ],
+      "adj": [
+        "delphi",
+        "dodona",
+        "corinth"
+      ],
+      "monster": null
+    },
+    {
+      "id": "corinth",
+      "name": "Isthmus of Corinth",
+      "suit": "aether",
+      "province": "heartland",
+      "home": null,
+      "tartarus": false,
+      "x": 37,
+      "y": 82,
+      "yieldCode": "ae",
+      "yieldText": "+1 Aether / Year",
+      "perk": "+1 Def (Isthmus)",
+      "perkTag": "+1🛡",
+      "special": "",
+      "traits": [
+        "Coastal",
+        "Narrow Pass"
+      ],
+      "adj": [
+        "mycenae",
+        "othrys",
+        "ida",
+        "parnassus",
+        "thessaly"
+      ],
+      "monster": null
+    },
+    {
+      "id": "pelion",
+      "name": "Pelion Ridge",
+      "suit": "chthon",
+      "province": "pelagos",
+      "home": null,
+      "tartarus": false,
+      "x": 66,
+      "y": 40,
+      "yieldCode": "tr",
+      "yieldText": "+1 Troop / Year",
+      "perk": "+1 Def (Ridge)",
+      "perkTag": "+1🛡",
+      "special": "",
+      "traits": [
+        "Coastal",
+        "Mountain",
+        "Narrow Pass"
+      ],
+      "adj": [
+        "aegean",
+        "peneus",
+        "thessaly",
+        "euboea"
+      ],
+      "monster": null
+    },
+    {
+      "id": "othrys",
+      "name": "Mount Othrys",
+      "suit": "chthon",
+      "province": "ironlands",
+      "home": "titans",
+      "tartarus": false,
+      "x": 75,
+      "y": 85,
+      "yieldCode": null,
+      "yieldText": "Special",
+      "perk": "+1 Aether per Year Capital",
+      "perkTag": "+1 Aether",
+      "special": "Capital of the Titans: they earn 1 extra Aether every Year while they hold it.",
+      "traits": [
+        "Home Capital",
+        "Mountain"
+      ],
+      "adj": [
+        "ida",
+        "corinth",
+        "euboea"
+      ],
+      "monster": null
+    },
+    {
+      "id": "ida",
+      "name": "Crete & Mt. Ida",
+      "suit": "chthon",
+      "province": "ironlands",
+      "home": null,
+      "tartarus": false,
+      "x": 58,
+      "y": 91,
+      "yieldCode": "vp",
+      "yieldText": "+1 Glory / Year",
+      "perk": "-1 Aether Vault cost",
+      "perkTag": "-1 Aether",
+      "special": "Forge of Crete: while you rule it, every Boon costs 1 Aether less.",
+      "traits": [
+        "Monster Lair",
+        "Coastal",
+        "Mountain",
+        "Forge"
+      ],
+      "adj": [
+        "othrys",
+        "corinth"
+      ],
+      "monster": "minotaur"
+    },
+    {
+      "id": "tartarus",
+      "name": "Gates of Tartarus",
+      "suit": "chthon",
+      "province": "ironlands",
+      "home": null,
+      "tartarus": true,
+      "x": 49,
+      "y": 58,
+      "yieldCode": null,
+      "yieldText": "Special",
+      "perk": "+4 Glory per Year when Open",
+      "perkTag": "+4 Glory",
+      "special": "The gates open late in the war; from then on its ruler gains 4 Glory every Year.",
+      "traits": [
+        "Tartarus"
+      ],
+      "adj": [],
+      "monster": null
+    },
+    {
+      "id": "aegean",
+      "name": "Aegean Pelagos",
+      "suit": "pelagos",
+      "province": "pelagos",
+      "home": null,
+      "tartarus": false,
+      "x": 58,
+      "y": 14,
+      "yieldCode": "tr",
+      "yieldText": "+1 Troop / Year",
+      "perk": "+1 Aether on Wave",
+      "perkTag": "+1 Aether",
+      "special": "Heart of the sea: counts toward the Pelagos province and the Sea Hegemon quest.",
+      "traits": [
+        "Coastal"
+      ],
+      "adj": [
+        "olympus",
+        "thrace",
+        "pontus",
+        "peneus",
+        "pelion"
+      ],
+      "monster": null
+    },
+    {
+      "id": "pontus",
+      "name": "Primordial Shore",
+      "suit": "pelagos",
+      "province": "pelagos",
+      "home": "gaia",
+      "tartarus": false,
+      "x": 86,
+      "y": 26,
+      "yieldCode": null,
+      "yieldText": "Special",
+      "perk": "+1 Aether Coastal March",
+      "perkTag": "+1 Aether",
+      "special": "Capital of Gaia: they earn 1 extra Aether every Year while they hold it, and every coastal march from here earns 1 Aether.",
+      "traits": [
+        "Home Capital",
+        "Coastal"
+      ],
+      "adj": [
+        "cyclades",
+        "aegean",
+        "euboea"
+      ],
+      "monster": null
+    },
+    {
+      "id": "cyclades",
+      "name": "Cyclades Isles",
+      "suit": "pelagos",
+      "province": "pelagos",
+      "home": null,
+      "tartarus": false,
+      "x": 91,
+      "y": 52,
+      "yieldCode": "ae",
+      "yieldText": "+1 Aether / Year",
+      "perk": "+1 Aether on March out",
+      "perkTag": "+1 Aether",
+      "special": "Harbour isles: every march out of here earns 1 Aether.",
+      "traits": [
+        "Monster Lair",
+        "Coastal",
+        "Harbor"
+      ],
+      "adj": [
+        "pontus",
+        "euboea"
+      ],
+      "monster": "kraken"
+    },
+    {
+      "id": "euboea",
+      "name": "Euboea Strait",
+      "suit": "pelagos",
+      "province": "ironlands",
+      "home": null,
+      "tartarus": false,
+      "x": 86,
+      "y": 68,
+      "yieldCode": "tr",
+      "yieldText": "+1 Troop / Year",
+      "perk": "+1 Def (Strait)",
+      "perkTag": "+1🛡",
+      "special": "",
+      "traits": [
+        "Coastal",
+        "Narrow Strait"
+      ],
+      "adj": [
+        "pontus",
+        "othrys",
+        "cyclades",
+        "pelion",
+        "thessaly"
+      ],
+      "monster": null
+    }
+  ],
+  "beasts": [
+    {
+      "id": "minotaur",
+      "name": "Minotaur of Crete",
+      "lairId": "ida",
+      "homeFaction": "titans",
+      "hp": 6,
+      "rewardText": "+3 Glory & +2 Aether",
+      "ownBeastBonus": "+3 extra Glory when slain by its home faction",
+      "trait": "The Labyrinth",
+      "traitDesc": "Retreating from the Labyrinth costs you one troop.",
+      "power": "Labyrinth Ward",
+      "powerDesc": "Once a Year: ward one of your realms. The next enemy army that attacks it loses one troop before the battle.",
+      "img": "assets/img/beasts/bound_minotaur.webp"
+    },
+    {
+      "id": "python",
+      "name": "Python of Delphi",
+      "lairId": "delphi",
+      "homeFaction": "prometheus",
+      "hp": 6,
+      "rewardText": "+3 Glory & +2 Troops",
+      "ownBeastBonus": "+3 extra Glory when slain by its home faction",
+      "trait": "Venom Strike",
+      "traitDesc": "In the first round it strikes twice and keeps the stronger blow.",
+      "power": "Oracle’s Sight",
+      "powerDesc": "Once a Year: see the Fate of the next Year before it comes, and gain a free redraw.",
+      "img": "assets/img/beasts/bound_python.webp"
+    },
+    {
+      "id": "kraken",
+      "name": "Kraken of the Cyclades",
+      "lairId": "cyclades",
+      "homeFaction": "gaia",
+      "hp": 6,
+      "rewardText": "+3 Glory & +3 Aether",
+      "ownBeastBonus": "+3 extra Glory when slain by its home faction",
+      "trait": "Crushing Deep",
+      "traitDesc": "When it rolls its highest strike, it drowns one more of your troops.",
+      "power": "Drag Under",
+      "powerDesc": "Once a Year: drag two enemy troops from any coastal realm into the deep.",
+      "img": "assets/img/beasts/bound_kraken.webp"
+    },
+    {
+      "id": "wyrm",
+      "name": "Boreas Wyrm",
+      "lairId": "thrace",
+      "homeFaction": "olympus",
+      "hp": 5,
+      "rewardText": "+3 Glory & Aegis",
+      "ownBeastBonus": "+3 extra Glory when slain by its home faction",
+      "trait": "Frost Scales",
+      "traitDesc": "Its icy scales turn aside your first blow every round.",
+      "power": "Frost Breath",
+      "powerDesc": "Once a Year: one enemy troop in a realm next to yours freezes to death, and the rest cannot march out of it on their next turn.",
+      "img": "assets/img/beasts/bound_wyrm.webp"
+    }
+  ]
+}

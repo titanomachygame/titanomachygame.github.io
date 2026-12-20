@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Map, 17 Realms &amp; 4 Monsters — Titanomachy Wiki</title>
-  <meta name="description" content="Strategic map of ancient Greece in Titanomachy: War of the Gods — 17 realms, 4 corner Homes, Gates of Tartarus, and 4 Bound Beasts.">
+  <meta name="description" content="Interactive 17-realm map of ancient Greece in Titanomachy: War of the Gods — realm yields, 4 Province bonuses, Gates of Tartarus, and the 4 Bound Beasts.">
   <link rel="canonical" href="https://titanomachygame.github.io/map.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -16,34 +16,62 @@
     <main class="content">
       <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>Map &amp; 17 Realms</span></nav>
       <h1 class="page-title">Map, 17 Realms &amp; 4 Monsters</h1>
-      <p class="page-lead">The battlefield of <strong>Titanomachy</strong> features a symmetric 4-corner map of <strong>17 realms</strong>: 4 faction Homes, 4 Monster Lairs, 8 contested free realms, and <strong>Tartarus</strong> at the center.</p>
+      <p class="page-lead">The symmetric 4-corner board of <strong>Titanomachy</strong> spans <strong>17 realms</strong> across 4 Provinces, 4 Monster Lairs, and the sealed pit of <strong>Tartarus</strong> at the center. Click any realm pin on the map to inspect its yield, traits, and borders.</p>
 
-      <figure style="margin:0 0 22px">
-        <button class="gallery-item" style="width:100%" type="button" data-lightbox="assets/img/map.webp" data-caption="The 17-realm strategic map of Titanomachy">
-          <img src="assets/img/map.webp" alt="Titanomachy 17-realm map">
-          <div class="gallery-cap">Click to inspect the full 17-realm map</div>
-        </button>
-      </figure>
-
-      <h2>The Gates of Tartarus</h2>
-      <p>Tartarus sits at the heart of the board and begins every war <strong>sealed</strong> — no army, fleet, or flying unit may enter. When the Gates of Tartarus open mid-war, portals ignite beneath all four faction Homes, placing every faction exactly <strong>1 step away</strong> from Tartarus for fair contention.</p>
-
-      <h2>The Four Monsters &amp; Bound Beasts</h2>
-      <p>Each faction's Home borders a dedicated Monster Lair. Slaying your own monster grants <strong>+3 Glory</strong> and binds the beast to your banner as a <strong>Bound Beast</strong> (+1 power per Year; changes hands if the lair is captured). Monster Hunts unfold over up to 3 rounds where you choose whether to press the attack or retreat.</p>
-      <div class="wiki-table-wrap">
-        <table class="wiki-table">
-          <thead><tr><th>Monster</th><th>Realm</th><th>Adjacent Faction</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Boreas Wyrm</strong></td><td>Thrace</td><td>The Olympians</td></tr>
-            <tr><td><strong>Kraken of the Cyclades</strong></td><td>Cyclades</td><td>Primordials of Gaia</td></tr>
-            <tr><td><strong>Minotaur</strong></td><td>Crete</td><td>The Titans</td></tr>
-            <tr><td><strong>Python of Delphi</strong></td><td>Delphi</td><td>Heroes of Prometheus</td></tr>
-          </tbody>
-        </table>
+      <h2>Interactive Strategic Map</h2>
+      <div class="map-stage-wrap">
+        <div class="map-stage" id="map-stage">
+          <img src="assets/img/map.webp" alt="Titanomachy 17-realm strategic map" width="1280" height="720">
+        </div>
       </div>
 
-      <div class="callout">
-        <strong>Full 17-Realm Yield Table (Coming Next):</strong> Detailed per-realm Aether, Glory, terrain tags, and adjacency tables will be published in the next content update.
+      <section class="realm-inspector" id="realm-inspector" aria-live="polite">
+        <div class="inspector-top">
+          <h3>Select a Realm on the Map</h3>
+        </div>
+        <p style="margin:0;color:var(--text-dim);font-size:13.5px">Loading 17 realms…</p>
+      </section>
+
+      <h2>The Four Provinces</h2>
+      <p>Controlling all 4 realms of a Province at the end of a Year grants its full Province Bonus (and fulfills the <em>Sovereign of a Realm</em> Prophecy):</p>
+      <div class="faction-grid" id="provinces-grid"></div>
+
+      <h2>The Gates of Tartarus</h2>
+      <p>Tartarus sits at the center of the board and starts every match <strong>sealed</strong> — no army, fleet, or flying unit may enter. When the Gates of Tartarus open mid-war, portals ignite beneath all four faction Homes (Mount Olympus, Mount Othrys, Primordial Shore, and Mycenae), placing every faction exactly <strong>1 step away</strong> from Tartarus. Holding Tartarus awards <strong>+4 Glory every Year</strong>.</p>
+
+      <h2>The Four Monsters &amp; Bound Beasts</h2>
+      <p>Every faction begins adjacent to its own Monster Lair. Monster Hunts run up to <strong>3 rounds</strong> (choose to press on or retreat; wounds persist across turns). Slaying your own faction's beast awards <strong>+3 extra Glory</strong>, and every slain monster becomes a <strong>Bound Beast</strong> granting a yearly active power to whoever rules its lair.</p>
+      <div class="beast-grid" id="beasts-grid"></div>
+
+      <h2>All 17 Realms Reference</h2>
+      <div class="roster-controls" aria-label="Filter realms">
+        <div class="filter-row" id="prov-filters">
+          <span class="filter-label">Province</span>
+          <button class="f-pill active" data-prov="all" type="button">All (17)</button>
+          <button class="f-pill" data-prov="heavens" type="button">Northern Heavens</button>
+          <button class="f-pill" data-prov="heartland" type="button">Mortal Heartland</button>
+          <button class="f-pill" data-prov="ironlands" type="button">Volcanic Ironlands</button>
+          <button class="f-pill" data-prov="pelagos" type="button">Primordial Pelagos</button>
+        </div>
+        <div class="filter-row" id="trait-filters">
+          <span class="filter-label">Trait</span>
+          <button class="f-pill active" data-trait="all" type="button">All Traits</button>
+          <button class="f-pill" data-trait="Home Capital" type="button">🏛️ Home</button>
+          <button class="f-pill" data-trait="Monster Lair" type="button">🐉 Monster Lair</button>
+          <button class="f-pill" data-trait="Coastal" type="button">🌊 Coastal</button>
+          <button class="f-pill" data-trait="Mountain" type="button">⛰️ Mountain</button>
+          <button class="f-pill" data-trait="Narrow" type="button">🛡️ Choke Point</button>
+          <button class="f-pill" data-trait="Oracle" type="button">👁️ Oracle</button>
+        </div>
+      </div>
+
+      <div class="wiki-table-wrap">
+        <table class="wiki-table">
+          <thead>
+            <tr><th>Realm</th><th>Province</th><th>Suit</th><th>Yearly Yield</th><th>Perk &amp; Traits</th></tr>
+          </thead>
+          <tbody id="realms-tbody"></tbody>
+        </table>
       </div>
 
       <footer class="wiki-footer">
@@ -53,6 +81,203 @@
     </main>
     <aside class="toc-rail" id="wiki-toc"></aside>
   </div>
+
   <script src="assets/wiki.js"></script>
+  <script>
+  (() => {
+    const SUIT_LABEL = { aether: 'Aether (Sky)', chthon: 'Chthon (Earth)', pelagos: 'Pelagos (Sea)' };
+    const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Gaia', prometheus: 'Prometheus' };
+    const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    const stage = document.getElementById('map-stage');
+    const inspector = document.getElementById('realm-inspector');
+    const provGrid = document.getElementById('provinces-grid');
+    const beastsGrid = document.getElementById('beasts-grid');
+    const tbody = document.getElementById('realms-tbody');
+
+    let realms = [], provinces = [], beasts = [];
+    let byId = {}, provById = {}, beastById = {};
+    let selectedId = 'olympus';
+    const filter = { prov: 'all', trait: 'all' };
+
+    const selectRealm = (id, scrollToMap = false) => {
+      const r = byId[id];
+      if (!r) return;
+      selectedId = id;
+      const adjSet = new Set(r.tartarus ? ['olympus', 'othrys', 'pontus', 'mycenae'] : r.adj);
+
+      stage.querySelectorAll('.map-pin').forEach(pin => {
+        const pid = pin.dataset.id;
+        pin.classList.toggle('is-selected', pid === id);
+        pin.classList.toggle('is-adj', adjSet.has(pid));
+      });
+
+      const pv = provById[r.province];
+      const beast = r.monster ? beastById[r.monster] : null;
+      const adjList = r.tartarus
+        ? ['olympus', 'othrys', 'pontus', 'mycenae']
+        : r.adj;
+
+      inspector.innerHTML = `
+        <div class="inspector-top">
+          <h3>${esc(r.name)}</h3>
+          <div class="chip-row" style="margin:0">
+            <span class="g-tag">${esc(pv ? pv.name : r.province)}</span>
+            <span class="g-tag">${esc(SUIT_LABEL[r.suit] || r.suit)}</span>
+            <span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">${esc(r.yieldText)}</span>
+          </div>
+        </div>
+        <p style="margin:0 0 8px;color:var(--text);font-size:14px"><strong>Perk:</strong> ${esc(r.perk)}${r.special ? ' — ' + esc(r.special) : ''}</p>
+        ${pv ? `<p style="margin:0 0 8px;color:var(--text-dim);font-size:13px"><strong>Province Bonus (${esc(pv.name)}):</strong> ${esc(pv.bonus)}</p>` : ''}
+        ${beast ? `<p style="margin:0 0 8px;color:#f08a7a;font-size:13px"><strong>Monster Lair:</strong> <a href="#beast-${esc(beast.id)}">${esc(beast.name)}</a> (HP ${beast.hp} · ${esc(beast.trait)} · Bound Power: ${esc(beast.power)})</p>` : ''}
+        <div class="chip-row">
+          ${r.traits.map(t => `<span class="g-tag">${esc(t)}</span>`).join('')}
+        </div>
+        <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">
+          <strong>${r.tartarus ? 'Portals when Open (4 Homes):' : 'Connected Realms:'}</strong>
+          <div class="chip-row">
+            ${adjList.map(aid => `<button class="adj-btn" type="button" data-jump="${esc(aid)}">${esc(byId[aid]?.name || aid)}</button>`).join('')}
+          </div>
+        </div>
+      `;
+
+      if (scrollToMap) {
+        stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    };
+
+    const renderTable = () => {
+      const list = realms.filter(r => {
+        if (filter.prov !== 'all' && r.province !== filter.prov) return false;
+        if (filter.trait !== 'all' && !r.traits.some(t => t.includes(filter.trait))) return false;
+        return true;
+      });
+      tbody.innerHTML = list.map(r => {
+        const pv = provById[r.province];
+        return `
+          <tr id="realm-${esc(r.id)}">
+            <td><strong><a href="#realm-${esc(r.id)}" data-pick="${esc(r.id)}">${esc(r.name)}</a></strong></td>
+            <td>${esc(pv ? pv.name : r.province)}</td>
+            <td>${esc(SUIT_LABEL[r.suit] || r.suit)}</td>
+            <td>${esc(r.yieldText)}</td>
+            <td>${esc(r.perk)}<div class="chip-row" style="margin:4px 0 0">${r.traits.map(t => `<span class="g-tag">${esc(t)}</span>`).join('')}</div></td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    inspector.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-jump]');
+      if (btn) selectRealm(btn.dataset.jump, false);
+    });
+
+    tbody.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-pick]');
+      if (!a) return;
+      e.preventDefault();
+      selectRealm(a.dataset.pick, true);
+    });
+
+    document.getElementById('prov-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-prov]');
+      if (!btn) return;
+      filter.prov = btn.dataset.prov;
+      document.querySelectorAll('#prov-filters .f-pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderTable();
+    });
+
+    document.getElementById('trait-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-trait]');
+      if (!btn) return;
+      filter.trait = btn.dataset.trait;
+      document.querySelectorAll('#trait-filters .f-pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderTable();
+    });
+
+    beastsGrid.addEventListener('click', (e) => {
+      const img = e.target.closest('[data-lb-img]');
+      if (!img) return;
+      const lb = document.querySelector('.lightbox');
+      if (!lb) return;
+      lb.querySelector('img').src = img.dataset.lbImg;
+      lb.querySelector('.lightbox-cap').textContent = img.dataset.lbCap || '';
+      lb.classList.add('open');
+    });
+
+    const handleHash = () => {
+      if (location.hash.startsWith('#realm-')) {
+        const rid = location.hash.slice(7);
+        if (byId[rid]) selectRealm(rid, true);
+      } else if (location.hash.startsWith('#beast-')) {
+        const el = document.getElementById(location.hash.slice(1));
+        if (el) {
+          document.querySelectorAll('.beast-card.highlight').forEach(x => x.classList.remove('highlight'));
+          el.classList.add('highlight');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    };
+    window.addEventListener('hashchange', handleHash);
+
+    fetch('assets/data/map.json')
+      .then(r => r.json())
+      .then(data => {
+        realms = data.realms || [];
+        provinces = data.provinces || [];
+        beasts = data.beasts || [];
+        byId = Object.fromEntries(realms.map(r => [r.id, r]));
+        provById = Object.fromEntries(provinces.map(p => [p.id, p]));
+        beastById = Object.fromEntries(beasts.map(b => [b.id, b]));
+
+        // Pins on map
+        realms.forEach(r => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'map-pin' + (r.home ? ' is-home' : '') + (r.tartarus ? ' is-tartarus' : '');
+          btn.dataset.id = r.id;
+          btn.style.left = r.x + '%';
+          btn.style.top = r.y + '%';
+          btn.title = r.name;
+          btn.innerHTML = `${r.home ? '🏛️' : r.tartarus ? '🔥' : r.monster ? '🐉' : '•'}<span class="map-pin-label">${esc(r.name)}</span>`;
+          btn.addEventListener('click', () => selectRealm(r.id, false));
+          stage.appendChild(btn);
+        });
+
+        // Provinces
+        provGrid.innerHTML = provinces.map(p => `
+          <div class="faction-card" style="border-top-color:${esc(p.color)}">
+            <h3>${esc(p.name)}</h3>
+            <div class="faction-meta">4 Realms · Bonus: ${esc(p.bonus)}</div>
+            <div class="chip-row">
+              ${p.nodes.map(nid => `<button class="adj-btn" type="button" data-prov-jump="${esc(nid)}">${esc(byId[nid]?.name || nid)}</button>`).join('')}
+            </div>
+          </div>
+        `).join('');
+        provGrid.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-prov-jump]');
+          if (b) selectRealm(b.dataset.provJump, true);
+        });
+
+        // Beasts
+        beastsGrid.innerHTML = beasts.map(b => `
+          <article class="beast-card" id="beast-${esc(b.id)}">
+            <img class="beast-art" src="${esc(b.img)}" alt="${esc(b.name)} Bound Beast card" loading="lazy"
+                 data-lb-img="${esc(b.img)}" data-lb-cap="${esc(b.name)} — Bound Power: ${esc(b.power)}">
+            <div class="beast-body">
+              <h3>${esc(b.name)}</h3>
+              <div class="beast-sub">Lair: ${esc(byId[b.lairId]?.name || b.lairId)} · Home Faction: ${esc(FAC_LABEL[b.homeFaction] || b.homeFaction)} · HP ${b.hp}</div>
+              <div class="beast-rule"><strong>Hunt Reward:</strong> ${esc(b.rewardText)} (+3 extra Glory for ${esc(FAC_LABEL[b.homeFaction] || b.homeFaction)}).</div>
+              <div class="beast-rule"><strong>Combat Trait (${esc(b.trait)}):</strong> ${esc(b.traitDesc)}</div>
+              <div class="beast-rule"><strong>Bound Power (${esc(b.power)}):</strong> ${esc(b.powerDesc)}</div>
+            </div>
+          </article>
+        `).join('');
+
+        renderTable();
+        selectRealm('olympus', false);
+        setTimeout(handleHash, 50);
+      });
+  })();
+  </script>
 </body>
 </html>

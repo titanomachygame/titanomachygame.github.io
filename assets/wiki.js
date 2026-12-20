@@ -140,24 +140,46 @@
   const resultsEl = modal.querySelector('#wiki-search-results');
 
   let fullIndex = [...SEARCH_INDEX];
-  let godsLoaded = false;
+  let extraLoaded = false;
 
-  const loadGodsIndex = async () => {
-    if (godsLoaded) return;
-    godsLoaded = true;
+  const loadExtraIndex = async () => {
+    if (extraLoaded) return;
+    extraLoaded = true;
+    const added = [];
     try {
-      const resp = await fetch('assets/data/gods.json');
-      if (!resp.ok) return;
-      const data = await resp.json();
-      const facNames = Object.fromEntries((data.factions || []).map(f => [f.id, f.name]));
-      const godHits = (data.patrons || []).map(g => ({
-        title: `${g.name} — ${g.title}`,
-        cat: `Patron · ${facNames[g.fac] || g.fac} · ${g.persona}`,
-        href: `factions.html#god-${g.id}`,
-        desc: g.power,
-      }));
-      fullIndex = [...SEARCH_INDEX, ...godHits];
-      if (modal.classList.contains('open')) renderHits(input.value);
+      const [gResp, mResp] = await Promise.all([
+        fetch('assets/data/gods.json').catch(() => null),
+        fetch('assets/data/map.json').catch(() => null),
+      ]);
+      if (gResp && gResp.ok) {
+        const data = await gResp.json();
+        const facNames = Object.fromEntries((data.factions || []).map(f => [f.id, f.name]));
+        (data.patrons || []).forEach(g => added.push({
+          title: `${g.name} — ${g.title}`,
+          cat: `Patron · ${facNames[g.fac] || g.fac} · ${g.persona}`,
+          href: `factions.html#god-${g.id}`,
+          desc: g.power,
+        }));
+      }
+      if (mResp && mResp.ok) {
+        const mdata = await mResp.json();
+        (mdata.realms || []).forEach(r => added.push({
+          title: r.name,
+          cat: `Realm · ${r.suit} · ${r.yieldText}`,
+          href: `map.html#realm-${r.id}`,
+          desc: r.special || r.perk || r.traits.join(', '),
+        }));
+        (mdata.beasts || []).forEach(b => added.push({
+          title: `${b.name} (HP ${b.hp})`,
+          cat: `Monster & Bound Beast · ${b.trait}`,
+          href: `map.html#beast-${b.id}`,
+          desc: `${b.power}: ${b.powerDesc}`,
+        }));
+      }
+      if (added.length) {
+        fullIndex = [...SEARCH_INDEX, ...added];
+        if (modal.classList.contains('open')) renderHits(input.value);
+      }
     } catch (_) {}
   };
 
@@ -183,7 +205,7 @@
     modal.classList.add('open');
     input.value = '';
     renderHits('');
-    loadGodsIndex();
+    loadExtraIndex();
     setTimeout(() => input.focus(), 20);
   };
   const closeSearch = () => modal.classList.remove('open');

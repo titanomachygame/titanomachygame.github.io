@@ -717,6 +717,140 @@ h3 {
   flex: 1;
 }
 
+/* ── Interactive Map & Beasts ─────────────────────────── */
+.map-stage-wrap {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+  margin: 14px 0 18px;
+}
+.map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.map-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid #f5d48a;
+  background: rgba(12, 16, 26, 0.9);
+  color: #f6f1e4;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  z-index: 3;
+}
+.map-pin:hover { transform: translate(-50%, -50%) scale(1.2); z-index: 5; }
+.map-pin.is-home { width: 30px; height: 30px; border-width: 2.5px; }
+.map-pin.is-tartarus { border-color: #e45d4a; background: rgba(45, 10, 12, 0.95); }
+.map-pin.is-adj { box-shadow: 0 0 0 3px rgba(245, 212, 138, 0.55), 0 4px 12px rgba(0, 0, 0, 0.8); }
+.map-pin.is-selected {
+  transform: translate(-50%, -50%) scale(1.28);
+  background: var(--gold);
+  color: #140e04;
+  box-shadow: 0 0 0 4px rgba(245, 212, 138, 0.45), 0 0 22px rgba(228, 185, 98, 0.8);
+  z-index: 6;
+}
+.map-pin-label {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 12, 18, 0.88);
+  border: 1px solid rgba(217, 173, 91, 0.35);
+  color: #f6f1e4;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.realm-inspector {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+.inspector-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.inspector-top h3 { margin: 0; font-size: 20px; color: var(--gold-bright); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.adj-btn {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.adj-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+
+.beast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.beast-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+.beast-card.highlight { box-shadow: 0 0 0 2px var(--gold), 0 0 24px rgba(228, 185, 98, 0.35); }
+.beast-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  background: var(--bg-elev);
+}
+.beast-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.beast-body h3 { margin: 0; font-size: 16px; color: var(--gold-bright); }
+.beast-sub { font-size: 12px; color: var(--text-muted); }
+.beast-rule { font-size: 12.5px; color: var(--text-dim); line-height: 1.48; }
+.beast-rule strong { color: var(--text); }
+
+@media (max-width: 860px) {
+  .beast-grid { grid-template-columns: 1fr; }
+  .map-pin-label { display: none; }
+}
+@media (max-width: 520px) {
+  .beast-card { grid-template-columns: 1fr; }
+  .beast-art { max-height: 200px; }
+}
+
 /* ── Tables, Callouts, Gallery ────────────────────────── */
 .wiki-table-wrap { overflow-x: auto; margin: 14px 0; border-radius: var(--radius-sm); border: 1px solid var(--border); }
 .wiki-table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--bg-card); }
