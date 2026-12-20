@@ -1,32 +1,44 @@
 (() => {
+  const ICONS = {
+    home: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>',
+    play: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>',
+    gods: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>',
+    map: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3-6-3z"/><path d="M9 4v13M15 7v13"/></svg>',
+    camp: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    cards: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="12" height="17" rx="2"/><path d="M16 7h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9"/></svg>',
+    dev: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.7 3.7z"/></svg>',
+    help: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
+    lock: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  };
+
   const NAV = [
     {
       heading: 'Getting Started',
       items: [
-        { label: 'Wiki Home', href: 'index.html', icon: '🏛️' },
-        { label: 'How to Play', href: 'how-to-play.html', icon: '⚔️' },
+        { label: 'Wiki Home', href: 'index.html', icon: ICONS.home },
+        { label: 'How to Play', href: 'how-to-play.html', icon: ICONS.play },
       ],
     },
     {
       heading: 'World & Lore',
       items: [
-        { label: 'Factions & 48 Gods', href: 'factions.html', icon: '⚡', badge: '48' },
-        { label: 'Map & 17 Realms', href: 'map.html', icon: '🗺️', badge: '17' },
-        { label: 'Story Campaign', href: 'campaign.html', icon: '📜', badge: '8 Ch' },
+        { label: 'Factions & 48 Gods', href: 'factions.html', icon: ICONS.gods, badge: '48' },
+        { label: 'Map & 17 Realms', href: 'map.html', icon: ICONS.map, badge: '17' },
+        { label: 'Story Campaign', href: 'campaign.html', icon: ICONS.camp, badge: '8 Ch' },
       ],
     },
     {
       heading: 'Compendium',
       items: [
-        { label: 'Cards, Events & Vault', href: 'cards.html', icon: '🃏', badge: '210' },
+        { label: 'Cards, Events & Vault', href: 'cards.html', icon: ICONS.cards, badge: '210' },
       ],
     },
     {
       heading: 'Updates & Help',
       items: [
-        { label: 'Patch Notes & Devlog', href: 'devlog.html', icon: '🛠️' },
-        { label: 'Support & FAQ', href: 'support.html', icon: '💬' },
-        { label: 'Privacy Policy', href: 'privacy.html', icon: '🔒' },
+        { label: 'Patch Notes & Devlog', href: 'devlog.html', icon: ICONS.dev },
+        { label: 'Support & FAQ', href: 'support.html', icon: ICONS.help },
+        { label: 'Privacy Policy', href: 'privacy.html', icon: ICONS.lock },
       ],
     },
   ];
@@ -103,10 +115,42 @@
           ${headings.map(h => `<li class="lvl-${h.tagName === 'H3' ? '3' : '2'}"><a href="#${h.id}">${h.textContent}</a></li>`).join('')}
         </ul>
       `;
+      const tocLinks = new Map(Array.from(tocRail.querySelectorAll('a')).map(a => [a.getAttribute('href').slice(1), a]));
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            tocLinks.forEach(a => a.classList.remove('active'));
+            tocLinks.get(en.target.id)?.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-72px 0px -70% 0px', threshold: 0 });
+      headings.forEach(h => obs.observe(h));
     } else {
       tocRail.innerHTML = '<div class="toc-title">Titanomachy Wiki</div><p style="font-size:12px;color:var(--text-muted)">Use the left navigation or press Ctrl+K to jump anywhere.</p>';
     }
   }
+
+  // Reading progress bar & Back to Top button
+  const prog = document.createElement('div');
+  prog.className = 'read-progress';
+  document.body.appendChild(prog);
+
+  const backTop = document.createElement('button');
+  backTop.className = 'back-top';
+  backTop.type = 'button';
+  backTop.setAttribute('aria-label', 'Back to top');
+  backTop.textContent = '↑';
+  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(backTop);
+
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    prog.style.width = max > 0 ? Math.min(100, (window.scrollY / max) * 100) + '%' : '0%';
+    backTop.classList.toggle('show', window.scrollY > 420);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   // Mobile Drawer
   const scrim = document.createElement('div');

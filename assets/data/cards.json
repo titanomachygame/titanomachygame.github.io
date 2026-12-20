@@ -3,149 +3,178 @@
     {
       "id": "dawn",
       "name": "Dawn of the War",
-      "desc": "Every faction gains +1 Aether."
+      "desc": "Every faction gains +1 Aether.",
+      "img": "assets/img/cards/fate_dawn.webp"
     },
     {
       "id": "golden_age",
       "name": "Golden Age of Kronos",
-      "desc": "Year-end Aether income is doubled."
+      "desc": "Year-end Aether income is doubled.",
+      "img": "assets/img/cards/fate_golden_age.webp"
     },
     {
       "id": "ares_frenzy",
       "name": "Frenzy of Ares",
-      "desc": "Every battle won grants +2 bonus Glory."
+      "desc": "Every battle won grants +2 bonus Glory.",
+      "img": "assets/img/cards/fate_ares_frenzy.webp"
     },
     {
       "id": "forge",
       "name": "Forge of Hephaestus",
-      "desc": "Boons & Relics cost 2 less Aether this Year."
+      "desc": "Boons & Relics cost 2 less Aether this Year.",
+      "img": "assets/img/cards/fate_forge.webp"
     },
     {
       "id": "oracle",
       "name": "Vision of the Oracle",
-      "desc": "Draw 1 extra Fate Card this Year (you still keep 2)."
+      "desc": "Draw 1 extra Fate Card this Year (you still keep 2).",
+      "img": "assets/img/cards/fate_oracle.webp"
     },
     {
       "id": "muster",
       "name": "March of the Titans",
-      "desc": "Every faction musters +2 troops at its capital."
+      "desc": "Every faction musters +2 troops at its capital.",
+      "img": "assets/img/cards/fate_muster.webp"
     },
     {
       "id": "harvest",
       "name": "Harvest of Gaia",
-      "desc": "Every realm you rule yields +1 Aether at Year end."
+      "desc": "Every realm you rule yields +1 Aether at Year end.",
+      "img": "assets/img/cards/fate_harvest.webp"
     },
     {
       "id": "eclipse",
       "name": "Great Eclipse",
-      "desc": "No redraws this Year — but you keep ALL your cards."
+      "desc": "No redraws this Year — but you keep ALL your cards.",
+      "img": "assets/img/cards/fate_eclipse.webp"
     },
     {
       "id": "aegis_zeus",
       "name": "Aegis of Zeus",
-      "desc": "Every defender blocks 1 extra hit this Year."
+      "desc": "Every defender blocks 1 extra hit this Year.",
+      "img": "assets/img/cards/fate_aegis_zeus.webp"
     },
     {
       "id": "hermes_winds",
       "name": "Winds of Hermes",
-      "desc": "Every march can carry 2 more troops this Year."
+      "desc": "Every march can carry 2 more troops this Year.",
+      "img": "assets/img/cards/fate_hermes_winds.webp"
     },
     {
       "id": "poseidon_storm",
       "name": "Storm of Poseidon",
-      "desc": "At Year end, every army on a Sea realm loses 1 troop."
+      "desc": "At Year end, every army on a Sea realm loses 1 troop.",
+      "img": "assets/img/cards/fate_poseidon_storm.webp"
     },
     {
       "id": "athena_wisdom",
       "name": "Wisdom of Athena",
-      "desc": "Everyone gets +1 Redraw every turn this Year."
+      "desc": "Everyone gets +1 Redraw every turn this Year.",
+      "img": "assets/img/cards/fate_athena_wisdom.webp"
     },
     {
       "id": "demeter_grief",
       "name": "Grief of Demeter",
-      "desc": "No Aether is earned at the end of this Year."
+      "desc": "No Aether is earned at the end of this Year.",
+      "img": "assets/img/cards/fate_demeter_grief.webp"
     },
     {
       "id": "hera_favour",
       "name": "Favour of Hera",
-      "desc": "At Year end, every Monument gives its owner +2 Glory."
+      "desc": "At Year end, every Monument gives its owner +2 Glory.",
+      "img": "assets/img/cards/fate_hera_favour.webp"
     },
     {
       "id": "revels",
       "name": "Revels of Dionysus",
-      "desc": "At Year end, whoever rules the fewest realms gains +4 Glory & +2 Aether."
+      "desc": "At Year end, whoever rules the fewest realms gains +4 Glory & +2 Aether.",
+      "img": "assets/img/cards/fate_revels.webp"
     },
     {
       "id": "nemesis",
       "name": "Scales of Nemesis",
-      "desc": "At Year end, the Glory leader loses 3 Glory and the last gains 3."
+      "desc": "At Year end, the Glory leader loses 3 Glory and the last gains 3.",
+      "img": "assets/img/cards/fate_nemesis.webp"
     },
     {
       "id": "apollo_light",
       "name": "Light of Apollo",
-      "desc": "At Year end, each Oracle realm gives its ruler +3 Glory."
+      "desc": "At Year end, each Oracle realm gives its ruler +3 Glory.",
+      "img": "assets/img/cards/fate_apollo_light.webp"
     },
     {
       "id": "hecate",
       "name": "Crossroads of Hecate",
-      "desc": "Everyone gains 3 Aether — but the Vault is sealed this Year."
+      "desc": "Everyone gains 3 Aether — but the Vault is sealed this Year.",
+      "img": "assets/img/cards/fate_hecate.webp"
     },
     {
       "id": "artemis_hunt",
       "name": "Hunt of Artemis",
-      "desc": "Every Guardian and Typhon loses 1 strength."
+      "desc": "Every Guardian and Typhon loses 1 strength.",
+      "img": "assets/img/cards/fate_artemis_hunt.webp"
     },
     {
       "id": "kronos_turn",
       "name": "Hourglass of Kronos",
-      "desc": "This Year the faction with the least Glory plays first."
+      "desc": "This Year the faction with the least Glory plays first.",
+      "img": "assets/img/cards/fate_kronos_turn.webp"
     },
     {
       "id": "stolen_fire",
       "name": "The Stolen Fire",
-      "desc": "Every faction's next battle strikes 2 harder."
+      "desc": "Every faction's next battle strikes 2 harder.",
+      "img": "assets/img/cards/fate_stolen_fire.webp"
     },
     {
       "id": "styx_oath",
       "name": "Oath of the Styx",
-      "desc": "An army defending its own Home blocks 3 hits this Year."
+      "desc": "An army defending its own Home blocks 3 hits this Year.",
+      "img": "assets/img/cards/fate_styx_oath.webp"
     },
     {
       "id": "pan_panic",
       "name": "Panic of Pan",
-      "desc": "Every army of 6 or more troops loses 2 as panic spreads."
+      "desc": "Every army of 6 or more troops loses 2 as panic spreads.",
+      "img": "assets/img/cards/fate_pan_panic.webp"
     },
     {
       "id": "atlas_burden",
       "name": "Burden of Atlas",
-      "desc": "At Year end, pay 1 Aether per Monument you own — or lose 1 Glory each."
+      "desc": "At Year end, pay 1 Aether per Monument you own — or lose 1 Glory each.",
+      "img": "assets/img/cards/fate_atlas_burden.webp"
     }
   ],
   "worldEvents": [
     {
       "id": "hekatoncheires",
       "name": "The Hundred-Handed Rise",
-      "desc": "The Hundred-Handed break out of the deep. Whoever rules Tartarus gains 3 troops there and 3 Glory. If no one does, they strike the largest army of every faction (-1 troop)."
+      "desc": "The Hundred-Handed break out of the deep. Whoever rules Tartarus gains 3 troops there and 3 Glory. If no one does, they strike the largest army of every faction (-1 troop).",
+      "img": "assets/img/cards/world_hekatoncheires.webp"
     },
     {
       "id": "flood",
       "name": "The Flood of Deucalion",
-      "desc": "The sea rises: every army in a coastal realm loses 1 troop (never its last), and no one can cross the sea this Year."
+      "desc": "The sea rises: every army in a coastal realm loses 1 troop (never its last), and no one can cross the sea this Year.",
+      "img": "assets/img/cards/world_flood.webp"
     },
     {
       "id": "fleece",
       "name": "The Golden Fleece",
-      "desc": "The Golden Fleece appears in a realm. The first faction to march in and rule it wins a free Relic (or 5 Glory if none is left) and 2 Glory."
+      "desc": "The Golden Fleece appears in a realm. The first faction to march in and rule it wins a free Relic (or 5 Glory if none is left) and 2 Glory.",
+      "img": "assets/img/cards/world_fleece.webp"
     },
     {
       "id": "truce",
       "name": "The Sacred Truce",
-      "desc": "No battles between factions this Year: armies cannot march into enemy realms. Every Monument built or upgraded this Year brings 2 more Glory."
+      "desc": "No battles between factions this Year: armies cannot march into enemy realms. Every Monument built or upgraded this Year brings 2 more Glory.",
+      "img": "assets/img/cards/world_truce.webp"
     },
     {
       "id": "giants",
       "name": "The Rise of the Giants",
-      "desc": "Giants seize two free realms. Drive them out in a Hunt (3 strength) for 3 Glory and 1 Aether each."
+      "desc": "Giants seize two free realms. Drive them out in a Hunt (3 strength) for 3 Glory and 1 Aether each.",
+      "img": "assets/img/cards/world_giants.webp"
     }
   ],
   "prophecies": [
@@ -153,285 +182,337 @@
       "id": "prov_lord",
       "name": "Sovereign of a Realm",
       "vp": 6,
-      "desc": "Control all 4 regions of any single Province at Year end."
+      "desc": "Control all 4 regions of any single Province at Year end.",
+      "img": "assets/img/cards/proph_prov_lord.webp"
     },
     {
       "id": "oracle_twin",
       "name": "Voice of Both Oracles",
       "vp": 6,
-      "desc": "Hold both Oak of Dodona and Delphic Crags simultaneously."
+      "desc": "Hold both Oak of Dodona and Delphic Crags simultaneously.",
+      "img": "assets/img/cards/proph_oracle_twin.webp"
     },
     {
       "id": "sea_master",
       "name": "Thalassocracy",
       "vp": 6,
-      "desc": "Rule at least 3 Pelagos (Sea) regions at the same time."
+      "desc": "Rule at least 3 Pelagos (Sea) regions at the same time.",
+      "img": "assets/img/cards/proph_sea_master.webp"
     },
     {
       "id": "wonder_king",
       "name": "Immortal Architect",
       "vp": 6,
-      "desc": "Raise a Tier III Divine Wonder anywhere on the map."
+      "desc": "Raise a Tier III Divine Wonder anywhere on the map.",
+      "img": "assets/img/cards/proph_wonder_king.webp"
     },
     {
       "id": "beast_bane",
       "name": "Slayer of Monsters",
       "vp": 6,
-      "desc": "Slay a Mythic Guardian (or Typhon)."
+      "desc": "Slay a Mythic Guardian (or Typhon).",
+      "img": "assets/img/cards/proph_beast_bane.webp"
     },
     {
       "id": "warlord",
       "name": "Blood & Bronze",
       "vp": 6,
-      "desc": "Win at least 3 battles against rival factions."
+      "desc": "Win at least 3 battles against rival factions.",
+      "img": "assets/img/cards/proph_warlord.webp"
     },
     {
       "id": "relic_hoard",
       "name": "Keeper of Relics",
       "vp": 6,
-      "desc": "Forge at least 2 Mythic Relics in the Divine Vault."
+      "desc": "Forge at least 2 Mythic Relics in the Divine Vault.",
+      "img": "assets/img/cards/proph_relic_hoard.webp"
     },
     {
       "id": "aether_lord",
       "name": "Aether Sovereign",
       "vp": 6,
-      "desc": "Amass 12 or more Aether at once."
+      "desc": "Amass 12 or more Aether at once.",
+      "img": "assets/img/cards/proph_aether_lord.webp"
     },
     {
       "id": "home_fortress",
       "name": "Unbroken Home",
       "vp": 6,
-      "desc": "Keep 10 or more troops at your Home."
+      "desc": "Keep 10 or more troops at your Home.",
+      "img": "assets/img/cards/proph_home_fortress.webp"
     },
     {
       "id": "peak_lord",
       "name": "Lord of the Peaks",
       "vp": 6,
-      "desc": "Rule 2 Mountain Peaks besides your Home."
+      "desc": "Rule 2 Mountain Peaks besides your Home.",
+      "img": "assets/img/cards/proph_peak_lord.webp"
     },
     {
       "id": "army_vast",
       "name": "Host of Thousands",
       "vp": 6,
-      "desc": "Have 20 or more troops across the map."
+      "desc": "Have 20 or more troops across the map.",
+      "img": "assets/img/cards/proph_army_vast.webp"
     },
     {
       "id": "all_suits",
       "name": "Balance of Elements",
       "vp": 6,
-      "desc": "Rule a Sky, an Earth and a Sea realm at once."
+      "desc": "Rule a Sky, an Earth and a Sea realm at once.",
+      "img": "assets/img/cards/proph_all_suits.webp"
     },
     {
       "id": "first_among",
       "name": "First Among Gods",
       "vp": 6,
-      "desc": "In Year 3 or later, lead every rival by 5+ Glory."
+      "desc": "In Year 3 or later, lead every rival by 5+ Glory.",
+      "img": "assets/img/cards/proph_first_among.webp"
     },
     {
       "id": "north_gate",
       "name": "Gate of the North",
       "vp": 6,
-      "desc": "Hold Peneus Gorge or Thrace with 3 or more troops."
+      "desc": "Hold Peneus Gorge or Thrace with 3 or more troops.",
+      "img": "assets/img/cards/proph_north_gate.webp"
     },
     {
       "id": "sea_temple",
       "name": "Temple by the Sea",
       "vp": 6,
-      "desc": "Own a Monument in a Sea or coastal realm."
+      "desc": "Own a Monument in a Sea or coastal realm.",
+      "img": "assets/img/cards/proph_sea_temple.webp"
     },
     {
       "id": "far_reach",
       "name": "At Their Gates",
       "vp": 6,
-      "desc": "Rule 2 realms that border rival Homes."
+      "desc": "Rule 2 realms that border rival Homes.",
+      "img": "assets/img/cards/proph_far_reach.webp"
     },
     {
       "id": "lair_tamer",
       "name": "Tamer of Lairs",
       "vp": 6,
-      "desc": "Rule a realm whose monster has been slain."
+      "desc": "Rule a realm whose monster has been slain.",
+      "img": "assets/img/cards/proph_lair_tamer.webp"
     },
     {
       "id": "people_shield",
       "name": "Shield of the People",
       "vp": 6,
-      "desc": "Win a battle as the defender."
+      "desc": "Win a battle as the defender.",
+      "img": "assets/img/cards/proph_people_shield.webp"
     },
     {
       "id": "watchfires",
       "name": "Watchfires",
       "vp": 6,
-      "desc": "Have troops in 5 different realms at once."
+      "desc": "Have troops in 5 different realms at once.",
+      "img": "assets/img/cards/proph_watchfires.webp"
     },
     {
       "id": "early_smith",
       "name": "The Swift Smith",
       "vp": 6,
-      "desc": "Forge a Relic before Year 3."
+      "desc": "Forge a Relic before Year 3.",
+      "img": "assets/img/cards/proph_early_smith.webp"
     }
   ],
   "quests": [
     {
       "id": "twin_oracles",
       "name": "Voice of the Oracles",
-      "desc": "Rule both Oak of Dodona & Delphic Crags (+8 Glory, +3 Aether)."
+      "desc": "Rule both Oak of Dodona & Delphic Crags (+8 Glory, +3 Aether).",
+      "img": "assets/img/cards/quest_twin_oracles.webp"
     },
     {
       "id": "master_builder",
       "name": "Architect of Immortals",
-      "desc": "Control 3+ Monuments (+6 Glory & +1 Permanent Fate Card)."
+      "desc": "Control 3+ Monuments (+6 Glory & +1 Permanent Fate Card).",
+      "img": "assets/img/cards/quest_master_builder.webp"
     },
     {
       "id": "sea_hegemon",
       "name": "Lord of the Pelagos",
-      "desc": "Rule Aegean, Euboea & Cyclades (+8 Glory, +3 Aether)."
+      "desc": "Rule Aegean, Euboea & Cyclades (+8 Glory, +3 Aether).",
+      "img": "assets/img/cards/quest_sea_hegemon.webp"
     },
     {
       "id": "pantheon_scholar",
       "name": "Scholar of the Vault",
-      "desc": "Unlock 4+ Faction Boons (+7 Glory, +3 Capital Troops)."
+      "desc": "Unlock 4+ Faction Boons (+7 Glory, +3 Capital Troops).",
+      "img": "assets/img/cards/quest_pantheon_scholar.webp"
     },
     {
       "id": "warlord_glory",
       "name": "Ascended Demigod",
-      "desc": "Raise your Champion ★ to Level 3 (+8 Glory, +2 Aether)."
+      "desc": "Raise your Champion ★ to Level 3 (+8 Glory, +2 Aether).",
+      "img": "assets/img/cards/quest_warlord_glory.webp"
     },
     {
       "id": "tartarus_lord",
       "name": "Master of the Abyss",
-      "desc": "Rule the Open Gates of Tartarus (+10 Glory)."
+      "desc": "Rule the Open Gates of Tartarus (+10 Glory).",
+      "img": "assets/img/cards/quest_tartarus_lord.webp"
     },
     {
       "id": "sacker",
       "name": "Fall of a Capital",
-      "desc": "Rule a rival faction's Home (+10 Glory)."
+      "desc": "Rule a rival faction's Home (+10 Glory).",
+      "img": "assets/img/cards/quest_sacker.webp"
     },
     {
       "id": "great_host",
       "name": "The Great Host",
-      "desc": "Gather 15+ troops in a single realm (+6 Glory, +2 Aether)."
+      "desc": "Gather 15+ troops in a single realm (+6 Glory, +2 Aether).",
+      "img": "assets/img/cards/quest_great_host.webp"
     },
     {
       "id": "land_sea",
       "name": "Lord of Land & Sea",
-      "desc": "Rule a Sea realm and 2 Mountain Peaks at once (+7 Glory, +2 Aether)."
+      "desc": "Rule a Sea realm and 2 Mountain Peaks at once (+7 Glory, +2 Aether).",
+      "img": "assets/img/cards/quest_land_sea.webp"
     },
     {
       "id": "heart_hellas",
       "name": "Heart of Hellas",
-      "desc": "Rule 2 of Thessalian Plain, Peneus Gorge & Pelion Ridge (+8 Glory, +2 Home troops)."
+      "desc": "Rule 2 of Thessalian Plain, Peneus Gorge & Pelion Ridge (+8 Glory, +2 Home troops).",
+      "img": "assets/img/cards/quest_heart_hellas.webp"
     },
     {
       "id": "ends_earth",
       "name": "Ends of the Earth",
-      "desc": "Rule realms in all 4 Provinces (+7 Glory, +3 Aether)."
+      "desc": "Rule realms in all 4 Provinces (+7 Glory, +3 Aether).",
+      "img": "assets/img/cards/quest_ends_earth.webp"
     },
     {
       "id": "gifts_heaven",
       "name": "Gifts of Heaven",
-      "desc": "Own 2 Boons and 1 Relic (+6 Glory, +3 Aether)."
+      "desc": "Own 2 Boons and 1 Relic (+6 Glory, +3 Aether).",
+      "img": "assets/img/cards/quest_gifts_heaven.webp"
     },
     {
       "id": "deep_gold",
       "name": "Pact with the Deep",
-      "desc": "Forge a Relic after the Gates of Tartarus open (+6 Glory, +2 Aether)."
+      "desc": "Forge a Relic after the Gates of Tartarus open (+6 Glory, +2 Aether).",
+      "img": "assets/img/cards/quest_deep_gold.webp"
     },
     {
       "id": "empire_eight",
       "name": "Wide Empire",
-      "desc": "Rule 6 realms at once (+10 Glory)."
+      "desc": "Rule 6 realms at once (+10 Glory).",
+      "img": "assets/img/cards/quest_empire_eight.webp"
     }
   ],
   "blessings": [
     {
       "id": "sky_raid",
       "name": "Sky Raid",
-      "desc": "Bolt & Wave marches gain +2 extra movement capacity."
+      "desc": "Bolt & Wave marches gain +2 extra movement capacity.",
+      "img": "assets/img/cards/bless_sky_raid.webp"
     },
     {
       "id": "thunderhd",
       "name": "Thunderhead",
-      "desc": "+3 combat hits whenever attacking Mountain Peaks."
+      "desc": "+3 combat hits whenever attacking Mountain Peaks.",
+      "img": "assets/img/cards/bless_thunderhd.webp"
     },
     {
       "id": "tithe",
       "name": "Aether Tithe",
-      "desc": "Gain +4 Aether immediately & Relics cost -1 Aether."
+      "desc": "Gain +4 Aether immediately & Relics cost -1 Aether.",
+      "img": "assets/img/cards/bless_tithe.webp"
     },
     {
       "id": "oracle_eye",
       "name": "Oracle's Eye",
-      "desc": "+1 extra combat hit in every single battle."
+      "desc": "+1 extra combat hit in every single battle.",
+      "img": "assets/img/cards/bless_oracle_eye.webp"
     },
     {
       "id": "phalanx",
       "name": "Iron Phalanx",
-      "desc": "Block 1 incoming hit whenever you defend."
+      "desc": "Block 1 incoming hit whenever you defend.",
+      "img": "assets/img/cards/bless_phalanx.webp"
     },
     {
       "id": "harvest",
       "name": "Golden Harvest",
-      "desc": "Gain +1 bonus Aether at every Year end while you rule 3+ realms."
+      "desc": "Gain +1 bonus Aether at every Year end while you rule 3+ realms.",
+      "img": "assets/img/cards/bless_harvest.webp"
     },
     {
       "id": "builders",
       "name": "Sacred Builders",
-      "desc": "Building or upgrading Monuments grants +4 extra Glory."
+      "desc": "Building or upgrading Monuments grants +4 extra Glory.",
+      "img": "assets/img/cards/bless_builders.webp"
     },
     {
       "id": "surge",
       "name": "Tidal Surge",
-      "desc": "Gain +1 free troop in your capital every Year."
+      "desc": "Gain +1 free troop in your capital every Year.",
+      "img": "assets/img/cards/bless_surge.webp"
     },
     {
       "id": "hero_wrath",
       "name": "Wrath of Heroes",
-      "desc": "Winning any battle grants +3 extra Glory."
+      "desc": "Winning any battle grants +3 extra Glory.",
+      "img": "assets/img/cards/bless_hero_wrath.webp"
     },
     {
       "id": "seer_hand",
       "name": "Seer's Hand",
-      "desc": "Draw 1 extra Fate Card every turn."
+      "desc": "Draw 1 extra Fate Card every turn.",
+      "img": "assets/img/cards/bless_seer_hand.webp"
     },
     {
       "id": "second_wind",
       "name": "Second Wind",
-      "desc": "+1 Redraw every turn."
+      "desc": "+1 Redraw every turn.",
+      "img": "assets/img/cards/bless_second_wind.webp"
     },
     {
       "id": "plunder",
       "name": "Spoils of War",
-      "desc": "Winning a battle steals 1 Aether from the loser and grants +1 Glory."
+      "desc": "Winning a battle steals 1 Aether from the loser and grants +1 Glory.",
+      "img": "assets/img/cards/bless_plunder.webp"
     },
     {
       "id": "patron_favour",
       "name": "Champion's Favour",
-      "desc": "Your Champion card is +1 stronger in the final battles."
+      "desc": "Your Champion card is +1 stronger in the final battles.",
+      "img": "assets/img/cards/bless_patron_favour.webp"
     },
     {
       "id": "golden_bid",
       "name": "Golden Offering",
-      "desc": "In the final battles, Aether you bid in a battle you lose is returned."
+      "desc": "In the final battles, Aether you bid in a battle you lose is returned.",
+      "img": "assets/img/cards/bless_golden_bid.webp"
     },
     {
       "id": "sacred_ground",
       "name": "Sacred Ground",
-      "desc": "Realms with your Monument block 1 extra hit when defended."
+      "desc": "Realms with your Monument block 1 extra hit when defended.",
+      "img": "assets/img/cards/bless_sacred_ground.webp"
     },
     {
       "id": "muses",
       "name": "Favour of the Muses",
-      "desc": "Boons cost 1 less Aether."
+      "desc": "Boons cost 1 less Aether.",
+      "img": "assets/img/cards/bless_muses.webp"
     },
     {
       "id": "monster_hunt",
       "name": "Monster Hunter",
-      "desc": "Slaying a Guardian or Typhon grants +6 Glory & +2 Aether."
+      "desc": "Slaying a Guardian or Typhon grants +6 Glory & +2 Aether.",
+      "img": "assets/img/cards/bless_monster_hunt.webp"
     },
     {
       "id": "keeper_pride",
       "name": "Keeper's Pride",
-      "desc": "+2 Glory for every Relic you own at every Year end."
+      "desc": "+2 Glory for every Relic you own at every Year end.",
+      "img": "assets/img/cards/bless_keeper_pride.webp"
     }
   ],
   "relics": [
@@ -441,7 +522,8 @@
       "cost": 8,
       "vp": 2,
       "tartarus": false,
-      "desc": "+1 attack hit in all battles & +2 Glory."
+      "desc": "+1 attack hit in all battles & +2 Glory.",
+      "img": "assets/img/cards/relic_bolt.webp"
     },
     {
       "id": "trident",
@@ -449,7 +531,8 @@
       "cost": 8,
       "vp": 2,
       "tartarus": false,
-      "desc": "+2 Aether/Year & +2 Glory."
+      "desc": "+2 Aether/Year & +2 Glory.",
+      "img": "assets/img/cards/relic_trident.webp"
     },
     {
       "id": "helm",
@@ -457,7 +540,8 @@
       "cost": 8,
       "vp": 2,
       "tartarus": false,
-      "desc": "Ignore 1 hit per battle & +2 Glory."
+      "desc": "Ignore 1 hit per battle & +2 Glory.",
+      "img": "assets/img/cards/relic_helm.webp"
     },
     {
       "id": "scythe",
@@ -465,7 +549,8 @@
       "cost": 9,
       "vp": 3,
       "tartarus": false,
-      "desc": "Worth +3 Glory · Razing Monuments grants +2 extra Glory."
+      "desc": "Worth +3 Glory · Razing Monuments grants +2 extra Glory.",
+      "img": "assets/img/cards/relic_scythe.webp"
     },
     {
       "id": "pillar",
@@ -473,7 +558,8 @@
       "cost": 7,
       "vp": 2,
       "tartarus": false,
-      "desc": "+1 troop mustered on Stone & +2 Glory."
+      "desc": "+1 troop mustered on Stone & +2 Glory.",
+      "img": "assets/img/cards/relic_pillar.webp"
     },
     {
       "id": "crown",
@@ -481,7 +567,8 @@
       "cost": 7,
       "vp": 2,
       "tartarus": false,
-      "desc": "+1 Glory at the end of every Year & +2 Glory."
+      "desc": "+1 Glory at the end of every Year & +2 Glory.",
+      "img": "assets/img/cards/relic_crown.webp"
     },
     {
       "id": "cyclops",
@@ -489,7 +576,8 @@
       "cost": 8,
       "vp": 3,
       "tartarus": true,
-      "desc": "Tartarus Ally: +3 Glory & +2 Aether every Year."
+      "desc": "Tartarus Ally: +3 Glory & +2 Aether every Year.",
+      "img": "assets/img/cards/relic_cyclops.webp"
     },
     {
       "id": "heka",
@@ -497,7 +585,8 @@
       "cost": 9,
       "vp": 3,
       "tartarus": true,
-      "desc": "Tartarus Ally: +3 Glory & +2 combat hits!"
+      "desc": "Tartarus Ally: +3 Glory & +2 combat hits!",
+      "img": "assets/img/cards/relic_heka.webp"
     },
     {
       "id": "nike",
@@ -505,7 +594,8 @@
       "cost": 10,
       "vp": 4,
       "tartarus": true,
-      "desc": "Tartarus Ally: +4 Glory & +1 extra Fate Card!"
+      "desc": "Tartarus Ally: +4 Glory & +1 extra Fate Card!",
+      "img": "assets/img/cards/relic_nike.webp"
     }
   ],
   "boons": [
@@ -515,7 +605,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Wings of Hermes",
-      "desc": "+1 extra troop moved on every Bolt & Wings march."
+      "desc": "+1 extra troop moved on every Bolt & Wings march.",
+      "img": "assets/img/cards/boon_olympus_hermes_wing.webp"
     },
     {
       "id": "olympus_delphic_spark",
@@ -523,7 +614,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Oracle’s Foresight",
-      "desc": "+1 extra Free Fate Redraw every turn."
+      "desc": "+1 extra Free Fate Redraw every turn.",
+      "img": "assets/img/cards/boon_olympus_delphic_spark.webp"
     },
     {
       "id": "olympus_olympian_tithe",
@@ -531,7 +623,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Celestial Tithe",
-      "desc": "+1 Aether produced at the end of every Year."
+      "desc": "+1 Aether produced at the end of every Year.",
+      "img": "assets/img/cards/boon_olympus_olympian_tithe.webp"
     },
     {
       "id": "olympus_bronze_hoplite",
@@ -539,7 +632,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Olympian Levy",
-      "desc": "Immediately summon +2 troops at Mount Olympus."
+      "desc": "Immediately summon +2 troops at Mount Olympus.",
+      "img": "assets/img/cards/boon_olympus_bronze_hoplite.webp"
     },
     {
       "id": "olympus_silver_bow",
@@ -547,7 +641,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Arrows of Artemis",
-      "desc": "+1 bonus Glory whenever you win a battle."
+      "desc": "+1 bonus Glory whenever you win a battle.",
+      "img": "assets/img/cards/boon_olympus_silver_bow.webp"
     },
     {
       "id": "olympus_hearth_vow",
@@ -555,7 +650,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Hearth of Hestia",
-      "desc": "Gain +2 Glory immediately."
+      "desc": "Gain +2 Glory immediately.",
+      "img": "assets/img/cards/boon_olympus_hearth_vow.webp"
     },
     {
       "id": "olympus_cyclop_wall",
@@ -563,7 +659,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Cyclopean Ramparts",
-      "desc": "Ignore 1 enemy hit when defending a region."
+      "desc": "Ignore 1 enemy hit when defending a region.",
+      "img": "assets/img/cards/boon_olympus_cyclop_wall.webp"
     },
     {
       "id": "olympus_forge_spark",
@@ -571,7 +668,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Bellows of Hephaestus",
-      "desc": "All Relics & Allies cost 2 less Aether to forge."
+      "desc": "All Relics & Allies cost 2 less Aether to forge.",
+      "img": "assets/img/cards/boon_olympus_forge_spark.webp"
     },
     {
       "id": "olympus_olive_crown",
@@ -579,7 +677,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Athena’s Olive Wreath",
-      "desc": "+1 extra troop whenever you muster or rally."
+      "desc": "+1 extra troop whenever you muster or rally.",
+      "img": "assets/img/cards/boon_olympus_olive_crown.webp"
     },
     {
       "id": "olympus_nectar_cup",
@@ -587,7 +686,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Cup of Ambrosia",
-      "desc": "Immediately summon +3 troops at Mount Olympus."
+      "desc": "Immediately summon +3 troops at Mount Olympus.",
+      "img": "assets/img/cards/boon_olympus_nectar_cup.webp"
     },
     {
       "id": "olympus_aegis_plate",
@@ -595,7 +695,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Shield of Athena",
-      "desc": "Ignore +1 enemy hit in every battle you fight."
+      "desc": "Ignore +1 enemy hit in every battle you fight.",
+      "img": "assets/img/cards/boon_olympus_aegis_plate.webp"
     },
     {
       "id": "olympus_ares_fury",
@@ -603,7 +704,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Wrath of Ares",
-      "desc": "+1 combat hit whenever you attack."
+      "desc": "+1 combat hit whenever you attack.",
+      "img": "assets/img/cards/boon_olympus_ares_fury.webp"
     },
     {
       "id": "olympus_golden_lyre",
@@ -611,7 +713,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Paean of Apollo",
-      "desc": "+1 Glory at the end of every Year."
+      "desc": "+1 Glory at the end of every Year.",
+      "img": "assets/img/cards/boon_olympus_golden_lyre.webp"
     },
     {
       "id": "olympus_harvest_bliss",
@@ -619,7 +722,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Bounty of Demeter",
-      "desc": "+2 Aether at the end of every Year."
+      "desc": "+2 Aether at the end of every Year.",
+      "img": "assets/img/cards/boon_olympus_harvest_bliss.webp"
     },
     {
       "id": "olympus_sea_banner",
@@ -627,7 +731,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Poseidon’s Armada",
-      "desc": "+2 extra troops moved on every march or flight."
+      "desc": "+2 extra troops moved on every march or flight.",
+      "img": "assets/img/cards/boon_olympus_sea_banner.webp"
     },
     {
       "id": "olympus_charm_girdle",
@@ -635,7 +740,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Girdle of Aphrodite",
-      "desc": "Gain +4 Glory immediately."
+      "desc": "Gain +4 Glory immediately.",
+      "img": "assets/img/cards/boon_olympus_charm_girdle.webp"
     },
     {
       "id": "olympus_storm_anvil",
@@ -643,7 +749,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Olympian Armory",
-      "desc": "+1 extra troop on every Stone muster & Horn rally."
+      "desc": "+1 extra troop on every Stone muster & Horn rally.",
+      "img": "assets/img/cards/boon_olympus_storm_anvil.webp"
     },
     {
       "id": "olympus_thunder_oath",
@@ -651,7 +758,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Oath of the Summit",
-      "desc": "+1 additional Glory on every battle victory."
+      "desc": "+1 additional Glory on every battle victory.",
+      "img": "assets/img/cards/boon_olympus_thunder_oath.webp"
     },
     {
       "id": "olympus_eagle_sight",
@@ -659,7 +767,8 @@
       "tier": 2,
       "cost": 7,
       "name": "Zeus’ Golden Eagle",
-      "desc": "+2 extra Free Fate Redraws every turn."
+      "desc": "+2 extra Free Fate Redraws every turn.",
+      "img": "assets/img/cards/boon_olympus_eagle_sight.webp"
     },
     {
       "id": "olympus_underworld_key",
@@ -667,7 +776,8 @@
       "tier": 2,
       "cost": 7,
       "name": "Keys of Asphodel",
-      "desc": "Gain +5 Glory immediately."
+      "desc": "Gain +5 Glory immediately.",
+      "img": "assets/img/cards/boon_olympus_underworld_key.webp"
     },
     {
       "id": "olympus_sky_sovereign",
@@ -675,7 +785,8 @@
       "tier": 3,
       "cost": 8,
       "name": "Crown of the Aether",
-      "desc": "+2 Glory at the end of every Year."
+      "desc": "+2 Glory at the end of every Year.",
+      "img": "assets/img/cards/boon_olympus_sky_sovereign.webp"
     },
     {
       "id": "olympus_storm_legion",
@@ -683,7 +794,8 @@
       "tier": 3,
       "cost": 8,
       "name": "Phalanx of Olympus",
-      "desc": "Immediately muster +6 elite troops at Olympus."
+      "desc": "Immediately muster +6 elite troops at Olympus.",
+      "img": "assets/img/cards/boon_olympus_storm_legion.webp"
     },
     {
       "id": "olympus_lightning_spear",
@@ -691,7 +803,8 @@
       "tier": 3,
       "cost": 8,
       "name": "Astrape Spear",
-      "desc": "+2 combat hits on every attack!"
+      "desc": "+2 combat hits on every attack!",
+      "img": "assets/img/cards/boon_olympus_lightning_spear.webp"
     },
     {
       "id": "olympus_immortal_aegis",
@@ -699,7 +812,8 @@
       "tier": 3,
       "cost": 9,
       "name": "Immortal Aegis",
-      "desc": "Ignore 2 enemy hits in every battle!"
+      "desc": "Ignore 2 enemy hits in every battle!",
+      "img": "assets/img/cards/boon_olympus_immortal_aegis.webp"
     },
     {
       "id": "olympus_trident_dominion",
@@ -707,7 +821,8 @@
       "tier": 3,
       "cost": 9,
       "name": "Dominion of the Seas",
-      "desc": "+3 Aether at the end of every Year."
+      "desc": "+3 Aether at the end of every Year.",
+      "img": "assets/img/cards/boon_olympus_trident_dominion.webp"
     },
     {
       "id": "olympus_hera_throne",
@@ -715,7 +830,8 @@
       "tier": 3,
       "cost": 9,
       "name": "Throne of the Queen",
-      "desc": "Gain +7 Glory immediately!"
+      "desc": "Gain +7 Glory immediately!",
+      "img": "assets/img/cards/boon_olympus_hera_throne.webp"
     },
     {
       "id": "olympus_styx_decree",
@@ -723,7 +839,8 @@
       "tier": 3,
       "cost": 10,
       "name": "Decree of Hades",
-      "desc": "+2 bonus Glory on every battle victory!"
+      "desc": "+2 bonus Glory on every battle victory!",
+      "img": "assets/img/cards/boon_olympus_styx_decree.webp"
     },
     {
       "id": "olympus_master_smith",
@@ -731,7 +848,8 @@
       "tier": 3,
       "cost": 10,
       "name": "Masterwork of Olympus",
-      "desc": "Relics & Allies cost 4 less Aether!"
+      "desc": "Relics & Allies cost 4 less Aether!",
+      "img": "assets/img/cards/boon_olympus_master_smith.webp"
     },
     {
       "id": "olympus_fate_scepter",
@@ -739,7 +857,8 @@
       "tier": 3,
       "cost": 11,
       "name": "Scepter of Fate",
-      "desc": "Permanently draw +1 extra Fate Card every turn!"
+      "desc": "Permanently draw +1 extra Fate Card every turn!",
+      "img": "assets/img/cards/boon_olympus_fate_scepter.webp"
     },
     {
       "id": "olympus_apotheosis",
@@ -747,7 +866,8 @@
       "tier": 3,
       "cost": 11,
       "name": "Olympian Apotheosis",
-      "desc": "Gain +9 Glory immediately — claim the heavens!"
+      "desc": "Gain +9 Glory immediately — claim the heavens!",
+      "img": "assets/img/cards/boon_olympus_apotheosis.webp"
     },
     {
       "id": "titans_iron_march",
@@ -755,7 +875,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Stride of Atlas",
-      "desc": "+1 extra troop moved on every march."
+      "desc": "+1 extra troop moved on every march.",
+      "img": "assets/img/cards/boon_titans_iron_march.webp"
     },
     {
       "id": "titans_obsidian_die",
@@ -763,7 +884,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Oracle of Phoebe",
-      "desc": "+1 extra Free Fate Redraw every turn."
+      "desc": "+1 extra Free Fate Redraw every turn.",
+      "img": "assets/img/cards/boon_titans_obsidian_die.webp"
     },
     {
       "id": "titans_solar_vein",
@@ -771,7 +893,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Embers of Hyperion",
-      "desc": "+1 Aether at the end of every Year."
+      "desc": "+1 Aether at the end of every Year.",
+      "img": "assets/img/cards/boon_titans_solar_vein.webp"
     },
     {
       "id": "titans_othrys_levy",
@@ -779,7 +902,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Othrys Garrison",
-      "desc": "Immediately summon +2 troops at Mount Othrys."
+      "desc": "Immediately summon +2 troops at Mount Othrys.",
+      "img": "assets/img/cards/boon_titans_othrys_levy.webp"
     },
     {
       "id": "titans_blood_scythe",
@@ -787,7 +911,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Edge of the Harpe",
-      "desc": "+1 bonus Glory whenever you win a battle."
+      "desc": "+1 bonus Glory whenever you win a battle.",
+      "img": "assets/img/cards/boon_titans_blood_scythe.webp"
     },
     {
       "id": "titans_golden_age",
@@ -795,7 +920,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Memory of Mnemosyne",
-      "desc": "Gain +2 Glory immediately."
+      "desc": "Gain +2 Glory immediately.",
+      "img": "assets/img/cards/boon_titans_golden_age.webp"
     },
     {
       "id": "titans_basalt_skin",
@@ -803,7 +929,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Basalt Carapace",
-      "desc": "Ignore 1 enemy hit in every battle."
+      "desc": "Ignore 1 enemy hit in every battle.",
+      "img": "assets/img/cards/boon_titans_basalt_skin.webp"
     },
     {
       "id": "titans_titan_foundry",
@@ -811,7 +938,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Volcanic Foundry",
-      "desc": "Relics & Allies cost 2 less Aether to forge."
+      "desc": "Relics & Allies cost 2 less Aether to forge.",
+      "img": "assets/img/cards/boon_titans_titan_foundry.webp"
     },
     {
       "id": "titans_rhea_call",
@@ -819,7 +947,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Call of Rhea",
-      "desc": "+1 extra troop on every muster or rally."
+      "desc": "+1 extra troop on every muster or rally.",
+      "img": "assets/img/cards/boon_titans_rhea_call.webp"
     },
     {
       "id": "titans_magma_cohort",
@@ -827,7 +956,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Othrys Vanguard",
-      "desc": "Immediately summon +3 troops at Mount Othrys."
+      "desc": "Immediately summon +3 troops at Mount Othrys.",
+      "img": "assets/img/cards/boon_titans_magma_cohort.webp"
     },
     {
       "id": "titans_kronos_wrath",
@@ -835,7 +965,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Fury of Kronos",
-      "desc": "+1 combat hit whenever you attack."
+      "desc": "+1 combat hit whenever you attack.",
+      "img": "assets/img/cards/boon_titans_kronos_wrath.webp"
     },
     {
       "id": "titans_themis_scales",
@@ -843,7 +974,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Scales of Themis",
-      "desc": "+1 Glory at the end of every Year."
+      "desc": "+1 Glory at the end of every Year.",
+      "img": "assets/img/cards/boon_titans_themis_scales.webp"
     },
     {
       "id": "titans_helios_chariot",
@@ -851,7 +983,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Solar Chariot",
-      "desc": "+2 extra troops moved on every march or flight."
+      "desc": "+2 extra troops moved on every march or flight.",
+      "img": "assets/img/cards/boon_titans_helios_chariot.webp"
     },
     {
       "id": "titans_lunar_veil",
@@ -859,7 +992,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Silver Crest of Selene",
-      "desc": "Ignore +1 enemy hit in every battle."
+      "desc": "Ignore +1 enemy hit in every battle.",
+      "img": "assets/img/cards/boon_titans_lunar_veil.webp"
     },
     {
       "id": "titans_hecate_torch",
@@ -867,7 +1001,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Torches of Hecate",
-      "desc": "+2 Aether at the end of every Year."
+      "desc": "+2 Aether at the end of every Year.",
+      "img": "assets/img/cards/boon_titans_hecate_torch.webp"
     },
     {
       "id": "titans_coeus_axis",
@@ -875,7 +1010,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Axis of Coeus",
-      "desc": "+2 extra Free Fate Redraws every turn."
+      "desc": "+2 extra Free Fate Redraws every turn.",
+      "img": "assets/img/cards/boon_titans_coeus_axis.webp"
     },
     {
       "id": "titans_pillar_might",
@@ -883,7 +1019,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Burden of the Sky",
-      "desc": "+1 extra troop on every Stone muster & rally."
+      "desc": "+1 extra troop on every Stone muster & rally.",
+      "img": "assets/img/cards/boon_titans_pillar_might.webp"
     },
     {
       "id": "titans_titan_tribute",
@@ -891,7 +1028,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Tithe of the Elders",
-      "desc": "Gain +4 Glory immediately."
+      "desc": "Gain +4 Glory immediately.",
+      "img": "assets/img/cards/boon_titans_titan_tribute.webp"
     },
     {
       "id": "titans_scorched_earth",
@@ -899,7 +1037,8 @@
       "tier": 2,
       "cost": 7,
       "name": "Scorched Conquest",
-      "desc": "+1 additional Glory on every battle victory."
+      "desc": "+1 additional Glory on every battle victory.",
+      "img": "assets/img/cards/boon_titans_scorched_earth.webp"
     },
     {
       "id": "titans_elder_crown",
@@ -907,7 +1046,8 @@
       "tier": 2,
       "cost": 7,
       "name": "Crown of Othrys",
-      "desc": "Gain +5 Glory immediately."
+      "desc": "Gain +5 Glory immediately.",
+      "img": "assets/img/cards/boon_titans_elder_crown.webp"
     },
     {
       "id": "titans_eternal_reign",
@@ -915,7 +1055,8 @@
       "tier": 3,
       "cost": 8,
       "name": "Reign of the Golden Age",
-      "desc": "+2 Glory at the end of every Year."
+      "desc": "+2 Glory at the end of every Year.",
+      "img": "assets/img/cards/boon_titans_eternal_reign.webp"
     },
     {
       "id": "titans_colossus_host",
@@ -923,7 +1064,8 @@
       "tier": 3,
       "cost": 8,
       "name": "Legion of Othrys",
-      "desc": "Immediately muster +6 Titan troops at Othrys."
+      "desc": "Immediately muster +6 Titan troops at Othrys.",
+      "img": "assets/img/cards/boon_titans_colossus_host.webp"
     },
     {
       "id": "titans_obsidian_scythe",
@@ -931,7 +1073,8 @@
       "tier": 3,
       "cost": 8,
       "name": "Adamant Sickle",
-      "desc": "+2 combat hits on every attack!"
+      "desc": "+2 combat hits on every attack!",
+      "img": "assets/img/cards/boon_titans_obsidian_scythe.webp"
     },
     {
       "id": "titans_unbreakable",
@@ -939,7 +1082,8 @@
       "tier": 3,
       "cost": 9,
       "name": "Unbreakable Titan",
-      "desc": "Ignore 2 enemy hits in every battle!"
+      "desc": "Ignore 2 enemy hits in every battle!",
+      "img": "assets/img/cards/boon_titans_unbreakable.webp"
     },
     {
       "id": "titans_solar_furnace",
@@ -947,7 +1091,8 @@
       "tier": 3,
       "cost": 9,
       "name": "Furnace of Helios",
-      "desc": "+3 Aether at the end of every Year."
+      "desc": "+3 Aether at the end of every Year.",
+      "img": "assets/img/cards/boon_titans_solar_furnace.webp"
     },
     {
       "id": "titans_rhea_sovereign",
@@ -955,7 +1100,8 @@
       "tier": 3,
       "cost": 9,
       "name": "Mother of Thrones",
-      "desc": "Gain +7 Glory immediately!"
+      "desc": "Gain +7 Glory immediately!",
+      "img": "assets/img/cards/boon_titans_rhea_sovereign.webp"
     },
     {
       "id": "titans_cataclysm_war",
@@ -963,7 +1109,8 @@
       "tier": 3,
       "cost": 10,
       "name": "Cataclysm of Othrys",
-      "desc": "+2 bonus Glory on every battle victory!"
+      "desc": "+2 bonus Glory on every battle victory!",
+      "img": "assets/img/cards/boon_titans_cataclysm_war.webp"
     },
     {
       "id": "titans_elder_forge",
@@ -971,7 +1118,8 @@
       "tier": 3,
       "cost": 10,
       "name": "Forge of the Firstborn",
-      "desc": "Relics & Allies cost 4 less Aether!"
+      "desc": "Relics & Allies cost 4 less Aether!",
+      "img": "assets/img/cards/boon_titans_elder_forge.webp"
     },
     {
       "id": "titans_time_hourglass",
@@ -979,7 +1127,8 @@
       "tier": 3,
       "cost": 11,
       "name": "Hourglass of Kronos",
-      "desc": "Permanently draw +1 extra Fate Card every turn!"
+      "desc": "Permanently draw +1 extra Fate Card every turn!",
+      "img": "assets/img/cards/boon_titans_time_hourglass.webp"
     },
     {
       "id": "titans_titan_ascension",
@@ -987,7 +1136,8 @@
       "tier": 3,
       "cost": 11,
       "name": "Ascension of Othrys",
-      "desc": "Gain +9 Glory immediately — reclaim the cosmos!"
+      "desc": "Gain +9 Glory immediately — reclaim the cosmos!",
+      "img": "assets/img/cards/boon_titans_titan_ascension.webp"
     },
     {
       "id": "gaia_deep_current",
@@ -995,7 +1145,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Current of Okeanos",
-      "desc": "+1 extra troop moved on every march or flight."
+      "desc": "+1 extra troop moved on every march or flight.",
+      "img": "assets/img/cards/boon_gaia_deep_current.webp"
     },
     {
       "id": "gaia_star_omen",
@@ -1003,7 +1154,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Starlight of Nyx",
-      "desc": "+1 extra Free Fate Redraw every turn."
+      "desc": "+1 extra Free Fate Redraw every turn.",
+      "img": "assets/img/cards/boon_gaia_star_omen.webp"
     },
     {
       "id": "gaia_aether_mist",
@@ -1011,7 +1163,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Breath of Aether",
-      "desc": "+1 Aether at the end of every Year."
+      "desc": "+1 Aether at the end of every Year.",
+      "img": "assets/img/cards/boon_gaia_aether_mist.webp"
     },
     {
       "id": "gaia_earth_born",
@@ -1019,7 +1172,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Earthborn Sprouts",
-      "desc": "Immediately summon +2 troops at Aegean Pelagos."
+      "desc": "Immediately summon +2 troops at Aegean Pelagos.",
+      "img": "assets/img/cards/boon_gaia_earth_born.webp"
     },
     {
       "id": "gaia_reaper_mark",
@@ -1027,7 +1181,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Mark of Thanatos",
-      "desc": "+1 bonus Glory whenever you win a battle."
+      "desc": "+1 bonus Glory whenever you win a battle.",
+      "img": "assets/img/cards/boon_gaia_reaper_mark.webp"
     },
     {
       "id": "gaia_dawn_bloom",
@@ -1035,7 +1190,8 @@
       "tier": 1,
       "cost": 4,
       "name": "First Light of Hemera",
-      "desc": "Gain +2 Glory immediately."
+      "desc": "Gain +2 Glory immediately.",
+      "img": "assets/img/cards/boon_gaia_dawn_bloom.webp"
     },
     {
       "id": "gaia_shadow_cloak",
@@ -1043,7 +1199,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Cloak of Erebus",
-      "desc": "Ignore 1 enemy hit in every battle."
+      "desc": "Ignore 1 enemy hit in every battle.",
+      "img": "assets/img/cards/boon_gaia_shadow_cloak.webp"
     },
     {
       "id": "gaia_abyssal_ore",
@@ -1051,7 +1208,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Veins of the Deep",
-      "desc": "Relics & Allies cost 2 less Aether to forge."
+      "desc": "Relics & Allies cost 2 less Aether to forge.",
+      "img": "assets/img/cards/boon_gaia_abyssal_ore.webp"
     },
     {
       "id": "gaia_tidal_surge",
@@ -1059,7 +1217,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Surge of Pontus",
-      "desc": "+1 extra troop on every muster or rally."
+      "desc": "+1 extra troop on every muster or rally.",
+      "img": "assets/img/cards/boon_gaia_tidal_surge.webp"
     },
     {
       "id": "gaia_dream_guard",
@@ -1067,7 +1226,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Phantoms of Hypnos",
-      "desc": "Immediately summon +3 troops at Aegean Pelagos."
+      "desc": "Immediately summon +3 troops at Aegean Pelagos.",
+      "img": "assets/img/cards/boon_gaia_dream_guard.webp"
     },
     {
       "id": "gaia_nemesis_edge",
@@ -1075,7 +1235,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Blade of Nemesis",
-      "desc": "+1 combat hit whenever you attack."
+      "desc": "+1 combat hit whenever you attack.",
+      "img": "assets/img/cards/boon_gaia_nemesis_edge.webp"
     },
     {
       "id": "gaia_gaia_heart",
@@ -1083,7 +1244,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Heart of Gaia",
-      "desc": "+1 Glory at the end of every Year."
+      "desc": "+1 Glory at the end of every Year.",
+      "img": "assets/img/cards/boon_gaia_gaia_heart.webp"
     },
     {
       "id": "gaia_sky_vault",
@@ -1091,7 +1253,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Vault of Uranus",
-      "desc": "Ignore +1 enemy hit in every battle."
+      "desc": "Ignore +1 enemy hit in every battle.",
+      "img": "assets/img/cards/boon_gaia_sky_vault.webp"
     },
     {
       "id": "gaia_ocean_tide",
@@ -1099,7 +1262,8 @@
       "tier": 2,
       "cost": 5,
       "name": "River of the World",
-      "desc": "+2 extra troops moved on every march or flight."
+      "desc": "+2 extra troops moved on every march or flight.",
+      "img": "assets/img/cards/boon_gaia_ocean_tide.webp"
     },
     {
       "id": "gaia_primordial_well",
@@ -1107,7 +1271,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Well of Creation",
-      "desc": "+2 Aether at the end of every Year."
+      "desc": "+2 Aether at the end of every Year.",
+      "img": "assets/img/cards/boon_gaia_primordial_well.webp"
     },
     {
       "id": "gaia_night_oracle",
@@ -1115,7 +1280,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Veil of Prophecy",
-      "desc": "+2 extra Free Fate Redraws every turn."
+      "desc": "+2 extra Free Fate Redraws every turn.",
+      "img": "assets/img/cards/boon_gaia_night_oracle.webp"
     },
     {
       "id": "gaia_abyss_spawn",
@@ -1123,7 +1289,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Brood of Tartarus",
-      "desc": "+1 extra troop on every Stone muster & rally."
+      "desc": "+1 extra troop on every Stone muster & rally.",
+      "img": "assets/img/cards/boon_gaia_abyss_spawn.webp"
     },
     {
       "id": "gaia_ancient_debt",
@@ -1131,7 +1298,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Balance of Nemesis",
-      "desc": "Gain +4 Glory immediately."
+      "desc": "Gain +4 Glory immediately.",
+      "img": "assets/img/cards/boon_gaia_ancient_debt.webp"
     },
     {
       "id": "gaia_death_harvest",
@@ -1139,7 +1307,8 @@
       "tier": 2,
       "cost": 7,
       "name": "Harvest of Thanatos",
-      "desc": "+1 additional Glory on every battle victory."
+      "desc": "+1 additional Glory on every battle victory.",
+      "img": "assets/img/cards/boon_gaia_death_harvest.webp"
     },
     {
       "id": "gaia_starry_dome",
@@ -1147,7 +1316,8 @@
       "tier": 2,
       "cost": 7,
       "name": "Dome of Uranus",
-      "desc": "Gain +5 Glory immediately."
+      "desc": "Gain +5 Glory immediately.",
+      "img": "assets/img/cards/boon_gaia_starry_dome.webp"
     },
     {
       "id": "gaia_mother_earth",
@@ -1155,7 +1325,8 @@
       "tier": 3,
       "cost": 8,
       "name": "Sovereignty of Gaia",
-      "desc": "+2 Glory at the end of every Year."
+      "desc": "+2 Glory at the end of every Year.",
+      "img": "assets/img/cards/boon_gaia_mother_earth.webp"
     },
     {
       "id": "gaia_abyssal_horde",
@@ -1163,7 +1334,8 @@
       "tier": 3,
       "cost": 8,
       "name": "Host of the Primordials",
-      "desc": "Immediately muster +6 troops at Aegean Pelagos."
+      "desc": "Immediately muster +6 troops at Aegean Pelagos.",
+      "img": "assets/img/cards/boon_gaia_abyssal_horde.webp"
     },
     {
       "id": "gaia_void_fang",
@@ -1171,7 +1343,8 @@
       "tier": 3,
       "cost": 8,
       "name": "Fangs of Erebus",
-      "desc": "+2 combat hits on every attack!"
+      "desc": "+2 combat hits on every attack!",
+      "img": "assets/img/cards/boon_gaia_void_fang.webp"
     },
     {
       "id": "gaia_eternal_night",
@@ -1179,7 +1352,8 @@
       "tier": 3,
       "cost": 9,
       "name": "Shroud of Nyx",
-      "desc": "Ignore 2 enemy hits in every battle!"
+      "desc": "Ignore 2 enemy hits in every battle!",
+      "img": "assets/img/cards/boon_gaia_eternal_night.webp"
     },
     {
       "id": "gaia_endless_sea",
@@ -1187,7 +1361,8 @@
       "tier": 3,
       "cost": 9,
       "name": "Endless Pelagos",
-      "desc": "+3 Aether at the end of every Year."
+      "desc": "+3 Aether at the end of every Year.",
+      "img": "assets/img/cards/boon_gaia_endless_sea.webp"
     },
     {
       "id": "gaia_cosmic_dawn",
@@ -1195,7 +1370,8 @@
       "tier": 3,
       "cost": 9,
       "name": "Eternal Dawn",
-      "desc": "Gain +7 Glory immediately!"
+      "desc": "Gain +7 Glory immediately!",
+      "img": "assets/img/cards/boon_gaia_cosmic_dawn.webp"
     },
     {
       "id": "gaia_soul_reaper",
@@ -1203,7 +1379,8 @@
       "tier": 3,
       "cost": 10,
       "name": "Toll of the Underworld",
-      "desc": "+2 bonus Glory on every battle victory!"
+      "desc": "+2 bonus Glory on every battle victory!",
+      "img": "assets/img/cards/boon_gaia_soul_reaper.webp"
     },
     {
       "id": "gaia_primordial_core",
@@ -1211,7 +1388,8 @@
       "tier": 3,
       "cost": 10,
       "name": "Core of Chaos",
-      "desc": "Relics & Allies cost 4 less Aether!"
+      "desc": "Relics & Allies cost 4 less Aether!",
+      "img": "assets/img/cards/boon_gaia_primordial_core.webp"
     },
     {
       "id": "gaia_loom_of_night",
@@ -1219,7 +1397,8 @@
       "tier": 3,
       "cost": 11,
       "name": "Loom of the Primordials",
-      "desc": "Permanently draw +1 extra Fate Card every turn!"
+      "desc": "Permanently draw +1 extra Fate Card every turn!",
+      "img": "assets/img/cards/boon_gaia_loom_of_night.webp"
     },
     {
       "id": "gaia_world_awakening",
@@ -1227,7 +1406,8 @@
       "tier": 3,
       "cost": 11,
       "name": "Awakening of Gaia",
-      "desc": "Gain +9 Glory immediately — the Earth reclaims all!"
+      "desc": "Gain +9 Glory immediately — the Earth reclaims all!",
+      "img": "assets/img/cards/boon_gaia_world_awakening.webp"
     },
     {
       "id": "prometheus_swift_foot",
@@ -1235,7 +1415,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Stride of Atalanta",
-      "desc": "+1 extra troop moved on every march or flight."
+      "desc": "+1 extra troop moved on every march or flight.",
+      "img": "assets/img/cards/boon_prometheus_swift_foot.webp"
     },
     {
       "id": "prometheus_cunning_plan",
@@ -1243,7 +1424,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Stratagem of Odysseus",
-      "desc": "+1 extra Free Fate Redraw every turn."
+      "desc": "+1 extra Free Fate Redraw every turn.",
+      "img": "assets/img/cards/boon_prometheus_cunning_plan.webp"
     },
     {
       "id": "prometheus_stolen_ember",
@@ -1251,7 +1433,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Stolen Flame",
-      "desc": "+1 Aether at the end of every Year."
+      "desc": "+1 Aether at the end of every Year.",
+      "img": "assets/img/cards/boon_prometheus_stolen_ember.webp"
     },
     {
       "id": "prometheus_argonaut_crew",
@@ -1259,7 +1442,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Crew of the Argo",
-      "desc": "Immediately summon +2 troops at Oak of Dodona."
+      "desc": "Immediately summon +2 troops at Oak of Dodona.",
+      "img": "assets/img/cards/boon_prometheus_argonaut_crew.webp"
     },
     {
       "id": "prometheus_glory_kleos",
@@ -1267,7 +1451,8 @@
       "tier": 1,
       "cost": 3,
       "name": "Kleos of Achilles",
-      "desc": "+1 bonus Glory whenever you win a battle."
+      "desc": "+1 bonus Glory whenever you win a battle.",
+      "img": "assets/img/cards/boon_prometheus_glory_kleos.webp"
     },
     {
       "id": "prometheus_golden_fleece",
@@ -1275,7 +1460,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Glimmer of the Fleece",
-      "desc": "Gain +2 Glory immediately."
+      "desc": "Gain +2 Glory immediately.",
+      "img": "assets/img/cards/boon_prometheus_golden_fleece.webp"
     },
     {
       "id": "prometheus_nemean_pelt",
@@ -1283,7 +1469,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Nemean Lion Pelt",
-      "desc": "Ignore 1 enemy hit in every battle."
+      "desc": "Ignore 1 enemy hit in every battle.",
+      "img": "assets/img/cards/boon_prometheus_nemean_pelt.webp"
     },
     {
       "id": "prometheus_chiron_lore",
@@ -1291,7 +1478,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Wisdom of Chiron",
-      "desc": "Relics & Allies cost 2 less Aether to forge."
+      "desc": "Relics & Allies cost 2 less Aether to forge.",
+      "img": "assets/img/cards/boon_prometheus_chiron_lore.webp"
     },
     {
       "id": "prometheus_healing_rod",
@@ -1299,7 +1487,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Staff of Asclepius",
-      "desc": "+1 extra troop on every muster or rally."
+      "desc": "+1 extra troop on every muster or rally.",
+      "img": "assets/img/cards/boon_prometheus_healing_rod.webp"
     },
     {
       "id": "prometheus_athenian_guard",
@@ -1307,7 +1496,8 @@
       "tier": 1,
       "cost": 4,
       "name": "Guard of Theseus",
-      "desc": "Immediately summon +3 troops at Oak of Dodona."
+      "desc": "Immediately summon +3 troops at Oak of Dodona.",
+      "img": "assets/img/cards/boon_prometheus_athenian_guard.webp"
     },
     {
       "id": "prometheus_heracles_club",
@@ -1315,7 +1505,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Strength of Heracles",
-      "desc": "+1 combat hit whenever you attack."
+      "desc": "+1 combat hit whenever you attack.",
+      "img": "assets/img/cards/boon_prometheus_heracles_club.webp"
     },
     {
       "id": "prometheus_orpheus_hymn",
@@ -1323,7 +1514,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Hymn of Orpheus",
-      "desc": "+1 Glory at the end of every Year."
+      "desc": "+1 Glory at the end of every Year.",
+      "img": "assets/img/cards/boon_prometheus_orpheus_hymn.webp"
     },
     {
       "id": "prometheus_winged_sandals",
@@ -1331,7 +1523,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Sandals of Perseus",
-      "desc": "+2 extra troops moved on every march or flight."
+      "desc": "+2 extra troops moved on every march or flight.",
+      "img": "assets/img/cards/boon_prometheus_winged_sandals.webp"
     },
     {
       "id": "prometheus_bronze_greaves",
@@ -1339,7 +1532,8 @@
       "tier": 2,
       "cost": 5,
       "name": "Armor of Achilles",
-      "desc": "Ignore +1 enemy hit in every battle."
+      "desc": "Ignore +1 enemy hit in every battle.",
+      "img": "assets/img/cards/boon_prometheus_bronze_greaves.webp"
     },
     {
       "id": "prometheus_pandora_hope",
@@ -1347,7 +1541,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Hope of Pandora",
-      "desc": "+2 Aether at the end of every Year."
+      "desc": "+2 Aether at the end of every Year.",
+      "img": "assets/img/cards/boon_prometheus_pandora_hope.webp"
     },
     {
       "id": "prometheus_trojan_guile",
@@ -1355,7 +1550,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Guile of Ithaca",
-      "desc": "+2 extra Free Fate Redraws every turn."
+      "desc": "+2 extra Free Fate Redraws every turn.",
+      "img": "assets/img/cards/boon_prometheus_trojan_guile.webp"
     },
     {
       "id": "prometheus_centaur_school",
@@ -1363,7 +1559,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Training of Chiron",
-      "desc": "+1 extra troop on every Stone muster & rally."
+      "desc": "+1 extra troop on every Stone muster & rally.",
+      "img": "assets/img/cards/boon_prometheus_centaur_school.webp"
     },
     {
       "id": "prometheus_labyrinth_key",
@@ -1371,7 +1568,8 @@
       "tier": 2,
       "cost": 6,
       "name": "Triumph of Theseus",
-      "desc": "Gain +4 Glory immediately."
+      "desc": "Gain +4 Glory immediately.",
+      "img": "assets/img/cards/boon_prometheus_labyrinth_key.webp"
     },
     {
       "id": "prometheus_medusa_shield",
@@ -1379,7 +1577,8 @@
       "tier": 2,
       "cost": 7,
       "name": "Gorgon Aegis",
-      "desc": "+1 additional Glory on every battle victory."
+      "desc": "+1 additional Glory on every battle victory.",
+      "img": "assets/img/cards/boon_prometheus_medusa_shield.webp"
     },
     {
       "id": "prometheus_flame_gift",
@@ -1387,7 +1586,8 @@
       "tier": 2,
       "cost": 7,
       "name": "Gift of Civilization",
-      "desc": "Gain +5 Glory immediately."
+      "desc": "Gain +5 Glory immediately.",
+      "img": "assets/img/cards/boon_prometheus_flame_gift.webp"
     },
     {
       "id": "prometheus_age_of_heroes",
@@ -1395,7 +1595,8 @@
       "tier": 3,
       "cost": 8,
       "name": "Age of Heroes",
-      "desc": "+2 Glory at the end of every Year."
+      "desc": "+2 Glory at the end of every Year.",
+      "img": "assets/img/cards/boon_prometheus_age_of_heroes.webp"
     },
     {
       "id": "prometheus_myrmidon_host",
@@ -1403,7 +1604,8 @@
       "tier": 3,
       "cost": 8,
       "name": "Myrmidon Legion",
-      "desc": "Immediately muster +6 heroes at Oak of Dodona."
+      "desc": "Immediately muster +6 heroes at Oak of Dodona.",
+      "img": "assets/img/cards/boon_prometheus_myrmidon_host.webp"
     },
     {
       "id": "prometheus_twelve_labors",
@@ -1411,7 +1613,8 @@
       "tier": 3,
       "cost": 8,
       "name": "Twelve Labors",
-      "desc": "+2 combat hits on every attack!"
+      "desc": "+2 combat hits on every attack!",
+      "img": "assets/img/cards/boon_prometheus_twelve_labors.webp"
     },
     {
       "id": "prometheus_immortal_cure",
@@ -1419,7 +1622,8 @@
       "tier": 3,
       "cost": 9,
       "name": "Elixir of Asclepius",
-      "desc": "Ignore 2 enemy hits in every battle!"
+      "desc": "Ignore 2 enemy hits in every battle!",
+      "img": "assets/img/cards/boon_prometheus_immortal_cure.webp"
     },
     {
       "id": "prometheus_eternal_fire",
@@ -1427,7 +1631,8 @@
       "tier": 3,
       "cost": 9,
       "name": "Torch of Prometheus",
-      "desc": "+3 Aether at the end of every Year."
+      "desc": "+3 Aether at the end of every Year.",
+      "img": "assets/img/cards/boon_prometheus_eternal_fire.webp"
     },
     {
       "id": "prometheus_epic_odyssey",
@@ -1435,7 +1640,8 @@
       "tier": 3,
       "cost": 9,
       "name": "Song of the Odyssey",
-      "desc": "Gain +7 Glory immediately!"
+      "desc": "Gain +7 Glory immediately!",
+      "img": "assets/img/cards/boon_prometheus_epic_odyssey.webp"
     },
     {
       "id": "prometheus_slayer_legend",
@@ -1443,7 +1649,8 @@
       "tier": 3,
       "cost": 10,
       "name": "Legend of the Slayer",
-      "desc": "+2 bonus Glory on every battle victory!"
+      "desc": "+2 bonus Glory on every battle victory!",
+      "img": "assets/img/cards/boon_prometheus_slayer_legend.webp"
     },
     {
       "id": "prometheus_pandora_vault",
@@ -1451,7 +1658,8 @@
       "tier": 3,
       "cost": 10,
       "name": "Vault of Pandora",
-      "desc": "Relics & Allies cost 4 less Aether!"
+      "desc": "Relics & Allies cost 4 less Aether!",
+      "img": "assets/img/cards/boon_prometheus_pandora_vault.webp"
     },
     {
       "id": "prometheus_defiance_fate",
@@ -1459,7 +1667,8 @@
       "tier": 3,
       "cost": 11,
       "name": "Defiance of Fate",
-      "desc": "Permanently draw +1 extra Fate Card every turn!"
+      "desc": "Permanently draw +1 extra Fate Card every turn!",
+      "img": "assets/img/cards/boon_prometheus_defiance_fate.webp"
     },
     {
       "id": "prometheus_mortal_triumph",
@@ -1467,7 +1676,8 @@
       "tier": 3,
       "cost": 11,
       "name": "Triumph of Mortals",
-      "desc": "Gain +9 Glory immediately — mortals surpass gods!"
+      "desc": "Gain +9 Glory immediately — mortals surpass gods!",
+      "img": "assets/img/cards/boon_prometheus_mortal_triumph.webp"
     }
   ]
 }

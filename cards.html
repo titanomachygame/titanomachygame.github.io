@@ -107,17 +107,35 @@
         if (it.cost != null) badges.push(`<span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">${it.cost} Aether</span>`);
         if (it.vp) badges.push(`<span class="g-tag" style="color:#4ec283;border-color:rgba(78,194,131,.4)">+${it.vp} Glory</span>`);
         if (it.tartarus) badges.push(`<span class="g-tag" style="color:#f08a7a;border-color:rgba(228,93,74,.4)">Tartarus</span>`);
+        const thumb = it.img
+          ? `<img class="comp-thumb" src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" width="58" height="58" data-lb-img="${esc(it.img)}" data-lb-cap="${esc(it.name)} (${esc(it.label)}) — ${esc(it.desc)}">`
+          : '';
         return `
           <article class="comp-card ${cls}" id="${esc(it.anchor)}">
-            <div class="comp-top">
-              <div class="comp-name">${esc(it.name)}</div>
+            <div class="comp-card-art">
+              ${thumb}
+              <div class="comp-body">
+                <div class="comp-top">
+                  <div class="comp-name">${esc(it.name)}</div>
+                </div>
+                <div class="chip-row" style="margin:4px 0">${badges.join('')}</div>
+                <p class="comp-desc">${esc(it.desc)}</p>
+              </div>
             </div>
-            <div class="chip-row" style="margin:2px 0">${badges.join('')}</div>
-            <p class="comp-desc">${esc(it.desc)}</p>
           </article>
         `;
       }).join('');
     };
+
+    grid.addEventListener('click', (e) => {
+      const img = e.target.closest('[data-lb-img]');
+      if (!img) return;
+      const lb = document.querySelector('.lightbox');
+      if (!lb) return;
+      lb.querySelector('img').src = img.dataset.lbImg;
+      lb.querySelector('.lightbox-cap').textContent = img.dataset.lbCap || '';
+      lb.classList.add('open');
+    });
 
     const focusHash = () => {
       const h = location.hash.slice(1);
@@ -174,6 +192,7 @@
           cost: x.cost ?? null,
           vp: x.vp || null,
           tartarus: Boolean(x.tartarus),
+          img: x.img || null,
         }));
         push(d.fateEvents, 'fate', 'Fate Event');
         push(d.worldEvents, 'world', 'World Event');

@@ -192,6 +192,11 @@
           </div>
         `).join('');
         patrons = data.patrons || [];
+        const qFac = new URLSearchParams(location.search).get('fac');
+        if (qFac && FAC_LABEL[qFac]) {
+          state.fac = qFac;
+          document.querySelectorAll('#fac-filters .f-pill').forEach(b => b.classList.toggle('active', b.dataset.fac === qFac));
+        }
         render();
         setTimeout(focusHash, 60);
       })
