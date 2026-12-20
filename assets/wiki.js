@@ -7,6 +7,7 @@
     camp: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
     cards: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="12" height="17" rx="2"/><path d="M16 7h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9"/></svg>',
     dev: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.7 3.7z"/></svg>',
+    music: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
     help: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>',
     lock: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
   };
@@ -16,7 +17,7 @@
       heading: 'Getting Started',
       items: [
         { label: 'Wiki Home', href: 'index.html', icon: ICONS.home },
-        { label: 'How to Play', href: 'how-to-play.html', icon: ICONS.play },
+        { label: 'How to Play & Mechanics', href: 'how-to-play.html', icon: ICONS.play },
       ],
     },
     {
@@ -25,6 +26,7 @@
         { label: 'Factions & 48 Gods', href: 'factions.html', icon: ICONS.gods, badge: '48' },
         { label: 'Map & 17 Realms', href: 'map.html', icon: ICONS.map, badge: '17' },
         { label: 'Story Campaign', href: 'campaign.html', icon: ICONS.camp, badge: '8 Ch' },
+        { label: 'Sound of the Gods', href: 'soundtrack.html', icon: ICONS.music, badge: 'OST' },
       ],
     },
     {
@@ -36,7 +38,7 @@
     {
       heading: 'Updates & Help',
       items: [
-        { label: 'Patch Notes & Devlog', href: 'devlog.html', icon: ICONS.dev },
+        { label: 'News & Updates', href: 'devlog.html', icon: ICONS.dev },
         { label: 'Support & FAQ', href: 'support.html', icon: ICONS.help },
         { label: 'Privacy Policy', href: 'privacy.html', icon: ICONS.lock },
       ],
@@ -45,12 +47,13 @@
 
   const SEARCH_INDEX = [
     { title: 'Wiki Home', cat: 'Portal', href: 'index.html', desc: 'Official Titanomachy: War of the Gods Wiki — overview, infobox, factions, media gallery.' },
-    { title: 'How to Play — The Three Phases', cat: 'Guide', href: 'how-to-play.html', desc: 'Division of the World, The War (Fate Cards, Aether, Forced March, Monster Hunts), and The Titanomachy finale.' },
+    { title: 'How to Play & Core Mechanics', cat: 'Guide', href: 'how-to-play.html', desc: 'Three Phases, 8 Core Fate Cards, Combat Tactics (Assault, Aegis, Ambush, Wrath), Monuments, Forced March & Strategy Tips.' },
     { title: 'Factions & 48 Gods', cat: 'World & Lore', href: 'factions.html', desc: 'Olympians, Titans, Primordials of Gaia, and Heroes of Prometheus — 48 playable Patrons and AI Battle Styles.' },
     { title: 'Map, 17 Realms & 4 Monsters', cat: 'World & Lore', href: 'map.html', desc: 'Symmetric 4-corner Greece map, Gates of Tartarus, Boreas Wyrm, Kraken of the Cyclades, Minotaur, Python of Delphi.' },
-    { title: 'Cards, Events & Divine Vault', cat: 'Compendium', href: 'cards.html', desc: 'Fate Cards, 24 Fate Events, World Events, 20 Prophecies, 14 Quests, 18 Blessings, 120 Boons and Relics.' },
+    { title: 'Cards, Events & Divine Vault', cat: 'Compendium', href: 'cards.html', desc: 'Fate Cards, 24 Fate Events, World Events, 20 Prophecies, 14 Quests, 18 Blessings, 9 Relics and 120 Boons.' },
     { title: 'Story Campaign (8 Chapters)', cat: 'World & Lore', href: 'campaign.html', desc: 'Play through the myth of the Titanomachy from Mount Ida to the fall of Kronos and the awakening of Typhon.' },
-    { title: 'Patch Notes & Devlog', cat: 'Updates', href: 'devlog.html', desc: 'Version history including v2.7.0 (17 realms, Python of Delphi) and v2.8.0 (Online 1v1, Monster Hunts, 48 God Voices).' },
+    { title: 'Sound of the Gods — OST & 48 Voices', cat: 'Audio', href: 'soundtrack.html', desc: 'Four original symphonic war suites by Atlas Choir (Wrath of Olympus, Chains of Othrys, Tempest of Aegean, Abyss of Tartarus) & 336 god voice lines.' },
+    { title: 'News, Updates & Devlog', cat: 'Updates', href: 'devlog.html', desc: 'Official news, announcements, and version history (v2.6.1, v2.7.0, v2.8.0 Online 1v1 & 48 Voices).' },
     { title: 'Support & FAQ', cat: 'Help', href: 'support.html', desc: 'Troubleshooting, Online 1v1 room codes, offline saves, bug reports and contact.' },
     { title: 'Privacy Policy', cat: 'Legal', href: 'privacy.html', desc: 'Offline-first design, optional Online Duel Cloudflare Worker room privacy, zero ads or tracking.' },
   ];

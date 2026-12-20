@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Patch Notes &amp; Devlog — Titanomachy Wiki</title>
-  <meta name="description" content="Official version history, patch notes, and development updates for Titanomachy: War of the Gods.">
+  <title>News, Updates &amp; Devlog — Titanomachy Wiki</title>
+  <meta name="description" content="Official news, development announcements, patch notes, and release history for Titanomachy: War of the Gods.">
   <link rel="canonical" href="https://titanomachygame.github.io/devlog.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -14,33 +14,73 @@
   <div class="shell">
     <aside class="sidebar" id="wiki-sidebar"></aside>
     <main class="content">
-      <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>Patch Notes &amp; Devlog</span></nav>
-      <h1 class="page-title">Patch Notes &amp; Devlog</h1>
-      <p class="page-lead">Official changelog for <strong>Titanomachy: War of the Gods</strong> on Android.</p>
+      <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>News &amp; Updates</span></nav>
+      <h1 class="page-title">News, Updates &amp; Devlog</h1>
+      <p class="page-lead">Official announcements, major feature drops, and full patch notes for <strong>Titanomachy: War of the Gods</strong>.</p>
 
-      <h2>v2.8.0 (DEV Preview — December 2026)</h2>
-      <ul>
-        <li><strong>Online 1v1 Duel:</strong> Play head-to-head online using a 4-digit room code via a hardened Cloudflare Worker backend (zero accounts, automatic room cleanup).</li>
-        <li><strong>48 Voiced Gods:</strong> 336 voice lines across all 48 Patrons (lobby greetings, battle outcomes, monster slays, victory &amp; defeat).</li>
-        <li><strong>Monster Hunts &amp; Bound Beasts:</strong> Multi-round hunts (press on or retreat), unique monster traits, and Bound Beast powers.</li>
-        <li><strong>World Events &amp; Forced March:</strong> 5 global World Events, Aether-powered Forced March, 6/8/10-Year match lengths, and animated intro cinematic.</li>
-        <li><strong>Lobby &amp; Map Polish:</strong> Smoother pinch-to-zoom &amp; inertia panning, redesigned Options summary, and balanced 3-passive faction display.</li>
-      </ul>
+      <div class="roster-controls" aria-label="Filter news and updates">
+        <div class="filter-row" id="news-filters">
+          <span class="filter-label">Filter</span>
+          <button class="f-pill active" data-cat="all" type="button">All Updates</button>
+          <button class="f-pill" data-cat="release" type="button">Releases</button>
+          <button class="f-pill" data-cat="feature" type="button">Features</button>
+          <button class="f-pill" data-cat="wiki" type="button">Wiki &amp; Web</button>
+        </div>
+      </div>
 
-      <h2>v2.7.0 (Closed Testing — December 19, 2026)</h2>
-      <ul>
-        <li><strong>17-Realm Symmetric Map:</strong> Added Isthmus of Corinth and <strong>Python of Delphi</strong> so every faction starts with 1 dedicated monster lair and equal border geometry.</li>
-        <li><strong>+45 New Cards:</strong> Expanded Fate Events (24), Prophecies (20), Blessings (18), and Quests (14), all with hand-painted artwork.</li>
-        <li><strong>Fair Gates of Tartarus:</strong> Tartarus stays sealed until its Gates open, connecting equally to all four Homes.</li>
-        <li><strong>Match Records &amp; Asset Preloading:</strong> Added local match history/statistics and fast thumbnail preloading.</li>
-      </ul>
+      <div class="news-list" id="news-list">
+        <article class="news-card" data-cat="wiki">
+          <div class="news-meta">
+            <span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">Wiki &amp; Web</span>
+            <span>December 20, 2026</span>
+          </div>
+          <h2>Official Titanomachy Wiki Launches Live</h2>
+          <p>Welcome to <strong>titanomachygame.github.io</strong> — the official, ad-free compendium for Titanomachy: War of the Gods. Built directly from live game data, it launches with all <a href="factions.html">48 Playable Patrons</a>, the <a href="map.html">interactive 17-realm map &amp; 4 Bound Beasts</a>, <a href="cards.html">210 illustrated Cards, Relics &amp; Boons</a>, the <a href="campaign.html">8-Chapter Story Campaign</a>, and <a href="soundtrack.html">Sound of the Gods</a>.</p>
+        </article>
 
-      <h2>v2.6.1 (Closed Testing — December 18, 2026)</h2>
-      <ul>
-        <li><strong>Fate Cards &amp; 8-Chapter Story Campaign:</strong> Replaced Fate Dice with animated Fate Cards and launched the full 8-chapter narrative campaign.</li>
-        <li><strong>AI Personas:</strong> Gave every Patron a distinct Warrior, Builder, Merchant, or Seer battle style.</li>
-        <li><strong>Rebuilt Tutorial &amp; 48 New Portraits:</strong> Guided 10-step tutorial matched to the 3-phase game and refreshed all 48 win/lose god portraits.</li>
-      </ul>
+        <article class="news-card" data-cat="feature">
+          <div class="news-meta">
+            <span class="g-tag" style="color:#c7a6ff;border-color:rgba(166,120,242,.45)">v2.8.0 DEV Preview</span>
+            <span>December 19–20, 2026</span>
+          </div>
+          <h2>Online 1v1 Duel, 48 Voiced Gods, Monster Hunts &amp; Intro Cinematic</h2>
+          <p>The biggest content &amp; immersion milestone yet is now in DEV testing ahead of the next Google Play build:</p>
+          <ul>
+            <li><strong>Online 1v1 Duel:</strong> Play head-to-head online using a 4-digit room code via a hardened Cloudflare Worker backend (zero accounts, encrypted room tokens, automatic cleanup, separate from offline saves).</li>
+            <li><strong>48 Voiced Gods (336 Lines):</strong> Every Patron now speaks across lobby greetings, battle outcomes, monster slays, taunts, victory, and defeat.</li>
+            <li><strong>Monster Hunts &amp; Bound Beasts:</strong> Multi-round hunts (press on or retreat), persistent monster wounds, unique traits, and Bound Beast active powers.</li>
+            <li><strong>World Events, Forced March &amp; Match Lengths:</strong> 5 global World Events, Aether-powered Forced March, 6/8/10-Year match lengths, and an animated opening cinematic.</li>
+            <li><strong>Lobby &amp; Map Polish:</strong> Redesigned Patron selection header &amp; Options summary, smoother pinch-to-zoom &amp; inertia map panning, and equal 3-passive faction cards.</li>
+          </ul>
+        </article>
+
+        <article class="news-card" data-cat="release">
+          <div class="news-meta">
+            <span class="g-tag" style="color:#4ec283;border-color:rgba(78,194,131,.45)">Google Play Release</span>
+            <span>December 19, 2026</span>
+          </div>
+          <h2>v2.7.0 Live in Closed Testing + Official Trailer v2</h2>
+          <ul>
+            <li><strong>17-Realm Symmetric Map:</strong> Added <em>Isthmus of Corinth</em> and the <strong>Python of Delphi</strong> so every faction begins adjacent to its own monster lair with symmetric 4-corner geometry.</li>
+            <li><strong>+45 New Hand-Painted Cards:</strong> Expanded Fate Events (24), Prophecies (20), Blessings (18), and Quests (14).</li>
+            <li><strong>Fair Gates of Tartarus:</strong> Tartarus stays sealed until its Gates open, connecting equally to all four faction Homes.</li>
+            <li><strong>Official Trailer v2:</strong> Published the updated 41-second gameplay trailer (<a href="https://youtu.be/apEV2BQO1fE" target="_blank" rel="noopener">watch on YouTube</a>) along with 8 refreshed screenshots and zoomed app icon.</li>
+          </ul>
+        </article>
+
+        <article class="news-card" data-cat="release">
+          <div class="news-meta">
+            <span class="g-tag" style="color:#4ec283;border-color:rgba(78,194,131,.45)">Google Play Release</span>
+            <span>December 18, 2026</span>
+          </div>
+          <h2>v2.6.1: Fate Cards, 8-Chapter Story Campaign &amp; AI Personas</h2>
+          <ul>
+            <li><strong>Fate Cards &amp; Animation:</strong> Replaced Fate Dice with animated Fate Cards drawn from the Fates' loom.</li>
+            <li><strong>8-Chapter Story Campaign:</strong> Full narrative mode from Mount Ida to the fall of Kronos with 10 custom painted illustrations.</li>
+            <li><strong>AI Battle Styles:</strong> Every Patron received a Warrior, Builder, Merchant, or Seer persona, plus a rebuilt 10-step guided tutorial and refreshed 48 win/lose god portraits.</li>
+          </ul>
+        </article>
+      </div>
 
       <footer class="wiki-footer">
         <span>Next: <a href="support.html">Support &amp; FAQ →</a></span>
@@ -50,5 +90,20 @@
     <aside class="toc-rail" id="wiki-toc"></aside>
   </div>
   <script src="assets/wiki.js"></script>
+  <script>
+  (() => {
+    const filters = document.getElementById('news-filters');
+    const cards = Array.from(document.querySelectorAll('#news-list .news-card'));
+    filters.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      const cat = btn.dataset.cat;
+      filters.querySelectorAll('.f-pill').forEach(b => b.classList.toggle('active', b === btn));
+      cards.forEach(c => {
+        c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
