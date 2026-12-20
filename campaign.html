@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Story Campaign (8 Chapters) — Titanomachy Wiki</title>
-  <meta name="description" content="Walkthrough and lore overview of the 8-Chapter Story Campaign in Titanomachy: War of the Gods.">
+  <meta name="description" content="Complete guide to the 8-Chapter Story Campaign in Titanomachy: War of the Gods — Patrons, special chapter rules, painted artwork, and spoiler-guarded lore.">
   <link rel="canonical" href="https://titanomachygame.github.io/campaign.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -15,15 +15,19 @@
     <aside class="sidebar" id="wiki-sidebar"></aside>
     <main class="content">
       <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>Story Campaign</span></nav>
-      <h1 class="page-title">Story Campaign</h1>
-      <p class="page-lead">Relive the mythic war for the cosmos across <strong>8 hand-crafted story chapters</strong> — complete with prologue, epilogue, custom chapter rules, and dedicated painted artwork.</p>
+      <h1 class="page-title" id="camp-title">Story Campaign: The Titanomachy</h1>
+      <p class="page-lead" id="camp-subtitle">Relive the ten-year war for the cosmos across <strong>8 hand-crafted story chapters</strong> with dedicated artwork and unique chapter rules.</p>
+
+      <div class="camp-banner" id="camp-cover-wrap"></div>
+
+      <h2>Prologue</h2>
+      <p id="camp-prologue">Loading campaign chronicle…</p>
 
       <h2>The Eight Chapters</h2>
-      <p>Lead Zeus, Poseidon, Gaia, and Prometheus through pivotal moments of Greek mythology: from the hidden child of Mount Ida and the Cup of Metis to the forge of Tartarus, the ten-year war, the fall of Kronos, and the awakening of Typhon.</p>
+      <div class="camp-list" id="camp-list"></div>
 
-      <div class="callout">
-        <strong>Chapter-by-Chapter Guides (Coming Next):</strong> Each chapter's starting Patron, special rules, opponent, and winning tactics will be added in the next wiki update.
-      </div>
+      <h2>Epilogue</h2>
+      <div id="camp-epilogue"></div>
 
       <footer class="wiki-footer">
         <span>Next: <a href="devlog.html">Patch Notes &amp; Devlog →</a></span>
@@ -32,6 +36,92 @@
     </main>
     <aside class="toc-rail" id="wiki-toc"></aside>
   </div>
+
   <script src="assets/wiki.js"></script>
+  <script>
+  (() => {
+    const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Gaia', prometheus: 'Prometheus' };
+    const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    const openLb = (src, caption) => {
+      const lb = document.querySelector('.lightbox');
+      if (!lb) return;
+      lb.querySelector('img').src = src;
+      lb.querySelector('.lightbox-cap').textContent = caption || '';
+      lb.classList.add('open');
+    };
+
+    document.querySelector('.content').addEventListener('click', (e) => {
+      const img = e.target.closest('[data-lb-img]');
+      if (img) openLb(img.dataset.lbImg, img.dataset.lbCap);
+    });
+
+    const focusHash = () => {
+      const h = location.hash.slice(1);
+      if (!h) return;
+      const el = document.getElementById(h);
+      if (!el) return;
+      document.querySelectorAll('.camp-chapter.highlight').forEach(x => x.classList.remove('highlight'));
+      el.classList.add('highlight');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    window.addEventListener('hashchange', focusHash);
+
+    fetch('assets/data/campaign.json')
+      .then(r => r.json())
+      .then(d => {
+        if (d.title) document.getElementById('camp-title').textContent = `Story Campaign: ${d.title}`;
+        if (d.subtitle) document.getElementById('camp-subtitle').textContent = d.subtitle;
+        document.getElementById('camp-prologue').textContent = d.prologue || '';
+
+        if (d.coverImg) {
+          document.getElementById('camp-cover-wrap').innerHTML = `
+            <img src="${esc(d.coverImg)}" alt="Campaign cover artwork" data-lb-img="${esc(d.coverImg)}" data-lb-cap="${esc(d.title)} — Story Campaign">
+          `;
+        }
+
+        document.getElementById('camp-list').innerHTML = (d.chapters || []).map(ch => {
+          const rivalStr = ch.rivalPatron ? `vs ${cap(ch.rivalPatron)} (${FAC_LABEL[ch.rival] || cap(ch.rival)})` : (ch.mode === '4p' ? '4-Player War' : '');
+          const modHtml = ch.mod
+            ? `<div class="camp-mod"><strong>Special Rule — ${esc(ch.mod.name)}:</strong> ${esc(ch.mod.desc)}</div>`
+            : '';
+          return `
+            <article class="camp-chapter" id="ch-${ch.num}">
+              <img class="camp-art" src="${esc(ch.img)}" alt="Chapter ${ch.num}: ${esc(ch.title)}" loading="lazy"
+                   data-lb-img="${esc(ch.img)}" data-lb-cap="Chapter ${ch.num}: ${esc(ch.title)} (${esc(ch.place)})">
+              <div class="camp-body">
+                <div class="camp-kicker">Chapter ${ch.num}${ch.place ? ' · ' + esc(ch.place) : ''}</div>
+                <h3>${esc(ch.title)}</h3>
+                <div class="chip-row" style="margin:0">
+                  <span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">Play as ${esc(cap(ch.patron))} (${esc(FAC_LABEL[ch.fac] || cap(ch.fac))})</span>
+                  ${rivalStr ? `<span class="g-tag">${esc(rivalStr)}</span>` : ''}
+                  ${ch.difficulty ? `<span class="g-tag">${esc(cap(ch.difficulty))}</span>` : ''}
+                  ${ch.length ? `<span class="g-tag">${esc(cap(ch.length))}</span>` : ''}
+                </div>
+                <p class="camp-intro">${esc(ch.intro)}</p>
+                ${modHtml}
+                <details class="spoiler-box">
+                  <summary>Show Victory &amp; Defeat Chronicles (Spoilers)</summary>
+                  ${ch.victory ? `<p><strong>Victory:</strong> ${esc(ch.victory)}</p>` : ''}
+                  ${ch.defeat ? `<p><strong>Defeat:</strong> ${esc(ch.defeat)}</p>` : ''}
+                </details>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.getElementById('camp-epilogue').innerHTML = `
+          <details class="spoiler-box">
+            <summary>Reveal Campaign Epilogue (Spoilers)</summary>
+            ${d.epilogueImg ? `<img src="${esc(d.epilogueImg)}" alt="Epilogue artwork" style="margin-top:10px;border-radius:8px;max-height:260px;object-fit:cover;cursor:pointer" data-lb-img="${esc(d.epilogueImg)}" data-lb-cap="Campaign Epilogue">` : ''}
+            <p>${esc(d.epilogue)}</p>
+          </details>
+        `;
+
+        setTimeout(focusHash, 60);
+      });
+  })();
+  </script>
 </body>
 </html>

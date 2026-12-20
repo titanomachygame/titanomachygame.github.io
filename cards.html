@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Cards, Events &amp; Divine Vault — Titanomachy Wiki</title>
-  <meta name="description" content="Compendium of Fate Cards, 24 Fate Events, World Events, 20 Prophecies, 14 Quests, 18 Divine Blessings, and 120 Boons in Titanomachy.">
+  <title>Cards, Events &amp; Divine Vault (210 Entries) — Titanomachy Wiki</title>
+  <meta name="description" content="Complete searchable compendium of all 210 Fate Events, World Events, Prophecies, Quests, Divine Blessings, Relics, and 120 Faction Boons in Titanomachy.">
   <link rel="canonical" href="https://titanomachygame.github.io/cards.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -16,35 +16,176 @@
     <main class="content">
       <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>Cards, Events &amp; Vault</span></nav>
       <h1 class="page-title">Cards, Events &amp; Divine Vault</h1>
-      <p class="page-lead">Titanomachy features over <strong>190 hand-painted cards and Boons</strong> shaping every turn of the war.</p>
+      <p class="page-lead">Searchable database of all <strong>210 cards, events, Relics, and Divine Boons</strong> synced directly from the game.</p>
 
-      <h2>Card &amp; Upgrade Categories</h2>
-      <div class="wiki-table-wrap">
-        <table class="wiki-table">
-          <thead><tr><th>Category</th><th>Count</th><th>Role in the War</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Fate Cards</strong></td><td>40</td><td>Core turn actions — draw 3, keep 2 (March, Strike, Build, Raid, Aegis, Champion).</td></tr>
-            <tr><td><strong>Fate Events</strong></td><td>24</td><td>Yearly global modifiers drawn at the dawn of each Year (e.g. Golden Age, Great Eclipse, Hecate).</td></tr>
-            <tr><td><strong>World Events</strong></td><td>5</td><td>Dramatic mythic upheavals: Hundred-Handed, Great Flood, Golden Fleece, Sacred Truce, Giants.</td></tr>
-            <tr><td><strong>Secret Prophecies</strong></td><td>20</td><td>Hidden victory objectives that award bonus Glory when fulfilled.</td></tr>
-            <tr><td><strong>Quests</strong></td><td>14</td><td>Mid-war goals rewarding territorial control, monster hunts, and empire expansion.</td></tr>
-            <tr><td><strong>Divine Blessings</strong></td><td>18</td><td>Passive faction enhancements granting combat, economy, or defensive edges.</td></tr>
-            <tr><td><strong>Divine Vault Boons &amp; Relics</strong></td><td>120</td><td>Faction-specific upgrades purchased with Aether at the start of your turn before drawing cards.</td></tr>
-          </tbody>
-        </table>
+      <h2>Compendium Browser</h2>
+      <div class="roster-controls" aria-label="Filter cards and boons">
+        <div class="filter-row" id="cat-filters">
+          <span class="filter-label">Category</span>
+          <button class="f-pill active" data-cat="all" type="button">All (210)</button>
+          <button class="f-pill" data-cat="fate" type="button">Fate Events (24)</button>
+          <button class="f-pill" data-cat="world" type="button">World Events (5)</button>
+          <button class="f-pill" data-cat="proph" type="button">Prophecies (20)</button>
+          <button class="f-pill" data-cat="quest" type="button">Quests (14)</button>
+          <button class="f-pill" data-cat="bless" type="button">Blessings (18)</button>
+          <button class="f-pill" data-cat="relic" type="button">Relics (9)</button>
+          <button class="f-pill" data-cat="boon" type="button">Divine Boons (120)</button>
+        </div>
+        <div class="filter-row" id="boon-fac-filters" style="display:none">
+          <span class="filter-label">Faction</span>
+          <button class="f-pill active" data-fac="all" type="button">All Factions</button>
+          <button class="f-pill" data-fac="olympus" type="button">⚡ Olympians (30)</button>
+          <button class="f-pill" data-fac="titans" type="button">🔥 Titans (30)</button>
+          <button class="f-pill" data-fac="gaia" type="button">🌿 Gaia (30)</button>
+          <button class="f-pill" data-fac="prometheus" type="button">🔮 Prometheus (30)</button>
+        </div>
+        <div class="filter-row" id="boon-tier-filters" style="display:none">
+          <span class="filter-label">Tier</span>
+          <button class="f-pill active" data-tier="all" type="button">All Tiers</button>
+          <button class="f-pill" data-tier="1" type="button">Tier I</button>
+          <button class="f-pill" data-tier="2" type="button">Tier II</button>
+          <button class="f-pill" data-tier="3" type="button">Tier III</button>
+        </div>
+        <div class="roster-search-row">
+          <input class="roster-search" id="card-search" type="search" placeholder="Search by name or effect (e.g. Aether, Tartarus, Relic, Monument, Glory, Bolt)…">
+          <span class="roster-count" id="card-count">Loading 210 entries…</span>
+        </div>
       </div>
 
-      <div class="callout">
-        <strong>Card Database Expansion (Coming Next):</strong> Filterable card tables with exact costs, effects, and artwork will be uploaded category by category.
-      </div>
+      <div class="comp-grid" id="comp-grid"></div>
 
       <footer class="wiki-footer">
-        <span>Next: <a href="campaign.html">Story Campaign →</a></span>
+        <span>Next: <a href="campaign.html">Story Campaign (8 Chapters) →</a></span>
         <span><a href="index.html">Wiki Home</a></span>
       </footer>
     </main>
     <aside class="toc-rail" id="wiki-toc"></aside>
   </div>
+
   <script src="assets/wiki.js"></script>
+  <script>
+  (() => {
+    const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Gaia', prometheus: 'Prometheus' };
+    const ROMAN = { 1: 'I', 2: 'II', 3: 'III' };
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    const state = { cat: 'all', fac: 'all', tier: 'all', q: '' };
+    let items = [];
+
+    const grid = document.getElementById('comp-grid');
+    const countEl = document.getElementById('card-count');
+    const searchEl = document.getElementById('card-search');
+    const facRow = document.getElementById('boon-fac-filters');
+    const tierRow = document.getElementById('boon-tier-filters');
+
+    const render = () => {
+      const showBoonFilters = state.cat === 'boon';
+      facRow.style.display = showBoonFilters ? 'flex' : 'none';
+      tierRow.style.display = showBoonFilters ? 'flex' : 'none';
+
+      const term = state.q.trim().toLowerCase();
+      const list = items.filter(it => {
+        if (state.cat !== 'all' && it.cat !== state.cat) return false;
+        if (showBoonFilters && state.fac !== 'all' && it.fac !== state.fac) return false;
+        if (showBoonFilters && state.tier !== 'all' && String(it.tier) !== state.tier) return false;
+        if (term && !(it.name + ' ' + it.desc + ' ' + it.label + ' ' + (it.fac || '')).toLowerCase().includes(term)) return false;
+        return true;
+      });
+
+      countEl.textContent = `Showing ${list.length} of ${items.length} entries`;
+      if (!list.length) {
+        grid.innerHTML = '<div class="callout" style="grid-column:1/-1">No cards match your filter. Try a different keyword or category.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(it => {
+        const cls = it.fac ? `fac-${esc(it.fac)}` : `cat-${esc(it.cat)}`;
+        const badges = [];
+        badges.push(`<span class="g-tag">${esc(it.label)}</span>`);
+        if (it.fac) badges.push(`<span class="g-tag">${esc(FAC_LABEL[it.fac] || it.fac)}</span>`);
+        if (it.tier) badges.push(`<span class="g-tag">Tier ${ROMAN[it.tier] || it.tier}</span>`);
+        if (it.cost != null) badges.push(`<span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">${it.cost} Aether</span>`);
+        if (it.vp) badges.push(`<span class="g-tag" style="color:#4ec283;border-color:rgba(78,194,131,.4)">+${it.vp} Glory</span>`);
+        if (it.tartarus) badges.push(`<span class="g-tag" style="color:#f08a7a;border-color:rgba(228,93,74,.4)">Tartarus</span>`);
+        return `
+          <article class="comp-card ${cls}" id="${esc(it.anchor)}">
+            <div class="comp-top">
+              <div class="comp-name">${esc(it.name)}</div>
+            </div>
+            <div class="chip-row" style="margin:2px 0">${badges.join('')}</div>
+            <p class="comp-desc">${esc(it.desc)}</p>
+          </article>
+        `;
+      }).join('');
+    };
+
+    const focusHash = () => {
+      const h = location.hash.slice(1);
+      if (!h) return;
+      const el = document.getElementById(h);
+      if (!el) return;
+      document.querySelectorAll('.comp-card.highlight').forEach(x => x.classList.remove('highlight'));
+      el.classList.add('highlight');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    document.getElementById('cat-filters').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cat]');
+      if (!b) return;
+      state.cat = b.dataset.cat;
+      document.querySelectorAll('#cat-filters .f-pill').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    });
+    facRow.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-fac]');
+      if (!b) return;
+      state.fac = b.dataset.fac;
+      facRow.querySelectorAll('.f-pill').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    });
+    tierRow.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-tier]');
+      if (!b) return;
+      state.tier = b.dataset.tier;
+      tierRow.querySelectorAll('.f-pill').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    });
+    searchEl.addEventListener('input', () => { state.q = searchEl.value; render(); });
+
+    window.addEventListener('hashchange', () => {
+      state.cat = 'all'; state.fac = 'all'; state.tier = 'all'; state.q = '';
+      searchEl.value = '';
+      document.querySelectorAll('#cat-filters .f-pill').forEach(x => x.classList.toggle('active', x.dataset.cat === 'all'));
+      render();
+      setTimeout(focusHash, 40);
+    });
+
+    fetch('assets/data/cards.json')
+      .then(r => r.json())
+      .then(d => {
+        const push = (arr, cat, label) => (arr || []).forEach(x => items.push({
+          anchor: `${cat}-${x.id}`,
+          cat,
+          label,
+          name: x.name,
+          desc: x.desc || x.power || '',
+          fac: x.fac || null,
+          tier: x.tier || null,
+          cost: x.cost ?? null,
+          vp: x.vp || null,
+          tartarus: Boolean(x.tartarus),
+        }));
+        push(d.fateEvents, 'fate', 'Fate Event');
+        push(d.worldEvents, 'world', 'World Event');
+        push(d.prophecies, 'proph', 'Prophecy');
+        push(d.quests, 'quest', 'Quest');
+        push(d.blessings, 'bless', 'Blessing');
+        push(d.relics, 'relic', 'Relic');
+        push(d.boons, 'boon', 'Divine Boon');
+        render();
+        setTimeout(focusHash, 60);
+      });
+  })();
+  </script>
 </body>
 </html>

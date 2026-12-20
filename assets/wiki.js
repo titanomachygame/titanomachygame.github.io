@@ -18,7 +18,7 @@
     {
       heading: 'Compendium',
       items: [
-        { label: 'Cards, Events & Vault', href: 'cards.html', icon: '🃏', badge: '190+' },
+        { label: 'Cards, Events & Vault', href: 'cards.html', icon: '🃏', badge: '210' },
       ],
     },
     {
@@ -147,9 +147,11 @@
     extraLoaded = true;
     const added = [];
     try {
-      const [gResp, mResp] = await Promise.all([
+      const [gResp, mResp, cResp, cpResp] = await Promise.all([
         fetch('assets/data/gods.json').catch(() => null),
         fetch('assets/data/map.json').catch(() => null),
+        fetch('assets/data/cards.json').catch(() => null),
+        fetch('assets/data/campaign.json').catch(() => null),
       ]);
       if (gResp && gResp.ok) {
         const data = await gResp.json();
@@ -174,6 +176,31 @@
           cat: `Monster & Bound Beast · ${b.trait}`,
           href: `map.html#beast-${b.id}`,
           desc: `${b.power}: ${b.powerDesc}`,
+        }));
+      }
+      if (cResp && cResp.ok) {
+        const cdata = await cResp.json();
+        const pushCat = (arr, label, prefix) => (arr || []).forEach(x => added.push({
+          title: x.name,
+          cat: label + (x.fac ? ` · ${x.fac}` : '') + (x.tier ? ` · Tier ${x.tier}` : ''),
+          href: `cards.html#${prefix}-${x.id}`,
+          desc: x.desc || x.power || '',
+        }));
+        pushCat(cdata.fateEvents, 'Fate Event', 'fate');
+        pushCat(cdata.worldEvents, 'World Event', 'world');
+        pushCat(cdata.prophecies, 'Prophecy', 'proph');
+        pushCat(cdata.quests, 'Quest', 'quest');
+        pushCat(cdata.blessings, 'Divine Blessing', 'bless');
+        pushCat(cdata.relics, 'Legendary Relic', 'relic');
+        pushCat(cdata.boons, 'Divine Boon', 'boon');
+      }
+      if (cpResp && cpResp.ok) {
+        const cp = await cpResp.json();
+        (cp.chapters || []).forEach(ch => added.push({
+          title: `Chapter ${ch.num}: ${ch.title}`,
+          cat: `Story Campaign · ${ch.place || ch.fac}`,
+          href: `campaign.html#ch-${ch.num}`,
+          desc: ch.intro,
         }));
       }
       if (added.length) {

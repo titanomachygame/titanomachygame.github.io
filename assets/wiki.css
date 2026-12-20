@@ -851,6 +851,92 @@ h3 {
   .beast-art { max-height: 200px; }
 }
 
+/* ── Compendium Cards (210+) & Campaign Chapters ──────── */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.comp-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+.comp-card.cat-fate { border-left-color: #6ea8fe; }
+.comp-card.cat-world { border-left-color: #e45d4a; }
+.comp-card.cat-proph { border-left-color: #c7a6ff; }
+.comp-card.cat-quest { border-left-color: #4ec283; }
+.comp-card.cat-bless { border-left-color: #f0c45a; }
+.comp-card.cat-relic { border-left-color: #ff9f43; }
+.comp-card.fac-olympus { border-left-color: var(--olympus); }
+.comp-card.fac-titans { border-left-color: var(--titans); }
+.comp-card.fac-gaia { border-left-color: var(--gaia); }
+.comp-card.fac-prometheus { border-left-color: var(--prometheus); }
+.comp-card.highlight { box-shadow: 0 0 0 2px var(--gold), 0 0 22px rgba(228, 185, 98, 0.35); }
+.comp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.comp-name { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 14.5px; color: #f6f1e4; line-height: 1.25; }
+.comp-desc { font-size: 13px; color: var(--text-dim); line-height: 1.5; margin: 0; }
+
+.camp-banner {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  margin: 14px 0 22px;
+}
+.camp-banner img { width: 100%; max-height: 300px; object-fit: cover; cursor: pointer; }
+.camp-list { display: flex; flex-direction: column; gap: 18px; margin-top: 14px; }
+.camp-chapter {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  scroll-margin-top: calc(var(--topbar-h) + 20px);
+}
+.camp-chapter.highlight { box-shadow: 0 0 0 2px var(--gold), 0 0 24px rgba(228, 185, 98, 0.35); }
+.camp-art { width: 100%; height: 100%; min-height: 200px; object-fit: cover; cursor: pointer; background: var(--bg-elev); }
+.camp-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.camp-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); }
+.camp-body h3 { margin: 0; font-size: 18px; color: #f6f1e4; }
+.camp-intro { margin: 0; font-size: 13.5px; color: var(--text-dim); line-height: 1.55; }
+.camp-mod {
+  background: rgba(228, 185, 98, 0.08);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.spoiler-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 11px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.spoiler-box summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 12px;
+}
+.spoiler-box p { margin: 6px 0 0; line-height: 1.5; }
+
+@media (max-width: 720px) {
+  .camp-chapter { grid-template-columns: 1fr; }
+  .camp-art { max-height: 210px; }
+}
+
 /* ── Tables, Callouts, Gallery ────────────────────────── */
 .wiki-table-wrap { overflow-x: auto; margin: 14px 0; border-radius: var(--radius-sm); border: 1px solid var(--border); }
 .wiki-table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--bg-card); }
