@@ -65,7 +65,8 @@ raw = json.loads(res.stdout)
 
 factions = []
 for f in raw["factions"]:
-    fac_src = SRC_IMG / Path(f["img"]).name
+    fname = Path(f["img"]).name
+    fac_src = (APP_DIR / "www" / "img" / fname) if (APP_DIR / "www" / "img" / fname).exists() else (SRC_IMG / fname)
     fac_dst = OUT_GODS_IMG / f"fac_{f['id']}.webp"
     if fac_src.exists():
         im = Image.open(fac_src)
