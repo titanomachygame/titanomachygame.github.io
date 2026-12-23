@@ -4,33 +4,55 @@
       "id": "olympus",
       "name": "The Olympians",
       "lead": "Relic Forgers & Divine Order",
-      "color": "#e8c26a",
-      "power": "Faction: +2 bonus Glory per Relic forged · Sanctuaries unlock up to 5 Fate Cards · +1 Glory per Year per Aether region (Duel: max 4 & +1 starting Troop).",
+      "color": "#f5c542",
+      "power": "Every new Monument gives +1 extra Glory · Every Relic you forge gives +2 extra Glory.",
       "icon": "assets/img/gods/fac_olympus.webp"
     },
     {
       "id": "titans",
       "name": "Titans of Othrys",
       "lead": "Siege Empire & Iron Fortresses",
-      "color": "#d46233",
-      "power": "Faction: Citadels (Tier II+) block +1 extra Hit · +2 Glory & +1 Aether on every battle victory · Holding Othrys yields yearly Glory & Aether (+2 starting Aether in 4-player wars).",
+      "color": "#ef3b39",
+      "power": "Your level II and III Monuments give +1 more to your dice when you defend them · Every battle you win against a rival gives +2 Glory · In a Duel your two realms beside your Home start with 2 extra troops.",
       "icon": "assets/img/gods/fac_titans.webp"
     },
     {
       "id": "gaia",
       "name": "Gaia & Primordials",
       "lead": "Forces of Nature & The Abyss",
-      "color": "#5ea89b",
-      "power": "Faction: +1 Aether on every Stone & Wave action · +1 bonus Glory on Wave & Eclipse strikes · Ruling Seas & the Primordial Shore yields yearly Glory (+1 per Sea in Duels).",
+      "color": "#46cf48",
+      "power": "Every time you play Stone or Dawn: +1 Glory.",
       "icon": "assets/img/gods/fac_gaia.webp"
     },
     {
       "id": "prometheus",
       "name": "Prometheus & Heroes",
       "lead": "The Mortal Rebellion",
-      "color": "#f09a3e",
-      "power": "Faction: Steal +1 Aether whenever a rival builds a Monument · Double Glory from Fire & Oracle actions · Ruling Mycenae yields yearly Glory (Duel: +1 starting Troop & +3 Aether).",
+      "color": "#b56bff",
+      "power": "Whenever a rival builds or upgrades a Monument, you steal 1 Aether from them",
       "icon": "assets/img/gods/fac_prometheus.webp"
+    }
+  ],
+  "personas": [
+    {
+      "id": "warrior",
+      "name": "Warlord",
+      "desc": "Attacks often and hunts the leader."
+    },
+    {
+      "id": "builder",
+      "name": "Architect",
+      "desc": "Builds and upgrades Monuments, holds its ground."
+    },
+    {
+      "id": "merchant",
+      "name": "Treasurer",
+      "desc": "Hoards Aether, buys gifts and forges Relics."
+    },
+    {
+      "id": "seer",
+      "name": "Oracle",
+      "desc": "Chases Glory, Oracles and sacred peaks."
     }
   ],
   "patrons": [
@@ -40,8 +62,19 @@
       "name": "Zeus",
       "title": "Thunderlord",
       "color": "#ffe28a",
-      "power": "+1 guaranteed Hit on every Bolt attack.",
+      "power": "Your Bolt card gives +1 to your dice in its battle and +3 Glory. Every March paid with Aether gives +2 Glory.",
       "persona": "warrior",
+      "stats": [
+        5,
+        3,
+        3
+      ],
+      "oath": {
+        "id": "peak_lord",
+        "name": "Lord of the Peaks",
+        "desc": "Rule 2 Mountain Peaks besides your Home.",
+        "vp": 6
+      },
       "img": "assets/img/gods/zeus.webp"
     },
     {
@@ -50,8 +83,19 @@
       "name": "Athena",
       "title": "Aegis Architect",
       "color": "#f0d48a",
-      "power": "Building/upgrading a Monument automatically grants a free Aegis Shield.",
+      "power": "Every Monument you build or upgrade also gets a Shield and gives +1 Glory.",
       "persona": "builder",
+      "stats": [
+        3,
+        3,
+        5
+      ],
+      "oath": {
+        "id": "wonder_king",
+        "name": "Immortal Architect",
+        "desc": "Raise a level III Divine Wonder anywhere on the map.",
+        "vp": 6
+      },
       "img": "assets/img/gods/athena.webp"
     },
     {
@@ -60,8 +104,19 @@
       "name": "Poseidon",
       "title": "Earthshaker",
       "color": "#6ad8c4",
-      "power": "Wave sweeps 2 enemy troops (instead of 1) & grants +4 Aether if holding a Sea.",
-      "persona": "merchant",
+      "power": "Your Trident sends 4 enemy troops Home instead of 2 and gives +2 Aether and +2 Glory · +1 Glory every round for each sea realm you rule.",
+      "persona": "warrior",
+      "stats": [
+        4,
+        4,
+        3
+      ],
+      "oath": {
+        "id": "beast_bane",
+        "name": "Slayer of Monsters",
+        "desc": "Slay a Mythic Guardian (or Typhon).",
+        "vp": 6
+      },
       "img": "assets/img/gods/poseidon.webp"
     },
     {
@@ -70,8 +125,19 @@
       "name": "Apollo",
       "title": "Prophetic Sun",
       "color": "#ffd275",
-      "power": "Oracle grants +2 extra Glory & +2 Free Redraws.",
+      "power": "Your Lyre and Owl cards give +3 extra Glory.",
       "persona": "seer",
+      "stats": [
+        2,
+        5,
+        4
+      ],
+      "oath": {
+        "id": "oracle_twin",
+        "name": "Voice of Both Oracles",
+        "desc": "Hold both Oak of Dodona and Delphic Crags simultaneously.",
+        "vp": 6
+      },
       "img": "assets/img/gods/apollo.webp"
     },
     {
@@ -82,6 +148,17 @@
       "color": "#a985e6",
       "power": "+1 Aether for every troop you lose in battle · Tartarus Relics cost -2 Aether.",
       "persona": "merchant",
+      "stats": [
+        3,
+        5,
+        3
+      ],
+      "oath": {
+        "id": "relic_hoard",
+        "name": "Keeper of Relics",
+        "desc": "Buy a Relic: open the Vault, page Relics. Gifts do not count.",
+        "vp": 6
+      },
       "img": "assets/img/gods/hades.webp"
     },
     {
@@ -90,8 +167,19 @@
       "name": "Ares",
       "title": "God of War",
       "color": "#e05344",
-      "power": "Winning a battle revives 1 lost troop & awards +2 bonus Glory.",
+      "power": "Every battle you win against a rival gives +1 Glory and brings 1 of your fallen troops back.",
       "persona": "warrior",
+      "stats": [
+        5,
+        2,
+        2
+      ],
+      "oath": {
+        "id": "first_among",
+        "name": "First Among Gods",
+        "desc": "From your 3rd turn on, lead every rival by 5+ Glory.",
+        "vp": 6
+      },
       "img": "assets/img/gods/ares.webp"
     },
     {
@@ -100,8 +188,19 @@
       "name": "Hera",
       "title": "Queen of Olympus",
       "color": "#d8b4fe",
-      "power": "Hold the most regions at Year end to claim +3 bonus Glory & +2 Aether.",
-      "persona": "builder",
+      "power": "If you rule the most realms at the end of a round: +3 Glory and +1 Aether.",
+      "persona": "warrior",
+      "stats": [
+        3,
+        4,
+        5
+      ],
+      "oath": {
+        "id": "prov_lord",
+        "name": "Sovereign of a Realm",
+        "desc": "Rule all 4 realms of any one Province.",
+        "vp": 6
+      },
       "img": "assets/img/gods/hera.webp"
     },
     {
@@ -110,8 +209,19 @@
       "name": "Artemis",
       "title": "Silver Huntress",
       "color": "#a5f3fc",
-      "power": "Wings sky-attacks ignore enemy Aegis Shields & Citadel armor.",
+      "power": "When you attack from the air (Wings, Pegasus), the enemy Shield and Monument do not help them and you get +1 Glory.",
       "persona": "warrior",
+      "stats": [
+        5,
+        2,
+        4
+      ],
+      "oath": {
+        "id": "beast_bane",
+        "name": "Slayer of Monsters",
+        "desc": "Slay a Mythic Guardian (or Typhon).",
+        "vp": 6
+      },
       "img": "assets/img/gods/artemis.webp"
     },
     {
@@ -120,8 +230,19 @@
       "name": "Hephaestus",
       "title": "Master of the Forge",
       "color": "#fb923c",
-      "power": "All Relics & Boons cost -2 Aether · New Monuments start at Tier II!",
+      "power": "Relics cost you 1 less Aether · New Monuments start at level II.",
       "persona": "builder",
+      "stats": [
+        2,
+        5,
+        4
+      ],
+      "oath": {
+        "id": "relic_hoard",
+        "name": "Keeper of Relics",
+        "desc": "Buy a Relic: open the Vault, page Relics. Gifts do not count.",
+        "vp": 6
+      },
       "img": "assets/img/gods/hephaestus.webp"
     },
     {
@@ -130,8 +251,19 @@
       "name": "Aphrodite",
       "title": "Golden Enchantress",
       "color": "#f9a8d4",
-      "power": "Truces are FREE (0 Aether) & each active Truce awards +2 Glory every Year.",
+      "power": "At the end of every round, 1 troop of the largest enemy army beside your realms falls in love and lays down its arms.",
       "persona": "merchant",
+      "stats": [
+        2,
+        4,
+        5
+      ],
+      "oath": {
+        "id": "first_among",
+        "name": "First Among Gods",
+        "desc": "From your 3rd turn on, lead every rival by 5+ Glory.",
+        "vp": 6
+      },
       "img": "assets/img/gods/aphrodite.webp"
     },
     {
@@ -140,8 +272,19 @@
       "name": "Dionysus",
       "title": "Lord of Ecstasy",
       "color": "#c084fc",
-      "power": "Fire & Oracle convert 1 enemy troop on the map to defect to your side!",
+      "power": "Every Lyre or Owl you play makes 1 enemy troop join your Home and gives +1 Glory.",
       "persona": "merchant",
+      "stats": [
+        3,
+        3,
+        5
+      ],
+      "oath": {
+        "id": "all_suits",
+        "name": "Balance of Elements",
+        "desc": "Rule a Sky, an Earth and a Sea realm at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/dionysus.webp"
     },
     {
@@ -150,8 +293,19 @@
       "name": "Demeter",
       "title": "Bountiful Harvest",
       "color": "#86efac",
-      "power": "At Year end, sprout +2 free troops in your weakest region.",
+      "power": "At the end of every round: +1 troop in your weakest realm.",
       "persona": "builder",
+      "stats": [
+        3,
+        4,
+        4
+      ],
+      "oath": {
+        "id": "army_vast",
+        "name": "Host of Thousands",
+        "desc": "Have 20 or more troops across the map.",
+        "vp": 6
+      },
       "img": "assets/img/gods/demeter.webp"
     },
     {
@@ -160,8 +314,19 @@
       "name": "Kronos",
       "title": "Devourer of Time",
       "color": "#e87344",
-      "power": "Once per Year, your first used Fate Card echoes — play it a 2nd time!",
+      "power": "Every round, you may play your first card again as your second play.",
       "persona": "warrior",
+      "stats": [
+        4,
+        4,
+        5
+      ],
+      "oath": {
+        "id": "first_among",
+        "name": "First Among Gods",
+        "desc": "From your 3rd turn on, lead every rival by 5+ Glory.",
+        "vp": 6
+      },
       "img": "assets/img/gods/kronos.webp"
     },
     {
@@ -170,8 +335,19 @@
       "name": "Atlas",
       "title": "Pillar of Heaven",
       "color": "#d98448",
-      "power": "Bolt marches up to 5 troops (instead of 3) · Your Citadels can never be razed.",
+      "power": "Your march cards carry up to 5 troops instead of 3 · Your Monuments can never be broken.",
       "persona": "builder",
+      "stats": [
+        5,
+        2,
+        4
+      ],
+      "oath": {
+        "id": "home_fortress",
+        "name": "Two Great Hosts",
+        "desc": "Have 6 troops in two different realms at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/atlas.webp"
     },
     {
@@ -180,8 +356,19 @@
       "name": "Hyperion",
       "title": "Solar Titan",
       "color": "#f59e0b",
-      "power": "Fire grants +2 Hits (instead of +1) in your next battle & burns -1 enemy Aether.",
+      "power": "Your Solar card also gives +2 to your dice in your next battle.",
       "persona": "seer",
+      "stats": [
+        5,
+        3,
+        2
+      ],
+      "oath": {
+        "id": "warlord",
+        "name": "Blood & Bronze",
+        "desc": "Win at least 3 battles against rival factions.",
+        "vp": 6
+      },
       "img": "assets/img/gods/hyperion.webp"
     },
     {
@@ -190,8 +377,19 @@
       "name": "Rhea",
       "title": "Mother of Crowns",
       "color": "#fb7185",
-      "power": "At Year end, every Monument you own automatically spawns +1 free troop.",
+      "power": "At the end of every round, every Monument you own automatically spawns +1 free troop.",
       "persona": "builder",
+      "stats": [
+        3,
+        3,
+        5
+      ],
+      "oath": {
+        "id": "wonder_king",
+        "name": "Immortal Architect",
+        "desc": "Raise a level III Divine Wonder anywhere on the map.",
+        "vp": 6
+      },
       "img": "assets/img/gods/rhea.webp"
     },
     {
@@ -200,8 +398,19 @@
       "name": "Helios",
       "title": "Chariot of the Sun",
       "color": "#fcd34d",
-      "power": "Wings sky-leaps up to 4 troops anywhere on the map & grants +1 Glory per flight.",
-      "persona": "merchant",
+      "power": "Your Wings carry up to 4 troops and give +4 Glory every time.",
+      "persona": "seer",
+      "stats": [
+        4,
+        3,
+        4
+      ],
+      "oath": {
+        "id": "all_suits",
+        "name": "Balance of Elements",
+        "desc": "Rule a Sky, an Earth and a Sea realm at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/helios.webp"
     },
     {
@@ -210,8 +419,19 @@
       "name": "Hecate",
       "title": "Crossroads Witch",
       "color": "#2dd4bf",
-      "power": "Eclipse strikes 2 enemy troops (instead of 1) & steals +3 Aether.",
+      "power": "Your Moon card strikes 2 enemy troops instead of 1, steals 3 Aether and gives +2 Glory.",
       "persona": "seer",
+      "stats": [
+        4,
+        5,
+        3
+      ],
+      "oath": {
+        "id": "all_suits",
+        "name": "Balance of Elements",
+        "desc": "Rule a Sky, an Earth and a Sea realm at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/hecate.webp"
     },
     {
@@ -220,8 +440,19 @@
       "name": "Selene",
       "title": "Silver Moon",
       "color": "#cbd5e1",
-      "power": "Aegis grants +2 Aether & reflects 1 Hit back at any attacker!",
+      "power": "Your Shields give +2 to your dice instead of +1 · Every Aegis card gives +2 Aether and +3 Glory.",
       "persona": "seer",
+      "stats": [
+        3,
+        4,
+        5
+      ],
+      "oath": {
+        "id": "aether_lord",
+        "name": "Aether Sovereign",
+        "desc": "Amass 12 or more Aether at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/selene.webp"
     },
     {
@@ -230,8 +461,19 @@
       "name": "Iapetus",
       "title": "The Shatterer",
       "color": "#ef4444",
-      "power": "Razing an enemy Monument awards +4 bonus Glory & +3 Aether!",
+      "power": "Tearing down an enemy Monument gives +1 more Glory and +1 Aether.",
       "persona": "warrior",
+      "stats": [
+        5,
+        3,
+        2
+      ],
+      "oath": {
+        "id": "home_fortress",
+        "name": "Two Great Hosts",
+        "desc": "Have 6 troops in two different realms at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/iapetus.webp"
     },
     {
@@ -240,8 +482,19 @@
       "name": "Themis",
       "title": "Divine Law",
       "color": "#fde68a",
-      "power": "Immune to Aether theft · Gain +2 Glory whenever any Truce is signed.",
+      "power": "No one can steal your Aether · Whenever a rival attacks you, you get +1 Glory.",
       "persona": "builder",
+      "stats": [
+        2,
+        4,
+        5
+      ],
+      "oath": {
+        "id": "prov_lord",
+        "name": "Sovereign of a Realm",
+        "desc": "Rule all 4 realms of any one Province.",
+        "vp": 6
+      },
       "img": "assets/img/gods/themis.webp"
     },
     {
@@ -250,8 +503,19 @@
       "name": "Mnemosyne",
       "title": "Keeper of Memory",
       "color": "#93c5fd",
-      "power": "Ancient memory grants +1 extra Fate Card every single Year!",
+      "power": "You draw 1 more Fate Card every turn, and gain +1 Glory every round.",
       "persona": "seer",
+      "stats": [
+        3,
+        5,
+        4
+      ],
+      "oath": {
+        "id": "aether_lord",
+        "name": "Aether Sovereign",
+        "desc": "Amass 12 or more Aether at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/mnemosyne.webp"
     },
     {
@@ -260,8 +524,19 @@
       "name": "Coeus",
       "title": "Celestial Axis",
       "color": "#60a5fa",
-      "power": "Start every turn with +2 extra Free Redraws to shape your Fate Cards.",
+      "power": "2 extra Redraws every turn · +1 Glory every round.",
       "persona": "seer",
+      "stats": [
+        3,
+        4,
+        5
+      ],
+      "oath": {
+        "id": "peak_lord",
+        "name": "Lord of the Peaks",
+        "desc": "Rule 2 Mountain Peaks besides your Home.",
+        "vp": 6
+      },
       "img": "assets/img/gods/coeus.webp"
     },
     {
@@ -270,8 +545,19 @@
       "name": "Phoebe",
       "title": "Bright Oracle",
       "color": "#fef08a",
-      "power": "Holding Dodona or Delphi yields +2 extra Glory & +2 extra Aether every Year.",
-      "persona": "seer",
+      "power": "Every round, holding Dodona gives +3 Glory and +2 Aether, and so does Delphi.",
+      "persona": "warrior",
+      "stats": [
+        2,
+        5,
+        4
+      ],
+      "oath": {
+        "id": "beast_bane",
+        "name": "Slayer of Monsters",
+        "desc": "Slay a Mythic Guardian (or Typhon).",
+        "vp": 6
+      },
       "img": "assets/img/gods/phoebe.webp"
     },
     {
@@ -280,8 +566,19 @@
       "name": "Gaia",
       "title": "Living Earth",
       "color": "#6bc4a6",
-      "power": "Building a Monument with Stone simultaneously musters +2 troops there.",
+      "power": "Every new Monument you build also brings +1 troop there and +1 Glory.",
       "persona": "builder",
+      "stats": [
+        3,
+        4,
+        5
+      ],
+      "oath": {
+        "id": "wonder_king",
+        "name": "Immortal Architect",
+        "desc": "Raise a level III Divine Wonder anywhere on the map.",
+        "vp": 6
+      },
       "img": "assets/img/gods/gaia.webp"
     },
     {
@@ -290,8 +587,19 @@
       "name": "Okeanos",
       "title": "Endless Tide",
       "color": "#52b8c4",
-      "power": "All coastal regions (Aegean, Euboea, Pelion, Tartarus) connect directly +2 Aether per Year.",
-      "persona": "merchant",
+      "power": "All coastal realms are neighbours for you (Aegean Pelagos, Primordial Shore, Euboea, Pelion, Cyclades, Crete, Corinth) · +1 Aether every round.",
+      "persona": "seer",
+      "stats": [
+        3,
+        5,
+        4
+      ],
+      "oath": {
+        "id": "sea_master",
+        "name": "Thalassocracy",
+        "desc": "Rule at least 3 Pelagos (Sea) regions at the same time.",
+        "vp": 6
+      },
       "img": "assets/img/gods/okeanos.webp"
     },
     {
@@ -300,8 +608,19 @@
       "name": "Nyx",
       "title": "Veil of Night",
       "color": "#818cf8",
-      "power": "Your regions with ≤2 troops ambush attackers (-1 enemy Hit in combat).",
+      "power": "+2 to your dice when you defend a realm with 3 troops or fewer.",
       "persona": "seer",
+      "stats": [
+        3,
+        3,
+        5
+      ],
+      "oath": {
+        "id": "home_fortress",
+        "name": "Two Great Hosts",
+        "desc": "Have 6 troops in two different realms at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/nyx.webp"
     },
     {
@@ -310,8 +629,19 @@
       "name": "Erebus",
       "title": "Abyssal Drain",
       "color": "#94a3b8",
-      "power": "Every Eclipse or Aegis steals 1 Glory directly from the current leader!",
+      "power": "Every Eclipse or Reaper you play steals 1 Glory from the leading rival.",
       "persona": "warrior",
+      "stats": [
+        3,
+        3,
+        5
+      ],
+      "oath": {
+        "id": "first_among",
+        "name": "First Among Gods",
+        "desc": "From your 3rd turn on, lead every rival by 5+ Glory.",
+        "vp": 6
+      },
       "img": "assets/img/gods/erebus.webp"
     },
     {
@@ -320,8 +650,19 @@
       "name": "Uranus",
       "title": "Starry Vault",
       "color": "#38bdf8",
-      "power": "Start from Year 1 with 4 Fate Cards · Every Wings grants a free Aegis Shield!",
+      "power": "Start with 4 Fate Cards · A realm you fly into and hold gets a Shield and gives +2 Glory.",
       "persona": "seer",
+      "stats": [
+        3,
+        4,
+        5
+      ],
+      "oath": {
+        "id": "all_suits",
+        "name": "Balance of Elements",
+        "desc": "Rule a Sky, an Earth and a Sea realm at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/uranus.webp"
     },
     {
@@ -330,8 +671,19 @@
       "name": "Thanatos",
       "title": "Reaper’s Toll",
       "color": "#cbd5e1",
-      "power": "Every battle deals +1 extra loss to both sides, but each enemy slain gives +1 Glory!",
+      "power": "In battles you start, every enemy troop that falls gives +1 more Glory.",
       "persona": "seer",
+      "stats": [
+        5,
+        2,
+        3
+      ],
+      "oath": {
+        "id": "warlord",
+        "name": "Blood & Bronze",
+        "desc": "Win at least 3 battles against rival factions.",
+        "vp": 6
+      },
       "img": "assets/img/gods/thanatos.webp"
     },
     {
@@ -340,19 +692,41 @@
       "name": "Nemesis",
       "title": "Divine Retribution",
       "color": "#f87171",
-      "power": "Whenever a rival defeats you in battle, they immediately lose -2 Glory & -2 Aether!",
+      "power": "Whenever a rival wins a battle against you, they lose 2 Glory and 2 Aether.",
       "persona": "warrior",
+      "stats": [
+        4,
+        3,
+        5
+      ],
+      "oath": {
+        "id": "warlord",
+        "name": "Blood & Bronze",
+        "desc": "Win at least 3 battles against rival factions.",
+        "vp": 6
+      },
       "img": "assets/img/gods/nemesis.webp"
     },
     {
-      "id": "tartarus",
+      "id": "chaos",
       "fac": "gaia",
-      "name": "Tartarus",
-      "title": "Lord of the Abyss",
-      "color": "#fb923c",
-      "power": "When Fracture hits 10/10, immediately claim +5 Glory & +4 troops at Tartarus Gates!",
+      "name": "Chaos",
+      "title": "Primordial Void",
+      "color": "#c084fc",
+      "power": "When Tartarus opens: +3 Glory and +3 troops at your Home.",
       "persona": "warrior",
-      "img": "assets/img/gods/tartarus.webp"
+      "stats": [
+        4,
+        4,
+        4
+      ],
+      "oath": {
+        "id": "first_among",
+        "name": "First Among Gods",
+        "desc": "From your 3rd turn on, lead every rival by 5+ Glory.",
+        "vp": 6
+      },
+      "img": "assets/img/gods/chaos.webp"
     },
     {
       "id": "aether",
@@ -360,8 +734,19 @@
       "name": "Aether",
       "title": "Upper Sky",
       "color": "#7dd3fc",
-      "power": "Begin with +5 Aether & generate +2 extra Aether every single Year!",
+      "power": "Start with +2 Aether · +2 Aether every round.",
       "persona": "merchant",
+      "stats": [
+        2,
+        5,
+        3
+      ],
+      "oath": {
+        "id": "aether_lord",
+        "name": "Aether Sovereign",
+        "desc": "Amass 12 or more Aether at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/aether.webp"
     },
     {
@@ -370,8 +755,19 @@
       "name": "Hemera",
       "title": "Light of Day",
       "color": "#fde047",
-      "power": "At the dawn of each Year, shatter all enemy Aegis Shields across the map!",
+      "power": "At the end of every round every enemy Shield breaks, and you get +1 Glory for each.",
       "persona": "seer",
+      "stats": [
+        4,
+        3,
+        4
+      ],
+      "oath": {
+        "id": "prov_lord",
+        "name": "Sovereign of a Realm",
+        "desc": "Rule all 4 realms of any one Province.",
+        "vp": 6
+      },
       "img": "assets/img/gods/hemera.webp"
     },
     {
@@ -380,8 +776,19 @@
       "name": "Pontus",
       "title": "Deep Sea",
       "color": "#2dd4bf",
-      "power": "Your sea regions (Aegean & Euboea) block -2 enemy Hits against land attacks!",
-      "persona": "merchant",
+      "power": "+2 to your dice when you defend a sea realm.",
+      "persona": "seer",
+      "stats": [
+        3,
+        3,
+        5
+      ],
+      "oath": {
+        "id": "sea_master",
+        "name": "Thalassocracy",
+        "desc": "Rule at least 3 Pelagos (Sea) regions at the same time.",
+        "vp": 6
+      },
       "img": "assets/img/gods/pontus.webp"
     },
     {
@@ -390,8 +797,19 @@
       "name": "Hypnos",
       "title": "Lord of Slumber",
       "color": "#c4b5fd",
-      "power": "Enemies defending against your attacks lose -1 defense Hit (drowsy guard).",
+      "power": "+1 to your dice in every battle you start.",
       "persona": "seer",
+      "stats": [
+        4,
+        2,
+        5
+      ],
+      "oath": {
+        "id": "home_fortress",
+        "name": "Two Great Hosts",
+        "desc": "Have 6 troops in two different realms at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/hypnos.webp"
     },
     {
@@ -400,8 +818,19 @@
       "name": "Prometheus",
       "title": "Fire-Bringer",
       "color": "#f5a14c",
-      "power": "Every Fire card sparks a Mortal Uprising (+2 troops at Dodona/Delphi) & +3 Glory.",
+      "power": "Your Fire card also gives +4 Glory and +2 troops where you build.",
       "persona": "builder",
+      "stats": [
+        4,
+        4,
+        4
+      ],
+      "oath": {
+        "id": "oracle_twin",
+        "name": "Voice of Both Oracles",
+        "desc": "Hold both Oak of Dodona and Delphic Crags simultaneously.",
+        "vp": 6
+      },
       "img": "assets/img/gods/prometheus.webp"
     },
     {
@@ -410,8 +839,19 @@
       "name": "Heracles",
       "title": "Twelve Labors",
       "color": "#f59e0b",
-      "power": "Your ★ Champion deals +2 Hits in battle & double damage to Typhon (+3 bonus Glory)!",
+      "power": "+1 to your dice against every monster and the Abyss Lord.",
       "persona": "warrior",
+      "stats": [
+        5,
+        2,
+        3
+      ],
+      "oath": {
+        "id": "beast_bane",
+        "name": "Slayer of Monsters",
+        "desc": "Slay a Mythic Guardian (or Typhon).",
+        "vp": 6
+      },
       "img": "assets/img/gods/heracles.webp"
     },
     {
@@ -420,18 +860,40 @@
       "name": "Achilles",
       "title": "Invulnerable Spear",
       "color": "#fbbf24",
-      "power": "In your FIRST battle every Year, you lose ZERO troops (invulnerable)!",
+      "power": "In the first battle you start every round, the first roll you lose costs you no troop.",
       "persona": "warrior",
+      "stats": [
+        5,
+        2,
+        3
+      ],
+      "oath": {
+        "id": "home_fortress",
+        "name": "Two Great Hosts",
+        "desc": "Have 6 troops in two different realms at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/achilles.webp"
     },
     {
       "id": "odysseus",
       "fac": "prometheus",
       "name": "Odysseus",
-      "title": "Trojan Strategem",
+      "title": "Trojan Stratagem",
       "color": "#60a5fa",
-      "power": "Cunning foresight: your Tarot Tactic always gains +1 bonus combat Hit!",
-      "persona": "merchant",
+      "power": "You choose 2 battle cards instead of 1.",
+      "persona": "warrior",
+      "stats": [
+        4,
+        3,
+        5
+      ],
+      "oath": {
+        "id": "all_suits",
+        "name": "Balance of Elements",
+        "desc": "Rule a Sky, an Earth and a Sea realm at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/odysseus.webp"
     },
     {
@@ -440,8 +902,19 @@
       "name": "Perseus",
       "title": "Gorgon’s Gaze",
       "color": "#93c5fd",
-      "power": "Aegis also petrifies a random enemy frontline (-1 enemy troop & +1 Glory)!",
+      "power": "Your Aegis card also turns 1 random enemy troop to stone and gives +1 Glory.",
       "persona": "warrior",
+      "stats": [
+        4,
+        3,
+        4
+      ],
+      "oath": {
+        "id": "beast_bane",
+        "name": "Slayer of Monsters",
+        "desc": "Slay a Mythic Guardian (or Typhon).",
+        "vp": 6
+      },
       "img": "assets/img/gods/perseus.webp"
     },
     {
@@ -450,8 +923,19 @@
       "name": "Pandora",
       "title": "The Forbidden Box",
       "color": "#fde047",
-      "power": "Every Year dawn opens Pandora’s Gift (+4 Aether, +3 Glory, or +3 Capital troops)!",
+      "power": "At the end of every round a gift, in turn: 1 Glory, 1 troop at your Home, 2 Aether.",
       "persona": "merchant",
+      "stats": [
+        3,
+        5,
+        3
+      ],
+      "oath": {
+        "id": "aether_lord",
+        "name": "Aether Sovereign",
+        "desc": "Amass 12 or more Aether at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/pandora.webp"
     },
     {
@@ -460,8 +944,19 @@
       "name": "Orpheus",
       "title": "Golden Lyre",
       "color": "#f472b6",
-      "power": "Oracle enchants the strongest rival into a FREE 1-Year Truce!",
+      "power": "Your Trojan and Jar cards give +2 Glory and put the leading rival’s largest army to sleep: it cannot march on its next turn.",
       "persona": "seer",
+      "stats": [
+        2,
+        4,
+        5
+      ],
+      "oath": {
+        "id": "prov_lord",
+        "name": "Sovereign of a Realm",
+        "desc": "Rule all 4 realms of any one Province.",
+        "vp": 6
+      },
       "img": "assets/img/gods/orpheus.webp"
     },
     {
@@ -470,8 +965,19 @@
       "name": "Theseus",
       "title": "Slayer of Minotaur",
       "color": "#38bdf8",
-      "power": "Every time you march into an empty/unruled region, claim +2 Glory & +1 free troop!",
+      "power": "Once per turn, when you march into an empty realm without a Monument: +3 Glory and +1 troop there.",
       "persona": "warrior",
+      "stats": [
+        4,
+        3,
+        4
+      ],
+      "oath": {
+        "id": "beast_bane",
+        "name": "Slayer of Monsters",
+        "desc": "Slay a Mythic Guardian (or Typhon).",
+        "vp": 6
+      },
       "img": "assets/img/gods/theseus.webp"
     },
     {
@@ -480,8 +986,19 @@
       "name": "Atalanta",
       "title": "Swift Huntress",
       "color": "#4ade80",
-      "power": "Non-combat Bolt/Wings marches refund +1 Aether & +1 Glory (unmatched speed)!",
+      "power": "Every march that starts no battle gives +2 Aether and +3 Glory.",
       "persona": "warrior",
+      "stats": [
+        4,
+        4,
+        4
+      ],
+      "oath": {
+        "id": "peak_lord",
+        "name": "Lord of the Peaks",
+        "desc": "Rule 2 Mountain Peaks besides your Home.",
+        "vp": 6
+      },
       "img": "assets/img/gods/atalanta.webp"
     },
     {
@@ -490,8 +1007,19 @@
       "name": "Jason",
       "title": "Captain of Argonauts",
       "color": "#facc15",
-      "power": "Every Relic you forge summons +3 Argonaut troops at your Capital & +1 Redraw!",
+      "power": "Every Relic you buy also gives +3 Glory and brings 3 troops to your Home.",
       "persona": "builder",
+      "stats": [
+        4,
+        5,
+        3
+      ],
+      "oath": {
+        "id": "relic_hoard",
+        "name": "Keeper of Relics",
+        "desc": "Buy a Relic: open the Vault, page Relics. Gifts do not count.",
+        "vp": 6
+      },
       "img": "assets/img/gods/jason.webp"
     },
     {
@@ -500,8 +1028,19 @@
       "name": "Chiron",
       "title": "Immortal Mentor",
       "color": "#86efac",
-      "power": "Your Divine Blessings & Boons grant +2 bonus Glory each time you claim one!",
+      "power": "Your Vault gifts grant +2 bonus Glory each time you claim one!",
       "persona": "seer",
+      "stats": [
+        3,
+        5,
+        4
+      ],
+      "oath": {
+        "id": "wonder_king",
+        "name": "Immortal Architect",
+        "desc": "Raise a level III Divine Wonder anywhere on the map.",
+        "vp": 6
+      },
       "img": "assets/img/gods/chiron.webp"
     },
     {
@@ -510,8 +1049,19 @@
       "name": "Asclepius",
       "title": "Master of Healing",
       "color": "#34d399",
-      "power": "After EVERY battle, half your fallen troops (rounded up) heal back at your Capital!",
+      "power": "After every battle, half of your fallen troops (rounded up) return to your Home.",
       "persona": "builder",
+      "stats": [
+        3,
+        3,
+        5
+      ],
+      "oath": {
+        "id": "home_fortress",
+        "name": "Two Great Hosts",
+        "desc": "Have 6 troops in two different realms at once.",
+        "vp": 6
+      },
       "img": "assets/img/gods/asclepius.webp"
     }
   ]

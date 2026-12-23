@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Map, 17 Realms &amp; 4 Monsters — Titanomachy Wiki</title>
-  <meta name="description" content="Interactive 17-realm map of ancient Greece in Titanomachy: War of the Gods — realm yields, 4 Province bonuses, Gates of Tartarus, and the 4 Bound Beasts.">
+  <title>Map, 17 Realms &amp; 4 Monsters | Titanomachy Wiki</title>
+  <meta name="description" content="Interactive map of the 17 realms in Titanomachy: War of the Gods. See borders, starting realms, the four monsters, Typhon, and what happens when Tartarus opens.">
   <link rel="canonical" href="https://titanomachygame.github.io/map.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -16,9 +16,9 @@
     <main class="content">
       <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>Map &amp; 17 Realms</span></nav>
       <h1 class="page-title">Map, 17 Realms &amp; 4 Monsters</h1>
-      <p class="page-lead">The symmetric 4-corner board of <strong>Titanomachy</strong> spans <strong>17 realms</strong> across 4 Provinces, 4 Monster Lairs, and the sealed pit of <strong>Tartarus</strong> at the center. Click any realm pin on the map to inspect its yield, traits, and borders.</p>
+      <p class="page-lead">Greece is split into <strong>17 realms</strong>: four Provinces of four realms, and Tartarus in the middle. Tap a pin to see who starts there and where you can march.</p>
 
-      <h2>Interactive Strategic Map</h2>
+      <h2>Interactive Map</h2>
       <div class="map-stage-wrap">
         <div class="map-stage" id="map-stage">
           <img src="assets/img/map.webp" alt="Titanomachy 17-realm strategic map" width="1280" height="720">
@@ -33,14 +33,20 @@
       </section>
 
       <h2>The Four Provinces</h2>
-      <p>Controlling all 4 realms of a Province at the end of a Year grants its full Province Bonus (and fulfills the <em>Sovereign of a Realm</em> Prophecy):</p>
+      <p>Each faction has its Home in one Province. It starts with its Home and two more realms there. A monster holds the fourth.</p>
       <div class="faction-grid" id="provinces-grid"></div>
 
-      <h2>The Gates of Tartarus</h2>
-      <p>Tartarus sits at the center of the board and starts every match <strong>sealed</strong> — no army, fleet, or flying unit may enter. When the Gates of Tartarus open mid-war, portals ignite beneath all four faction Homes (Mount Olympus, Mount Othrys, Primordial Shore, and Mycenae), placing every faction exactly <strong>1 step away</strong> from Tartarus. Holding Tartarus awards <strong>+4 Glory every Year</strong>.</p>
+      <h2>The Divine Vault</h2>
+      <p>The temple on the game map is the Divine Vault, where you buy gifts and Relics. It is not a realm: nobody can march there or conquer it. See <a href="cards.html?cat=gift">what it sells</a>.</p>
 
-      <h2>The Four Monsters &amp; Bound Beasts</h2>
-      <p>Every faction begins adjacent to its own Monster Lair. Monster Hunts run up to <strong>3 rounds</strong> (choose to press on or retreat; wounds persist across turns). Slaying your own faction's beast awards <strong>+3 extra Glory</strong>, and every slain monster becomes a <strong>Bound Beast</strong> granting a yearly active power to whoever rules its lair.</p>
+      <h2>The Gates of Tartarus</h2>
+      <p>Tartarus is closed at the start and nobody can enter. It opens when Fracture reaches <strong>14 in a Duel</strong> or <strong>20 with four players</strong>. Then a gate links it to every Home in play, every Home can be attacked, and the <strong>Abyss Lord</strong> wakes there. He has 6 lives, and the last hit gives +4 Glory and +3 Aether.</p>
+
+      <h2>Typhon</h2>
+      <p>At Fracture 5, <strong>Typhon</strong> wakes on the Thessalian Plain. He has 4 lives, and slaying him gives +4 Aether.</p>
+
+      <h2 id="the-four-monsters">The Four Monsters</h2>
+      <p>Each monster has 4 lives and keeps its wounds. Every hit gives +1 Glory. Once slain, it <strong>helps you by itself</strong> for the rest of the war, until a rival takes its lair.</p>
       <div class="beast-grid" id="beasts-grid"></div>
 
       <h2>All 17 Realms Reference</h2>
@@ -56,11 +62,10 @@
         <div class="filter-row" id="trait-filters">
           <span class="filter-label">Trait</span>
           <button class="f-pill active" data-trait="all" type="button">All Traits</button>
-          <button class="f-pill" data-trait="Home Capital" type="button">🏛️ Home</button>
-          <button class="f-pill" data-trait="Monster Lair" type="button">🐉 Monster Lair</button>
+          <button class="f-pill" data-trait="Home" type="button">🏛️ Home</button>
+          <button class="f-pill" data-trait="Monster lair" type="button">🐉 Monster lair</button>
           <button class="f-pill" data-trait="Coastal" type="button">🌊 Coastal</button>
-          <button class="f-pill" data-trait="Mountain" type="button">⛰️ Mountain</button>
-          <button class="f-pill" data-trait="Narrow" type="button">🛡️ Choke Point</button>
+          <button class="f-pill" data-trait="Mountain" type="button">⛰️ Mountain Peak</button>
           <button class="f-pill" data-trait="Oracle" type="button">👁️ Oracle</button>
         </div>
       </div>
@@ -68,14 +73,14 @@
       <div class="wiki-table-wrap">
         <table class="wiki-table">
           <thead>
-            <tr><th>Realm</th><th>Province</th><th>Suit</th><th>Yearly Yield</th><th>Perk &amp; Traits</th></tr>
+            <tr><th>Realm</th><th>Province</th><th>Type</th><th>At the start</th><th>Traits</th></tr>
           </thead>
           <tbody id="realms-tbody"></tbody>
         </table>
       </div>
 
       <footer class="wiki-footer">
-        <span>Next: <a href="cards.html">Cards, Events &amp; Vault →</a></span>
+        <span>Next: <a href="cards.html">Cards &amp; Divine Vault →</a></span>
         <span><a href="index.html">Wiki Home</a></span>
       </footer>
     </main>
@@ -85,8 +90,8 @@
   <script src="assets/wiki.js"></script>
   <script>
   (() => {
-    const SUIT_LABEL = { aether: 'Aether (Sky)', chthon: 'Chthon (Earth)', pelagos: 'Pelagos (Sea)' };
-    const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Gaia', prometheus: 'Prometheus' };
+    const SUIT_LABEL = { aether: 'Sky', chthon: 'Earth', pelagos: 'Sea' };
+    const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Gaia & Primordials', prometheus: 'Prometheus & Heroes' };
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
     const stage = document.getElementById('map-stage');
@@ -95,6 +100,7 @@
     const beastsGrid = document.getElementById('beasts-grid');
     const tbody = document.getElementById('realms-tbody');
 
+    const startOf = (r) => r.tartarus ? 'Closed at the start' : r.monster ? 'Monster' : FAC_LABEL[r.start];
     let realms = [], provinces = [], beasts = [];
     let byId = {}, provById = {}, beastById = {};
     let selectedId = 'olympus';
@@ -122,19 +128,18 @@
         <div class="inspector-top">
           <h3>${esc(r.name)}</h3>
           <div class="chip-row" style="margin:0">
-            <span class="g-tag">${esc(pv ? pv.name : r.province)}</span>
+            ${pv ? `<span class="g-tag">${esc(pv.name)}</span>` : ''}
             <span class="g-tag">${esc(SUIT_LABEL[r.suit] || r.suit)}</span>
-            <span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">${esc(r.yieldText)}</span>
+            <span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">${esc(startOf(r))}</span>
           </div>
         </div>
-        <p style="margin:0 0 8px;color:var(--text);font-size:14px"><strong>Perk:</strong> ${esc(r.perk)}${r.special ? ' — ' + esc(r.special) : ''}</p>
-        ${pv ? `<p style="margin:0 0 8px;color:var(--text-dim);font-size:13px"><strong>Province Bonus (${esc(pv.name)}):</strong> ${esc(pv.bonus)}</p>` : ''}
-        ${beast ? `<p style="margin:0 0 8px;color:#f08a7a;font-size:13px"><strong>Monster Lair:</strong> <a href="#beast-${esc(beast.id)}">${esc(beast.name)}</a> (HP ${beast.hp} · ${esc(beast.trait)} · Bound Power: ${esc(beast.power)})</p>` : ''}
+        <p style="margin:0 0 8px;color:var(--text);font-size:14px">${r.tartarus ? 'No Monument can be built here.' : r.home ? 'A Home. It starts with a level I Monument.' : 'Build a Monument here to earn +1 Glory and +1 Aether every round.'}</p>
+        ${beast ? `<p style="margin:0 0 8px;color:#f08a7a;font-size:13px"><strong>Monster:</strong> <a href="#beast-${esc(beast.id)}">${esc(beast.name)}</a>, ${beast.lives} lives. Slay it and it helps you: ${esc(beast.help)}.</p>` : ''}
         <div class="chip-row">
           ${r.traits.map(t => `<span class="g-tag">${esc(t)}</span>`).join('')}
         </div>
         <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">
-          <strong>${r.tartarus ? 'Portals when Open (4 Homes):' : 'Connected Realms:'}</strong>
+          <strong>${r.tartarus ? 'Gates, once Tartarus opens:' : 'Neighbouring realms:'}</strong>
           <div class="chip-row">
             ${adjList.map(aid => `<button class="adj-btn" type="button" data-jump="${esc(aid)}">${esc(byId[aid]?.name || aid)}</button>`).join('')}
           </div>
@@ -157,10 +162,10 @@
         return `
           <tr id="realm-${esc(r.id)}">
             <td><strong><a href="#realm-${esc(r.id)}" data-pick="${esc(r.id)}">${esc(r.name)}</a></strong></td>
-            <td>${esc(pv ? pv.name : r.province)}</td>
+            <td>${esc(pv ? pv.name : 'None')}</td>
             <td>${esc(SUIT_LABEL[r.suit] || r.suit)}</td>
-            <td>${esc(r.yieldText)}</td>
-            <td>${esc(r.perk)}<div class="chip-row" style="margin:4px 0 0">${r.traits.map(t => `<span class="g-tag">${esc(t)}</span>`).join('')}</div></td>
+            <td>${esc(startOf(r))}</td>
+            <td><div class="chip-row" style="margin:0">${r.traits.map(t => `<span class="g-tag">${esc(t)}</span>`).join('')}</div></td>
           </tr>
         `;
       }).join('');
@@ -247,7 +252,7 @@
         provGrid.innerHTML = provinces.map(p => `
           <div class="faction-card" style="border-top-color:${esc(p.color)}">
             <h3>${esc(p.name)}</h3>
-            <div class="faction-meta">4 Realms · Bonus: ${esc(p.bonus)}</div>
+            <div class="faction-meta">Home Province of ${esc(FAC_LABEL[p.faction])}</div>
             <div class="chip-row">
               ${p.nodes.map(nid => `<button class="adj-btn" type="button" data-prov-jump="${esc(nid)}">${esc(byId[nid]?.name || nid)}</button>`).join('')}
             </div>
@@ -261,14 +266,13 @@
         // Beasts
         beastsGrid.innerHTML = beasts.map(b => `
           <article class="beast-card" id="beast-${esc(b.id)}">
-            <img class="beast-art" src="${esc(b.img)}" alt="${esc(b.name)} Bound Beast card" loading="lazy"
-                 data-lb-img="${esc(b.img)}" data-lb-cap="${esc(b.name)} — Bound Power: ${esc(b.power)}">
+            <img class="beast-art" src="${esc(b.img)}" alt="${esc(b.name)} card" loading="lazy"
+                 data-lb-img="${esc(b.img)}" data-lb-cap="${esc(b.name)}: ${esc(b.helpDesc)}">
             <div class="beast-body">
               <h3>${esc(b.name)}</h3>
-              <div class="beast-sub">Lair: ${esc(byId[b.lairId]?.name || b.lairId)} · Home Faction: ${esc(FAC_LABEL[b.homeFaction] || b.homeFaction)} · HP ${b.hp}</div>
-              <div class="beast-rule"><strong>Hunt Reward:</strong> ${esc(b.rewardText)} (+3 extra Glory for ${esc(FAC_LABEL[b.homeFaction] || b.homeFaction)}).</div>
-              <div class="beast-rule"><strong>Combat Trait (${esc(b.trait)}):</strong> ${esc(b.traitDesc)}</div>
-              <div class="beast-rule"><strong>Bound Power (${esc(b.power)}):</strong> ${esc(b.powerDesc)}</div>
+              <div class="beast-sub">Lair: ${esc(byId[b.lairId]?.name || b.lairId)} · ${b.lives} lives</div>
+              <div class="beast-rule"><strong>When you slay it:</strong> ${esc(b.prize)}. ${esc(FAC_LABEL[b.homeFaction])} also get +${b.ownGlory} Glory.</div>
+              <div class="beast-rule"><strong>Then it helps you:</strong> ${esc(b.helpDesc)}</div>
             </div>
           </article>
         `).join('');

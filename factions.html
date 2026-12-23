@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Factions &amp; 48 Gods — Titanomachy Wiki</title>
-  <meta name="description" content="Complete interactive database of all 4 Factions and 48 playable Patrons in Titanomachy: War of the Gods — filter by faction, AI Battle Style, and unique powers.">
+  <title>Factions &amp; 48 Gods | Titanomachy Wiki</title>
+  <meta name="description" content="All 4 factions and 48 playable gods of Titanomachy: War of the Gods. See the power, Oath and play style of each god, and filter by faction.">
   <link rel="canonical" href="https://titanomachygame.github.io/factions.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -16,14 +16,14 @@
     <main class="content">
       <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>Factions &amp; 48 Gods</span></nav>
       <h1 class="page-title">Factions &amp; 48 Gods</h1>
-      <p class="page-lead">Every match begins by selecting one of <strong>48 playable Patrons</strong> across four symmetric factions. All 48 gods are unlocked from the start, fully voiced, and paired with hand-painted portraits and unique powers.</p>
+      <p class="page-lead">Before a war you choose <strong>one of 48 gods</strong>, 12 in each faction. Your god gives you a power of its own and an Oath: one goal worth +6 Glory. All 48 are open in the beta.</p>
 
-      <h2>The Four Pantheons</h2>
+      <h2>The Four Factions</h2>
       <div class="faction-grid" id="factions-grid">
         <div class="faction-card olympus"><h3>The Olympians</h3><p>Loading faction passives…</p></div>
       </div>
 
-      <h2>All 48 Playable Patrons</h2>
+      <h2>All 48 Gods</h2>
       <div class="roster-controls" aria-label="Filter patrons">
         <div class="filter-row" id="fac-filters">
           <span class="filter-label">Faction</span>
@@ -36,29 +36,29 @@
         <div class="filter-row" id="persona-filters">
           <span class="filter-label">AI Style</span>
           <button class="f-pill active" data-persona="all" type="button">All Styles</button>
-          <button class="f-pill" data-persona="warrior" type="button">⚔️ Warrior</button>
-          <button class="f-pill" data-persona="builder" type="button">🏛️ Builder</button>
-          <button class="f-pill" data-persona="merchant" type="button">🪙 Merchant</button>
-          <button class="f-pill" data-persona="seer" type="button">👁️ Seer</button>
+          <button class="f-pill" data-persona="warrior" type="button">⚔️ Warlord</button>
+          <button class="f-pill" data-persona="builder" type="button">🏛️ Architect</button>
+          <button class="f-pill" data-persona="merchant" type="button">🪙 Treasurer</button>
+          <button class="f-pill" data-persona="seer" type="button">👁️ Oracle</button>
         </div>
         <div class="roster-search-row">
-          <input class="roster-search" id="god-search" type="search" placeholder="Filter by god name, title, or ability keyword (e.g. Aegis, Relic, Bolt, Glory)…">
-          <span class="roster-count" id="roster-count">Loading 48 Patrons…</span>
+          <input class="roster-search" id="god-search" type="search" placeholder="Search a god, a power or an Oath">
+          <span class="roster-count" id="roster-count">Loading 48 gods…</span>
         </div>
       </div>
 
       <div class="gods-grid" id="gods-grid"></div>
 
-      <h2>AI Battle Styles (Personas)</h2>
-      <p>When controlled by the AI, each Patron follows one of four strategic personas:</p>
+      <h2>How the Computer Plays Them</h2>
+      <p>When the computer leads a god, it follows one of four styles. When you lead one, you play it your own way.</p>
       <div class="wiki-table-wrap">
         <table class="wiki-table">
-          <thead><tr><th>Style</th><th>Strategic Tendency</th></tr></thead>
+          <thead><tr><th>Style</th><th>What it does</th></tr></thead>
           <tbody>
-            <tr><td><strong>Warrior</strong></td><td>Prioritizes combat cards, troop levies, and aggressive border pressure.</td></tr>
-            <tr><td><strong>Builder</strong></td><td>Focuses on Monuments, Great Wonders, and long-term realm development.</td></tr>
-            <tr><td><strong>Merchant</strong></td><td>Accumulates Aether and invests heavily in Divine Vault Boons and Relics.</td></tr>
-            <tr><td><strong>Seer</strong></td><td>Chases Glory Boons, secret Prophecies, and late-game Phase III swings.</td></tr>
+            <tr><td><strong>Warlord</strong></td><td>Attacks often and hunts the leader.</td></tr>
+            <tr><td><strong>Architect</strong></td><td>Builds and upgrades Monuments, holds its ground.</td></tr>
+            <tr><td><strong>Treasurer</strong></td><td>Hoards Aether, buys gifts and forges Relics.</td></tr>
+            <tr><td><strong>Oracle</strong></td><td>Chases Glory, Oracles and sacred peaks.</td></tr>
           </tbody>
         </table>
       </div>
@@ -80,6 +80,7 @@
       gaia: 'Gaia',
       prometheus: 'Prometheus',
     };
+    const STYLE = { warrior: 'Warlord', builder: 'Architect', merchant: 'Treasurer', seer: 'Oracle' };
     const state = { fac: 'all', persona: 'all', q: '' };
     let patrons = [];
 
@@ -95,13 +96,13 @@
       const list = patrons.filter(g => {
         if (state.fac !== 'all' && g.fac !== state.fac) return false;
         if (state.persona !== 'all' && g.persona !== state.persona) return false;
-        if (term && !(g.name + ' ' + g.title + ' ' + g.power + ' ' + g.persona + ' ' + (FAC_LABEL[g.fac] || '')).toLowerCase().includes(term)) return false;
+        if (term && !(g.name + ' ' + g.title + ' ' + g.power + ' ' + g.oath.name + ' ' + g.oath.desc + ' ' + STYLE[g.persona] + ' ' + (FAC_LABEL[g.fac] || '')).toLowerCase().includes(term)) return false;
         return true;
       });
 
-      countEl.textContent = `Showing ${list.length} of ${patrons.length} Patrons`;
+      countEl.textContent = `Showing ${list.length} of ${patrons.length} gods`;
       if (!list.length) {
-        grid.innerHTML = '<div class="callout" style="grid-column:1/-1">No Patrons match the active filters. Try clearing your search or selecting All.</div>';
+        grid.innerHTML = '<div class="callout" style="grid-column:1/-1">No god matches. Clear the search or choose All.</div>';
         return;
       }
 
@@ -109,17 +110,18 @@
         <article class="god-card ${esc(g.fac)}" id="god-${esc(g.id)}">
           <div class="god-top">
             <img class="god-avatar" src="${esc(g.img)}" alt="${esc(g.name)} portrait" loading="lazy" width="68" height="68"
-                 data-lb-img="${esc(g.img)}" data-lb-cap="${esc(g.name)} — ${esc(g.title)} (${esc(FAC_LABEL[g.fac] || g.fac)})">
+                 data-lb-img="${esc(g.img)}" data-lb-cap="${esc(g.name)}, ${esc(g.title)} (${esc(FAC_LABEL[g.fac] || g.fac)})">
             <div class="god-head-text">
               <div class="god-name">${esc(g.name)}</div>
               <div class="god-title">${esc(g.title)}</div>
               <div class="god-tags">
                 <span class="g-tag">${esc(FAC_LABEL[g.fac] || g.fac)}</span>
-                <span class="g-tag persona-${esc(g.persona)}">${esc(g.persona)}</span>
+                <span class="g-tag persona-${esc(g.persona)}">${esc(STYLE[g.persona])}</span>
               </div>
             </div>
           </div>
           <div class="god-power">${esc(g.power)}</div>
+          <div class="god-power"><strong>Oath, +${g.oath.vp} Glory:</strong> ${esc(g.oath.desc)}</div>
         </article>
       `).join('');
     };
@@ -185,7 +187,7 @@
               <img src="${esc(f.icon)}" alt="${esc(f.name)} emblem" width="46" height="46">
               <div>
                 <h3>${esc(f.name)}</h3>
-                <div class="faction-meta">${esc(f.lead)} · 12 Patrons</div>
+                <div class="faction-meta">${esc(f.lead)} · 12 gods</div>
               </div>
             </div>
             <p>${esc(f.power.replace(/^Faction:\s*/i, ''))}</p>
@@ -201,7 +203,7 @@
         setTimeout(focusHash, 60);
       })
       .catch(() => {
-        countEl.textContent = 'Failed to load patron database.';
+        countEl.textContent = 'Could not load the gods. Please refresh the page.';
       });
   })();
   </script>

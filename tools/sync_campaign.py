@@ -15,10 +15,14 @@ SRC_IMG = APP_DIR / "src" / "img"
 
 OUT_DATA = WIKI_DIR / "assets" / "data"
 OUT_IMG = WIKI_DIR / "assets" / "img" / "campaign"
+js_text = SRC_JS.read_text(encoding="utf-8")
+
+# The campaign is hidden in the game since 22/12/2026. While it is, there is nothing to publish here.
+if re.search(r"const CAMPAIGN_ON\s*=\s*false", js_text):
+    print("SKIPPED: the campaign is hidden in the game (CAMPAIGN_ON = false)")
+    raise SystemExit(0)
 OUT_DATA.mkdir(parents=True, exist_ok=True)
 OUT_IMG.mkdir(parents=True, exist_ok=True)
-
-js_text = SRC_JS.read_text(encoding="utf-8")
 
 
 def extract_block(var_name: str, open_ch: str, close_ch: str) -> str:

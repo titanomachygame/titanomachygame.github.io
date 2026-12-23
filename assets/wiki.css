@@ -1366,3 +1366,14 @@ h3 {
   .gallery-grid { grid-template-columns: 1fr; }
   .search-kbd { display: none; }
 }
+
+/* Phones: the hero grows with its text, and search is one icon in the top bar */
+@media (max-width: 860px) {
+  .hero-bg { position: absolute; inset: 0 0 auto; }
+  .hero-overlay { position: relative; min-height: 340px; }
+}
+@media (max-width: 520px) {
+  .search-wrap { flex: 0 0 auto; }
+  .search-trigger { width: 38px; height: 38px; padding: 0; justify-content: center; }
+  .search-trigger span:not(:first-child) { display: none; }
+}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Cards, Events &amp; Divine Vault (210 Entries) — Titanomachy Wiki</title>
-  <meta name="description" content="Complete searchable compendium of all 210 Fate Events, World Events, Prophecies, Quests, Divine Blessings, Relics, and 120 Faction Boons in Titanomachy.">
+  <title>Cards, Vault Gifts and Relics | Titanomachy Wiki</title>
+  <meta name="description" content="Every card in Titanomachy: War of the Gods. 38 Fate Cards, 4 battle cards, 48 Divine Vault gifts, 9 Relics and the Oaths of the gods, with prices and effects.">
   <link rel="canonical" href="https://titanomachygame.github.io/cards.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -14,48 +14,39 @@
   <div class="shell">
     <aside class="sidebar" id="wiki-sidebar"></aside>
     <main class="content">
-      <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>Cards, Events &amp; Vault</span></nav>
-      <h1 class="page-title">Cards, Events &amp; Divine Vault</h1>
-      <p class="page-lead">Searchable database of all <strong>210 cards, events, Relics, and Divine Boons</strong> synced directly from the game.</p>
+      <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>Cards &amp; Divine Vault</span></nav>
+      <h1 class="page-title">Cards &amp; Divine Vault</h1>
+      <p class="page-lead">Every card, gift and Relic in the game, in the same words you see on screen. A Fate Card belongs to everyone or to one faction. You buy gifts and Relics with Aether in the Divine Vault, one per turn.</p>
 
-      <h2>Compendium Browser</h2>
+      <h2>Browse the Cards</h2>
       <div class="roster-controls" aria-label="Filter cards and boons">
         <div class="filter-row" id="cat-filters">
           <span class="filter-label">Category</span>
-          <button class="f-pill active" data-cat="all" type="button">All (210)</button>
-          <button class="f-pill" data-cat="fate" type="button">Fate Events (24)</button>
-          <button class="f-pill" data-cat="world" type="button">World Events (5)</button>
-          <button class="f-pill" data-cat="proph" type="button">Prophecies (20)</button>
-          <button class="f-pill" data-cat="quest" type="button">Quests (14)</button>
-          <button class="f-pill" data-cat="bless" type="button">Blessings (18)</button>
+          <button class="f-pill active" data-cat="all" type="button">All</button>
+          <button class="f-pill" data-cat="fate" type="button">Fate Cards (38)</button>
+          <button class="f-pill" data-cat="battle" type="button">Battle cards (4)</button>
+          <button class="f-pill" data-cat="gift" type="button">Vault gifts (48)</button>
           <button class="f-pill" data-cat="relic" type="button">Relics (9)</button>
-          <button class="f-pill" data-cat="boon" type="button">Divine Boons (120)</button>
+          <button class="f-pill" data-cat="oath" type="button">Oaths (13)</button>
         </div>
-        <div class="filter-row" id="boon-fac-filters" style="display:none">
+        <div class="filter-row" id="fac-filters">
           <span class="filter-label">Faction</span>
-          <button class="f-pill active" data-fac="all" type="button">All Factions</button>
-          <button class="f-pill" data-fac="olympus" type="button">⚡ Olympians (30)</button>
-          <button class="f-pill" data-fac="titans" type="button">🔥 Titans (30)</button>
-          <button class="f-pill" data-fac="gaia" type="button">🌿 Gaia (30)</button>
-          <button class="f-pill" data-fac="prometheus" type="button">🔮 Prometheus (30)</button>
-        </div>
-        <div class="filter-row" id="boon-tier-filters" style="display:none">
-          <span class="filter-label">Tier</span>
-          <button class="f-pill active" data-tier="all" type="button">All Tiers</button>
-          <button class="f-pill" data-tier="1" type="button">Tier I</button>
-          <button class="f-pill" data-tier="2" type="button">Tier II</button>
-          <button class="f-pill" data-tier="3" type="button">Tier III</button>
+          <button class="f-pill active" data-fac="all" type="button">All</button>
+          <button class="f-pill" data-fac="olympus" type="button">⚡ Olympians</button>
+          <button class="f-pill" data-fac="titans" type="button">🔥 Titans</button>
+          <button class="f-pill" data-fac="gaia" type="button">🌿 Gaia</button>
+          <button class="f-pill" data-fac="prometheus" type="button">🔮 Prometheus</button>
         </div>
         <div class="roster-search-row">
-          <input class="roster-search" id="card-search" type="search" placeholder="Search by name or effect (e.g. Aether, Tartarus, Relic, Monument, Glory, Bolt)…">
-          <span class="roster-count" id="card-count">Loading 210 entries…</span>
+          <input class="roster-search" id="card-search" type="search" placeholder="Search a name or an effect">
+          <span class="roster-count" id="card-count">Loading…</span>
         </div>
       </div>
 
       <div class="comp-grid" id="comp-grid"></div>
 
       <footer class="wiki-footer">
-        <span>Next: <a href="campaign.html">Story Campaign (8 Chapters) →</a></span>
+        <span>Next: <a href="soundtrack.html">Sound of the Gods →</a></span>
         <span><a href="index.html">Wiki Home</a></span>
       </footer>
     </main>
@@ -66,29 +57,26 @@
   <script>
   (() => {
     const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Gaia', prometheus: 'Prometheus' };
-    const ROMAN = { 1: 'I', 2: 'II', 3: 'III' };
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-    const state = { cat: 'all', fac: 'all', tier: 'all', q: '' };
+    const state = { cat: 'all', fac: 'all', q: '' };
     let items = [];
 
     const grid = document.getElementById('comp-grid');
     const countEl = document.getElementById('card-count');
     const searchEl = document.getElementById('card-search');
-    const facRow = document.getElementById('boon-fac-filters');
-    const tierRow = document.getElementById('boon-tier-filters');
+    const facRow = document.getElementById('fac-filters');
 
     const render = () => {
-      const showBoonFilters = state.cat === 'boon';
-      facRow.style.display = showBoonFilters ? 'flex' : 'none';
-      tierRow.style.display = showBoonFilters ? 'flex' : 'none';
+      // only Fate Cards and gifts belong to a faction
+      const canFilter = ['all', 'fate', 'gift'].includes(state.cat);
+      facRow.style.display = canFilter ? 'flex' : 'none';
 
       const term = state.q.trim().toLowerCase();
       const list = items.filter(it => {
         if (state.cat !== 'all' && it.cat !== state.cat) return false;
-        if (showBoonFilters && state.fac !== 'all' && it.fac !== state.fac) return false;
-        if (showBoonFilters && state.tier !== 'all' && String(it.tier) !== state.tier) return false;
-        if (term && !(it.name + ' ' + it.desc + ' ' + it.label + ' ' + (it.fac || '')).toLowerCase().includes(term)) return false;
+        if (canFilter && state.fac !== 'all' && it.fac !== state.fac) return false;
+        if (term && !(it.name + ' ' + it.desc + ' ' + it.label + ' ' + (it.kind || '') + ' ' + (FAC_LABEL[it.fac] || '')).toLowerCase().includes(term)) return false;
         return true;
       });
 
@@ -103,12 +91,13 @@
         const badges = [];
         badges.push(`<span class="g-tag">${esc(it.label)}</span>`);
         if (it.fac) badges.push(`<span class="g-tag">${esc(FAC_LABEL[it.fac] || it.fac)}</span>`);
-        if (it.tier) badges.push(`<span class="g-tag">Tier ${ROMAN[it.tier] || it.tier}</span>`);
+        if (it.kind) badges.push(`<span class="g-tag">${esc(it.kind)}</span>`);
+        if (it.effect3d) badges.push('<span class="g-tag">3D effect</span>');
         if (it.cost != null) badges.push(`<span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">${it.cost} Aether</span>`);
         if (it.vp) badges.push(`<span class="g-tag" style="color:#4ec283;border-color:rgba(78,194,131,.4)">+${it.vp} Glory</span>`);
-        if (it.tartarus) badges.push(`<span class="g-tag" style="color:#f08a7a;border-color:rgba(228,93,74,.4)">Tartarus</span>`);
+        if (it.tartarus) badges.push(`<span class="g-tag" style="color:#f08a7a;border-color:rgba(228,93,74,.4)">After Tartarus opens</span>`);
         const thumb = it.img
-          ? `<img class="comp-thumb" src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" width="58" height="58" data-lb-img="${esc(it.img)}" data-lb-cap="${esc(it.name)} (${esc(it.label)}) — ${esc(it.desc)}">`
+          ? `<img class="comp-thumb" src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" width="58" height="58" data-lb-img="${esc(it.img)}" data-lb-cap="${esc(it.name)} (${esc(it.label)}): ${esc(it.desc)}">`
           : '';
         return `
           <article class="comp-card ${cls}" id="${esc(it.anchor)}">
@@ -120,6 +109,7 @@
                 </div>
                 <div class="chip-row" style="margin:4px 0">${badges.join('')}</div>
                 <p class="comp-desc">${esc(it.desc)}</p>
+                ${it.gods ? `<p class="comp-desc" style="margin-top:4px">Oath of ${it.gods.map(g => `<a href="factions.html#god-${esc(g.id)}">${esc(g.name)}</a>`).join(', ')}</p>` : ''}
               </div>
             </div>
           </article>
@@ -161,19 +151,13 @@
       facRow.querySelectorAll('.f-pill').forEach(x => x.classList.toggle('active', x === b));
       render();
     });
-    tierRow.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-tier]');
-      if (!b) return;
-      state.tier = b.dataset.tier;
-      tierRow.querySelectorAll('.f-pill').forEach(x => x.classList.toggle('active', x === b));
-      render();
-    });
     searchEl.addEventListener('input', () => { state.q = searchEl.value; render(); });
 
     window.addEventListener('hashchange', () => {
-      state.cat = 'all'; state.fac = 'all'; state.tier = 'all'; state.q = '';
+      state.cat = 'all'; state.fac = 'all'; state.q = '';
       searchEl.value = '';
       document.querySelectorAll('#cat-filters .f-pill').forEach(x => x.classList.toggle('active', x.dataset.cat === 'all'));
+      facRow.querySelectorAll('.f-pill').forEach(x => x.classList.toggle('active', x.dataset.fac === 'all'));
       render();
       setTimeout(focusHash, 40);
     });
@@ -186,21 +170,25 @@
           cat,
           label,
           name: x.name,
-          desc: x.desc || x.power || '',
+          desc: x.desc,
           fac: x.fac || null,
-          tier: x.tier || null,
+          kind: x.kind || null,
+          effect3d: Boolean(x.effect3d),
+          gods: x.gods || null,
           cost: x.cost ?? null,
           vp: x.vp || null,
           tartarus: Boolean(x.tartarus),
           img: x.img || null,
         }));
-        push(d.fateEvents, 'fate', 'Fate Event');
-        push(d.worldEvents, 'world', 'World Event');
-        push(d.prophecies, 'proph', 'Prophecy');
-        push(d.quests, 'quest', 'Quest');
-        push(d.blessings, 'bless', 'Blessing');
+        push(d.fateCards, 'fate', 'Fate Card');
+        push(d.battleCards, 'battle', 'Battle card');
+        push(d.gifts, 'gift', 'Vault gift');
         push(d.relics, 'relic', 'Relic');
-        push(d.boons, 'boon', 'Divine Boon');
+        push(d.oaths, 'oath', 'Oath');
+        // links such as cards.html?cat=gift open one category
+        const cat = new URLSearchParams(location.search).get('cat');
+        const pill = Array.from(document.querySelectorAll('#cat-filters .f-pill')).find(x => x.dataset.cat === cat);
+        if (pill && !location.hash) pill.click();
         render();
         setTimeout(focusHash, 60);
       });

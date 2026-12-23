@@ -4,7 +4,6 @@
     play: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>',
     gods: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>',
     map: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3-6-3z"/><path d="M9 4v13M15 7v13"/></svg>',
-    camp: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
     cards: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="12" height="17" rx="2"/><path d="M16 7h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9"/></svg>',
     dev: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.7 3.7z"/></svg>',
     music: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
@@ -17,7 +16,7 @@
       heading: 'Getting Started',
       items: [
         { label: 'Wiki Home', href: 'index.html', icon: ICONS.home },
-        { label: 'How to Play & Mechanics', href: 'how-to-play.html', icon: ICONS.play },
+        { label: 'How to Play', href: 'how-to-play.html', icon: ICONS.play },
       ],
     },
     {
@@ -25,14 +24,13 @@
       items: [
         { label: 'Factions & 48 Gods', href: 'factions.html', icon: ICONS.gods, badge: '48' },
         { label: 'Map & 17 Realms', href: 'map.html', icon: ICONS.map, badge: '17' },
-        { label: 'Story Campaign', href: 'campaign.html', icon: ICONS.camp, badge: '8 Ch' },
-        { label: 'Sound of the Gods', href: 'soundtrack.html', icon: ICONS.music, badge: 'OST' },
+        { label: 'Sound of the Gods', href: 'soundtrack.html', icon: ICONS.music, badge: '48' },
       ],
     },
     {
       heading: 'Compendium',
       items: [
-        { label: 'Cards, Events & Vault', href: 'cards.html', icon: ICONS.cards, badge: '210' },
+        { label: 'Cards & Divine Vault', href: 'cards.html', icon: ICONS.cards },
       ],
     },
     {
@@ -45,17 +43,18 @@
     },
   ];
 
+  const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.atlaschoir.soundatlas';
+
   const SEARCH_INDEX = [
-    { title: 'Wiki Home', cat: 'Portal', href: 'index.html', desc: 'Official Titanomachy: War of the Gods Wiki — overview, infobox, factions, media gallery.' },
-    { title: 'How to Play & Core Mechanics', cat: 'Guide', href: 'how-to-play.html', desc: 'Three Phases, 8 Core Fate Cards, Combat Tactics (Assault, Aegis, Ambush, Wrath), Monuments, Forced March & Strategy Tips.' },
-    { title: 'Factions & 48 Gods', cat: 'World & Lore', href: 'factions.html', desc: 'Olympians, Titans, Primordials of Gaia, and Heroes of Prometheus — 48 playable Patrons and AI Battle Styles.' },
-    { title: 'Map, 17 Realms & 4 Monsters', cat: 'World & Lore', href: 'map.html', desc: 'Symmetric 4-corner Greece map, Gates of Tartarus, Boreas Wyrm, Kraken of the Cyclades, Minotaur, Python of Delphi.' },
-    { title: 'Cards, Events & Divine Vault', cat: 'Compendium', href: 'cards.html', desc: 'Fate Cards, 24 Fate Events, World Events, 20 Prophecies, 14 Quests, 18 Blessings, 9 Relics and 120 Boons.' },
-    { title: 'Story Campaign (8 Chapters)', cat: 'World & Lore', href: 'campaign.html', desc: 'Play through the myth of the Titanomachy from Mount Ida to the fall of Kronos and the awakening of Typhon.' },
-    { title: 'Sound of the Gods — OST & 48 Voices', cat: 'Audio', href: 'soundtrack.html', desc: 'Four original symphonic war suites by Atlas Choir (Wrath of Olympus, Chains of Othrys, Tempest of Aegean, Abyss of Tartarus) & 336 god voice lines.' },
-    { title: 'News, Updates & Devlog', cat: 'Updates', href: 'devlog.html', desc: 'Official news, announcements, and version history (v2.6.1, v2.7.0, v2.8.0 Online 1v1 & 48 Voices).' },
-    { title: 'Support & FAQ', cat: 'Help', href: 'support.html', desc: 'Troubleshooting, Online 1v1 room codes, offline saves, bug reports and contact.' },
-    { title: 'Privacy Policy', cat: 'Legal', href: 'privacy.html', desc: 'Offline-first design, optional Online Duel Cloudflare Worker room privacy, zero ads or tracking.' },
+    { title: 'Wiki Home', cat: 'Start', href: 'index.html', desc: 'What the game is, latest news, factions and screenshots.' },
+    { title: 'How to Play', cat: 'Guide', href: 'how-to-play.html', desc: 'First to 75 Glory. Your turn, Monuments, battles, dice, Fracture, Tartarus, monsters, the Vault, Oaths, modes and tips.' },
+    { title: 'Factions & 48 Gods', cat: 'World', href: 'factions.html', desc: 'Every god with its power, Oath and play style.' },
+    { title: 'Map, 17 Realms & 4 Monsters', cat: 'World', href: 'map.html', desc: 'Interactive map, Provinces, Tartarus, Abyss Lord, Typhon, Wyrm, Kraken, Minotaur and Python.' },
+    { title: 'Cards & Divine Vault', cat: 'Cards', href: 'cards.html', desc: '38 Fate Cards, 4 battle cards, 48 gifts, 9 Relics and the Oaths.' },
+    { title: 'Sound of the Gods', cat: 'Audio', href: 'soundtrack.html', desc: 'When the 48 gods speak, and the war suites of Atlas Choir.' },
+    { title: 'News & Updates', cat: 'News', href: 'devlog.html', desc: 'Open beta 3.1.0 on Google Play, patch notes, and what is coming next.' },
+    { title: 'Support & FAQ', cat: 'Help', href: 'support.html', desc: 'Join the beta, offline play, Online Duel, saved wars, feedback and bug reports.' },
+    { title: 'Privacy Policy', cat: 'Legal', href: 'privacy.html', desc: 'No accounts, no ads, no tracking. How Online Duel rooms work.' },
   ];
 
   const currentFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
@@ -73,15 +72,15 @@
         </span>
       </a>
       <div class="search-wrap">
-        <button class="search-trigger" id="search-open" type="button">
+        <button class="search-trigger" id="search-open" type="button" aria-label="Search the wiki">
           <span>🔍</span>
-          <span>Search gods, realms, cards, mechanics…</span>
+          <span>Search gods, realms, cards…</span>
           <span class="search-kbd">Ctrl K</span>
         </button>
       </div>
       <div class="topbar-links">
-        <a class="top-pill" href="https://youtu.be/apEV2BQO1fE" target="_blank" rel="noopener">▶ Trailer</a>
-        <a class="top-pill gold" href="devlog.html">v2.8.0 Devlog</a>
+        <a class="top-pill" href="devlog.html">News</a>
+        <a class="top-pill gold" href="${PLAY_URL}" target="_blank" rel="noopener">Get it on Google Play</a>
       </div>
     `;
   }
@@ -105,7 +104,7 @@
   const tocRail = document.getElementById('wiki-toc');
   const main = document.querySelector('.content');
   if (tocRail && main) {
-    const headings = Array.from(main.querySelectorAll('h2, h3')).filter(h => !h.closest('.portal-card, .faction-card'));
+    const headings = Array.from(main.querySelectorAll('h2, h3')).filter(h => !h.closest('.portal-card, .faction-card, .realm-inspector, .cta-banner'));
     if (headings.length) {
       headings.forEach((h, i) => {
         if (!h.id) {
@@ -175,7 +174,7 @@
     <div class="search-modal" role="dialog" aria-label="Search wiki">
       <div class="search-input-row">
         <span>🔍</span>
-        <input id="wiki-search-input" type="search" placeholder="Type to search pages, factions, mechanics…" autocomplete="off">
+        <input id="wiki-search-input" type="search" placeholder="Search pages, gods, realms, cards" autocomplete="off">
         <span class="search-kbd">Esc</span>
       </div>
       <div class="search-results" id="wiki-search-results"></div>
@@ -193,19 +192,19 @@
     if (extraLoaded) return;
     extraLoaded = true;
     const added = [];
+    const STYLE = { warrior: 'Warlord', builder: 'Architect', merchant: 'Treasurer', seer: 'Oracle' };
+    const FAC = { olympus: 'Olympians', titans: 'Titans', gaia: 'Gaia', prometheus: 'Prometheus' };
     try {
-      const [gResp, mResp, cResp, cpResp] = await Promise.all([
+      const [gResp, mResp, cResp] = await Promise.all([
         fetch('assets/data/gods.json').catch(() => null),
         fetch('assets/data/map.json').catch(() => null),
         fetch('assets/data/cards.json').catch(() => null),
-        fetch('assets/data/campaign.json').catch(() => null),
       ]);
       if (gResp && gResp.ok) {
         const data = await gResp.json();
-        const facNames = Object.fromEntries((data.factions || []).map(f => [f.id, f.name]));
         (data.patrons || []).forEach(g => added.push({
-          title: `${g.name} — ${g.title}`,
-          cat: `Patron · ${facNames[g.fac] || g.fac} · ${g.persona}`,
+          title: `${g.name}, ${g.title}`,
+          cat: `God · ${FAC[g.fac]} · ${STYLE[g.persona]}`,
           href: `factions.html#god-${g.id}`,
           desc: g.power,
         }));
@@ -214,41 +213,30 @@
         const mdata = await mResp.json();
         (mdata.realms || []).forEach(r => added.push({
           title: r.name,
-          cat: `Realm · ${r.suit} · ${r.yieldText}`,
+          cat: 'Realm',
           href: `map.html#realm-${r.id}`,
-          desc: r.special || r.perk || r.traits.join(', '),
+          desc: r.tartarus ? 'Opens late in the war. The Abyss Lord wakes there.' : ['Build a Monument here to earn every round.', ...r.traits].join(' · '),
         }));
         (mdata.beasts || []).forEach(b => added.push({
-          title: `${b.name} (HP ${b.hp})`,
-          cat: `Monster & Bound Beast · ${b.trait}`,
+          title: b.name,
+          cat: `Monster · ${b.lives} lives`,
           href: `map.html#beast-${b.id}`,
-          desc: `${b.power}: ${b.powerDesc}`,
+          desc: b.helpDesc,
         }));
       }
       if (cResp && cResp.ok) {
         const cdata = await cResp.json();
         const pushCat = (arr, label, prefix) => (arr || []).forEach(x => added.push({
           title: x.name,
-          cat: label + (x.fac ? ` · ${x.fac}` : '') + (x.tier ? ` · Tier ${x.tier}` : ''),
+          cat: label + (x.fac ? ` · ${FAC[x.fac]}` : ''),
           href: `cards.html#${prefix}-${x.id}`,
-          desc: x.desc || x.power || '',
+          desc: x.desc,
         }));
-        pushCat(cdata.fateEvents, 'Fate Event', 'fate');
-        pushCat(cdata.worldEvents, 'World Event', 'world');
-        pushCat(cdata.prophecies, 'Prophecy', 'proph');
-        pushCat(cdata.quests, 'Quest', 'quest');
-        pushCat(cdata.blessings, 'Divine Blessing', 'bless');
-        pushCat(cdata.relics, 'Legendary Relic', 'relic');
-        pushCat(cdata.boons, 'Divine Boon', 'boon');
-      }
-      if (cpResp && cpResp.ok) {
-        const cp = await cpResp.json();
-        (cp.chapters || []).forEach(ch => added.push({
-          title: `Chapter ${ch.num}: ${ch.title}`,
-          cat: `Story Campaign · ${ch.place || ch.fac}`,
-          href: `campaign.html#ch-${ch.num}`,
-          desc: ch.intro,
-        }));
+        pushCat(cdata.fateCards, 'Fate Card', 'fate');
+        pushCat(cdata.battleCards, 'Battle card', 'battle');
+        pushCat(cdata.gifts, 'Vault gift', 'gift');
+        pushCat(cdata.relics, 'Relic', 'relic');
+        pushCat(cdata.oaths, 'Oath', 'oath');
       }
       if (added.length) {
         fullIndex = [...SEARCH_INDEX, ...added];
@@ -263,7 +251,7 @@
       ? fullIndex.filter(x => (x.title + ' ' + x.desc + ' ' + x.cat).toLowerCase().includes(term)).slice(0, 20)
       : SEARCH_INDEX;
     if (!hits.length) {
-      resultsEl.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:13px">No matching wiki pages or gods found.</div>';
+      resultsEl.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:13px">Nothing found. Try another word.</div>';
       return;
     }
     resultsEl.innerHTML = hits.map(h => `
