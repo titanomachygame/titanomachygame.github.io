@@ -39,7 +39,7 @@
     {
       "id": "pelagos",
       "name": "Primordial Pelagos",
-      "color": "#46cf48",
+      "color": "#1fc9c4",
       "nodes": [
         "pontus",
         "cyclades",
@@ -69,7 +69,9 @@
         "aegean",
         "dodona"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": null,
+      "small": null
     },
     {
       "id": "thrace",
@@ -89,7 +91,9 @@
         "olympus",
         "aegean"
       ],
-      "monster": "wyrm"
+      "monster": "wyrm",
+      "guardian": null,
+      "small": null
     },
     {
       "id": "dodona",
@@ -111,7 +115,9 @@
         "peneus",
         "parnassus"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": null,
+      "small": "Stymphalian Birds"
     },
     {
       "id": "peneus",
@@ -122,15 +128,19 @@
       "tartarus": false,
       "x": 31.5,
       "y": 47,
-      "traits": [],
-      "start": "olympus",
+      "traits": [
+        "Guardian"
+      ],
+      "start": null,
       "adj": [
         "aegean",
         "dodona",
         "pelion",
         "parnassus"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": "Lernaean Hydra",
+      "small": null
     },
     {
       "id": "parnassus",
@@ -142,16 +152,19 @@
       "x": 31,
       "y": 64,
       "traits": [
+        "Guardian",
         "Mountain Peak"
       ],
-      "start": "prometheus",
+      "start": null,
       "adj": [
         "dodona",
         "peneus",
         "thessaly",
         "corinth"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": "Cerberus",
+      "small": null
     },
     {
       "id": "thessaly",
@@ -162,15 +175,19 @@
       "tartarus": false,
       "x": 63,
       "y": 68,
-      "traits": [],
-      "start": "titans",
+      "traits": [
+        "Guardian"
+      ],
+      "start": null,
       "adj": [
         "pelion",
         "parnassus",
         "euboea",
         "corinth"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": "Typhon",
+      "small": null
     },
     {
       "id": "delphi",
@@ -190,7 +207,9 @@
         "mycenae",
         "dodona"
       ],
-      "monster": "python"
+      "monster": "python",
+      "guardian": null,
+      "small": null
     },
     {
       "id": "mycenae",
@@ -210,7 +229,9 @@
         "dodona",
         "corinth"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": null,
+      "small": null
     },
     {
       "id": "corinth",
@@ -232,7 +253,9 @@
         "parnassus",
         "thessaly"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": null,
+      "small": "Crommyonian Sow"
     },
     {
       "id": "pelion",
@@ -244,17 +267,20 @@
       "x": 66,
       "y": 40,
       "traits": [
+        "Guardian",
         "Mountain Peak",
         "Coastal"
       ],
-      "start": "gaia",
+      "start": null,
       "adj": [
         "aegean",
         "peneus",
         "thessaly",
         "euboea"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": "Kampe",
+      "small": null
     },
     {
       "id": "othrys",
@@ -275,7 +301,9 @@
         "corinth",
         "euboea"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": null,
+      "small": null
     },
     {
       "id": "ida",
@@ -296,7 +324,9 @@
         "othrys",
         "corinth"
       ],
-      "monster": "minotaur"
+      "monster": "minotaur",
+      "guardian": null,
+      "small": null
     },
     {
       "id": "tartarus",
@@ -317,7 +347,9 @@
         "pontus",
         "mycenae"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": null,
+      "small": null
     },
     {
       "id": "aegean",
@@ -339,11 +371,13 @@
         "peneus",
         "pelion"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": null,
+      "small": "Karkinos"
     },
     {
       "id": "pontus",
-      "name": "Primordial Shore",
+      "name": "Shores of Okeanos",
       "suit": "pelagos",
       "province": "pelagos",
       "home": "gaia",
@@ -360,7 +394,9 @@
         "aegean",
         "euboea"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": null,
+      "small": null
     },
     {
       "id": "cyclades",
@@ -380,7 +416,9 @@
         "pontus",
         "euboea"
       ],
-      "monster": "kraken"
+      "monster": "kraken",
+      "guardian": null,
+      "small": null
     },
     {
       "id": "euboea",
@@ -402,7 +440,9 @@
         "pelion",
         "thessaly"
       ],
-      "monster": null
+      "monster": null,
+      "guardian": null,
+      "small": "Wild Centaur"
     }
   ],
   "beasts": [
@@ -412,9 +452,8 @@
       "short": "Minotaur",
       "lairId": "ida",
       "homeFaction": "titans",
-      "lives": 4,
+      "lives": 5,
       "prize": "+2 Aether",
-      "ownGlory": 3,
       "help": "+3 Aether",
       "helpDesc": "At the start of every turn of yours: +3 Aether.",
       "img": "assets/img/beasts/bound_minotaur.webp"
@@ -425,9 +464,8 @@
       "short": "Python",
       "lairId": "delphi",
       "homeFaction": "prometheus",
-      "lives": 4,
+      "lives": 5,
       "prize": "+2 Troops",
-      "ownGlory": 3,
       "help": "+1 to your dice when you attack",
       "helpDesc": "+1 to your dice in every battle you start, against rivals and monsters.",
       "img": "assets/img/beasts/bound_python.webp"
@@ -438,9 +476,8 @@
       "short": "Kraken",
       "lairId": "cyclades",
       "homeFaction": "gaia",
-      "lives": 4,
+      "lives": 5,
       "prize": "+3 Aether",
-      "ownGlory": 3,
       "help": "+1 troop at Home",
       "helpDesc": "At the start of every turn of yours: +1 troop at your Home.",
       "img": "assets/img/beasts/bound_kraken.webp"
@@ -451,22 +488,22 @@
       "short": "Wyrm",
       "lairId": "thrace",
       "homeFaction": "olympus",
-      "lives": 4,
+      "lives": 5,
       "prize": "Shield",
-      "ownGlory": 3,
-      "help": "+1 Glory, +1 Fracture",
-      "helpDesc": "At the start of every turn of yours: +1 Glory, and +1 Fracture until Tartarus opens.",
+      "help": "+2 Aether, +1 Fracture",
+      "helpDesc": "At the start of every turn of yours: +2 Aether, and +1 Fracture until Tartarus opens.",
       "img": "assets/img/beasts/bound_wyrm.webp"
     }
   ],
   "rules": {
-    "monsterLives": 4,
-    "typhonLives": 4,
-    "typhonAt": 5,
-    "abyssLives": 6,
-    "abyssReward": "+4 Glory & +3 Aether",
-    "tartarusDuel": 14,
-    "tartarusWar": 20,
-    "typhonAether": 4
+    "monsterLives": 5,
+    "gateLives": 7,
+    "smallLives": 3,
+    "winGlory": 3,
+    "neutralTroops": 5,
+    "abyssLives": 10,
+    "abyssReward": "+10 Glory & +3 Aether",
+    "tartarusDuel": 20,
+    "tartarusWar": 40
   }
 }

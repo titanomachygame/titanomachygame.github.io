@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Map, 17 Realms &amp; 4 Monsters | Titanomachy Wiki</title>
-  <meta name="description" content="Interactive map of the 17 realms in Titanomachy: War of the Gods. See borders, starting realms, the four monsters, Typhon, and what happens when Tartarus opens.">
+  <meta name="description" content="Interactive map of the 17 realms in Titanomachy: War of the Gods. See borders, starting realms, the three Duel maps, the monsters, the Guardians, and what happens when Tartarus opens.">
   <link rel="canonical" href="https://titanomachygame.github.io/map.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -32,21 +32,42 @@
         <p style="margin:0;color:var(--text-dim);font-size:13.5px">Loading 17 realms…</p>
       </section>
 
+      <h2 id="duel-maps">The Three Duel Maps</h2>
+      <p>In a Duel any people can meet any other, and the two Homes are <strong>always in opposite corners</strong>. For some pairs two Homes trade places on the board. The rest of Greece stays the same. The map above is the first one, and it is also the map of the four-god war.</p>
+      <div class="gallery-grid">
+        <button class="gallery-item" type="button" data-lightbox="assets/img/map.webp" data-caption="Olympians against Titans, Primordials against Heroes">
+          <img src="assets/img/map.webp" alt="The first map: Othrys in the south-east, the Shores of Okeanos in the north-east" loading="lazy" width="1280" height="720">
+          <div class="gallery-cap">Olympians against Titans, Primordials against Heroes</div>
+        </button>
+        <button class="gallery-item" type="button" data-lightbox="assets/img/map_a.webp" data-caption="Olympians against Primordials, Titans against Heroes">
+          <img src="assets/img/map_a.webp" alt="The second map: Othrys and the Shores of Okeanos trade places" loading="lazy" width="1280" height="720">
+          <div class="gallery-cap">Olympians against Primordials, Titans against Heroes</div>
+        </button>
+        <button class="gallery-item" type="button" data-lightbox="assets/img/map_b.webp" data-caption="Olympians against Heroes, Titans against Primordials">
+          <img src="assets/img/map_b.webp" alt="The third map: Othrys and Mycenae trade places" loading="lazy" width="1280" height="720">
+          <div class="gallery-cap">Olympians against Heroes, Titans against Primordials</div>
+        </button>
+      </div>
+
       <h2>The Four Provinces</h2>
-      <p>Each faction has its Home in one Province. It starts with its Home and two more realms there. A monster holds the fourth.</p>
+      <p>Each people has its Home in one Province. It starts with its Home and one realm beside it. A monster holds the third realm and a Guardian of Tartarus the fourth.</p>
       <div class="faction-grid" id="provinces-grid"></div>
 
       <h2>The Divine Vault</h2>
       <p>The temple on the game map is the Divine Vault, where you buy gifts and Relics. It is not a realm: nobody can march there or conquer it. See <a href="cards.html?cat=gift">what it sells</a>.</p>
 
       <h2>The Gates of Tartarus</h2>
-      <p>Tartarus is closed at the start and nobody can enter. It opens when Fracture reaches <strong>14 in a Duel</strong> or <strong>20 with four players</strong>. Then a gate links it to every Home in play, every Home can be attacked, and the <strong>Abyss Lord</strong> wakes there. He has 6 lives, and the last hit gives +4 Glory and +3 Aether.</p>
+      <p>Tartarus is closed at the start and nobody can enter. It opens when Fracture reaches <strong>20 in a Duel</strong> or <strong>40 with four gods</strong>. Then a gate links it to every Home in play, every Home can be attacked, and the <strong>Abyss Lord</strong> wakes there. He has 10 lives, and the last hit gives +10 Glory and +3 Aether.</p>
 
-      <h2>Typhon</h2>
-      <p>At Fracture 5, <strong>Typhon</strong> wakes on the Thessalian Plain. He has 4 lives, and slaying him gives +4 Aether.</p>
+      <h2>The Four Guardians</h2>
+      <p>The four realms around Tartarus belong to nobody at the start. The <strong>Lernaean Hydra</strong> holds Peneus Gorge, <strong>Cerberus</strong> Mount Parnassus, <strong>Kampe</strong> Pelion Ridge and <strong>Typhon</strong> the Thessalian Plain. Each has 7 lives. Slaying one gives +3 Glory and +3 Aether, and its realm is free to take.</p>
+
+      <h2>Small Monsters and Neutral Armies</h2>
+      <p>Only in a Duel. The two peoples who do not play still guard their Homes with 5 troops each. They never attack. Beat them, hold their Home, and their Battle Blessing is yours too.</p>
+      <p>The realm beside each of those Homes has a small monster with 3 lives: the Stymphalian Birds, the Crommyonian Sow, Karkinos or the Wild Centaur. Slay it for +3 Glory and a small prize.</p>
 
       <h2 id="the-four-monsters">The Four Monsters</h2>
-      <p>Each monster has 4 lives and keeps its wounds. Every hit gives +1 Glory. Once slain, it <strong>helps you by itself</strong> for the rest of the war, until a rival takes its lair.</p>
+      <p>Each monster has 5 lives and keeps its wounds. Slaying it gives +3 Glory and a prize. Once slain, it <strong>helps you by itself</strong> for the rest of the war, until a rival takes its lair.</p>
       <div class="beast-grid" id="beasts-grid"></div>
 
       <h2>All 17 Realms Reference</h2>
@@ -64,6 +85,7 @@
           <button class="f-pill active" data-trait="all" type="button">All Traits</button>
           <button class="f-pill" data-trait="Home" type="button">🏛️ Home</button>
           <button class="f-pill" data-trait="Monster lair" type="button">🐉 Monster lair</button>
+          <button class="f-pill" data-trait="Guardian" type="button">🛡️ Guardian</button>
           <button class="f-pill" data-trait="Coastal" type="button">🌊 Coastal</button>
           <button class="f-pill" data-trait="Mountain" type="button">⛰️ Mountain Peak</button>
           <button class="f-pill" data-trait="Oracle" type="button">👁️ Oracle</button>
@@ -91,7 +113,7 @@
   <script>
   (() => {
     const SUIT_LABEL = { aether: 'Sky', chthon: 'Earth', pelagos: 'Sea' };
-    const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Gaia & Primordials', prometheus: 'Prometheus & Heroes' };
+    const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Primordials', prometheus: 'Prometheus & Heroes' };
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
     const stage = document.getElementById('map-stage');
@@ -100,7 +122,7 @@
     const beastsGrid = document.getElementById('beasts-grid');
     const tbody = document.getElementById('realms-tbody');
 
-    const startOf = (r) => r.tartarus ? 'Closed at the start' : r.monster ? 'Monster' : FAC_LABEL[r.start];
+    const startOf = (r) => r.tartarus ? 'Closed at the start' : r.monster ? 'Monster' : r.guardian ? 'Guardian: ' + r.guardian : FAC_LABEL[r.start];
     let realms = [], provinces = [], beasts = [];
     let byId = {}, provById = {}, beastById = {};
     let selectedId = 'olympus';
@@ -133,7 +155,7 @@
             <span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">${esc(startOf(r))}</span>
           </div>
         </div>
-        <p style="margin:0 0 8px;color:var(--text);font-size:14px">${r.tartarus ? 'No Monument can be built here.' : r.home ? 'A Home. It starts with a level I Monument.' : 'Build a Monument here to earn +1 Glory and +1 Aether every round.'}</p>
+        <p style="margin:0 0 8px;color:var(--text);font-size:14px">${r.tartarus ? 'No Monument can be built here.' : r.home ? 'A Home. It starts with a level I Monument.' : 'Build a Monument here to earn Glory every round: 1, 2 or 3, as much as its level.'}</p>
         ${beast ? `<p style="margin:0 0 8px;color:#f08a7a;font-size:13px"><strong>Monster:</strong> <a href="#beast-${esc(beast.id)}">${esc(beast.name)}</a>, ${beast.lives} lives. Slay it and it helps you: ${esc(beast.help)}.</p>` : ''}
         <div class="chip-row">
           ${r.traits.map(t => `<span class="g-tag">${esc(t)}</span>`).join('')}
@@ -271,7 +293,7 @@
             <div class="beast-body">
               <h3>${esc(b.name)}</h3>
               <div class="beast-sub">Lair: ${esc(byId[b.lairId]?.name || b.lairId)} · ${b.lives} lives</div>
-              <div class="beast-rule"><strong>When you slay it:</strong> ${esc(b.prize)}. ${esc(FAC_LABEL[b.homeFaction])} also get +${b.ownGlory} Glory.</div>
+              <div class="beast-rule"><strong>When you slay it:</strong> +3 Glory and ${esc(b.prize)}.</div>
               <div class="beast-rule"><strong>Then it helps you:</strong> ${esc(b.helpDesc)}</div>
             </div>
           </article>

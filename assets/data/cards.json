@@ -14,7 +14,7 @@
       "fac": null,
       "name": "Stone",
       "kind": "Build",
-      "desc": "Build or upgrade a Monument for 2 Glory (4 for a Wonder), or raise 3 new troops.",
+      "desc": "Build a Monument or raise it 1 level, or get 3 new troops.",
       "effect3d": false,
       "img": "assets/img/cards/fate_stone.webp"
     },
@@ -41,7 +41,7 @@
       "fac": null,
       "name": "Horn",
       "kind": "Rally",
-      "desc": "Choose 2 of your realms. Each gets 1 new troop, and you earn 1 Glory.",
+      "desc": "Choose 2 of your realms. Each gets 1 new troop, and you gain 1 Aether.",
       "effect3d": false,
       "img": "assets/img/cards/fate_horn.webp"
     },
@@ -50,7 +50,7 @@
       "fac": null,
       "name": "Tribute",
       "kind": "Aether",
-      "desc": "Give up 1 troop from your Home, or from your biggest army, for 3 Aether and 2 Glory. If every army is down to its last troop, nobody leaves and you get 2 Aether and 1 Glory.",
+      "desc": "Give up 1 troop from your Home, or from your biggest army, for 4 Aether. If every army is down to its last troop, nobody leaves and you get 2 Aether.",
       "effect3d": false,
       "img": "assets/img/cards/fate_tribute.webp"
     },
@@ -68,7 +68,7 @@
       "fac": "olympus",
       "name": "Pegasus",
       "kind": "Attack",
-      "desc": "Fly 1 or 2 troops to any realm on the map and earn 1 Glory.",
+      "desc": "Fly 1 or 2 troops to any realm on the map and gain 1 Aether.",
       "effect3d": false,
       "img": "assets/img/cards/fate_pegasus.webp"
     },
@@ -77,7 +77,7 @@
       "fac": "olympus",
       "name": "Trident",
       "kind": "Strike",
-      "desc": "Wash 2 troops of one enemy army back to their Home and earn 1 Glory.",
+      "desc": "Wash 2 troops of one enemy army back to their Home and gain 1 Aether.",
       "effect3d": true,
       "img": "assets/img/cards/fate_trident.webp"
     },
@@ -86,7 +86,7 @@
       "fac": "olympus",
       "name": "Owl",
       "kind": "Aether",
-      "desc": "Draw 2 more cards and gain 1 Aether. Playing the Owl is free: you can still play 2 cards.",
+      "desc": "Draw 2 more cards and gain 1 Aether. The Owl is free if you play it first: you can still play 2 cards.",
       "effect3d": false,
       "img": "assets/img/cards/fate_owl.webp"
     },
@@ -104,7 +104,7 @@
       "fac": "olympus",
       "name": "Anvil",
       "kind": "Build",
-      "desc": "Build or upgrade a Monument (2 Glory, or 4 for a Wonder) and gain 1 Aether.",
+      "desc": "Build a Monument or raise it 1 level, and gain 1 Aether.",
       "effect3d": true,
       "img": "assets/img/cards/fate_anvil.webp"
     },
@@ -113,7 +113,7 @@
       "fac": "olympus",
       "name": "Helm",
       "kind": "Aether",
-      "desc": "Steal up to 3 Aether from the richest rival and earn 1 Glory.",
+      "desc": "Steal up to 4 Aether from the richest rival.",
       "effect3d": false,
       "img": "assets/img/cards/fate_helm.webp"
     },
@@ -122,9 +122,27 @@
       "fac": "olympus",
       "name": "Lyre",
       "kind": "Aether",
-      "desc": "Earn 1 Glory, plus 1 for each Monument you own (up to 3 more).",
+      "desc": "Gain 3 Aether.",
       "effect3d": false,
       "img": "assets/img/cards/fate_lyre.webp"
+    },
+    {
+      "id": "nectar",
+      "fac": "olympus",
+      "name": "Nectar",
+      "kind": "Rally",
+      "desc": "Each of your Monuments gets 1 new troop, up to 3 of them.",
+      "effect3d": false,
+      "img": "assets/img/cards/fate_nectar.webp"
+    },
+    {
+      "id": "storm",
+      "fac": "olympus",
+      "name": "Storm",
+      "kind": "Strike",
+      "desc": "Choose 2 realms with enemies. 1 enemy troop falls in each.",
+      "effect3d": false,
+      "img": "assets/img/cards/fate_storm.webp"
     },
     {
       "id": "quake",
@@ -158,7 +176,7 @@
       "fac": "titans",
       "name": "Pillar",
       "kind": "Build",
-      "desc": "Build or upgrade a Monument (2 Glory, or 4 for a Wonder) and get 1 new troop there.",
+      "desc": "Build a Monument or raise it 1 level, and get 1 new troop there.",
       "effect3d": false,
       "img": "assets/img/cards/fate_pillar.webp"
     },
@@ -167,7 +185,7 @@
       "fac": "titans",
       "name": "Solar",
       "kind": "Aether",
-      "desc": "Every rival loses 1 Aether, and you earn 2 Glory.",
+      "desc": "Every rival loses 2 Aether, and you gain 2.",
       "effect3d": false,
       "img": "assets/img/cards/fate_solar.webp"
     },
@@ -194,9 +212,27 @@
       "fac": "titans",
       "name": "Shatter",
       "kind": "Strike",
-      "desc": "Knock 1 level off an enemy Monument and earn 2 Glory. The first level of a Home cannot be broken.",
+      "desc": "Knock 1 level off an enemy Monument and gain 2 Aether. The first level of a Home cannot be broken.",
       "effect3d": true,
       "img": "assets/img/cards/fate_shatter.webp"
+    },
+    {
+      "id": "devour",
+      "fac": "titans",
+      "name": "Devour",
+      "kind": "Strike",
+      "desc": "Give up 1 troop from your Home, or from your biggest army. 2 enemy troops fall in the realm you choose, and you gain 2 Aether.",
+      "effect3d": false,
+      "img": "assets/img/cards/fate_devour.webp"
+    },
+    {
+      "id": "throne",
+      "fac": "titans",
+      "name": "Throne",
+      "kind": "Rally",
+      "desc": "Gain 1 Aether for each realm you rule, up to 4.",
+      "effect3d": false,
+      "img": "assets/img/cards/fate_throne.webp"
     },
     {
       "id": "surge",
@@ -221,7 +257,7 @@
       "fac": "gaia",
       "name": "Tide",
       "kind": "Rally",
-      "desc": "Move up to 3 troops from one of your realms to any other of yours, and earn 2 Glory.",
+      "desc": "Move up to 3 troops from one of your realms to any other of yours, and gain 2 Aether.",
       "effect3d": false,
       "img": "assets/img/cards/fate_tide.webp"
     },
@@ -230,7 +266,7 @@
       "fac": "gaia",
       "name": "Night",
       "kind": "Rally",
-      "desc": "Put a Shield on 2 of your realms and earn 3 Glory.",
+      "desc": "Put a Shield on 2 of your realms and gain 2 Aether.",
       "effect3d": false,
       "img": "assets/img/cards/fate_night.webp"
     },
@@ -239,7 +275,7 @@
       "fac": "gaia",
       "name": "Eclipse",
       "kind": "Strike",
-      "desc": "1 enemy troop dies, you steal up to 2 Aether from its owner, and you earn 2 Glory.",
+      "desc": "1 enemy troop dies, and you steal up to 3 Aether from its owner.",
       "effect3d": true,
       "img": "assets/img/cards/fate_eclipse.webp"
     },
@@ -248,7 +284,7 @@
       "fac": "gaia",
       "name": "Abyss",
       "kind": "Rally",
-      "desc": "Up to 4 of your realms get 1 new troop each. You earn 2 Glory. +2 Fracture.",
+      "desc": "Up to 4 of your realms get 1 new troop each. +2 Fracture.",
       "effect3d": true,
       "img": "assets/img/cards/fate_abyss.webp"
     },
@@ -257,7 +293,7 @@
       "fac": "gaia",
       "name": "Reaper",
       "kind": "Strike",
-      "desc": "1 enemy troop dies, and you earn 3 Glory.",
+      "desc": "1 enemy troop dies, and you gain 2 Aether.",
       "effect3d": true,
       "img": "assets/img/cards/fate_reaper.webp"
     },
@@ -266,9 +302,27 @@
       "fac": "gaia",
       "name": "Dawn",
       "kind": "Build",
-      "desc": "Build or upgrade a Monument (2 Glory, or 4 for a Wonder), put a Shield on it and earn 1 more Glory.",
+      "desc": "Build a Monument or raise it 1 level, and put a Shield on it.",
       "effect3d": false,
       "img": "assets/img/cards/fate_dawn.webp"
+    },
+    {
+      "id": "bloom",
+      "fac": "gaia",
+      "name": "Bloom",
+      "kind": "Rally",
+      "desc": "Choose one of your realms. It gets 1 new troop, and so does each of your realms next to it. You gain 1 Aether.",
+      "effect3d": false,
+      "img": "assets/img/cards/fate_bloom.webp"
+    },
+    {
+      "id": "maelstrom",
+      "fac": "gaia",
+      "name": "Vortex",
+      "kind": "Strike",
+      "desc": "Choose a realm by the sea with enemies. Up to 2 of them drown, and you gain 1 Aether.",
+      "effect3d": false,
+      "img": "assets/img/cards/fate_maelstrom.webp"
     },
     {
       "id": "phalanx",
@@ -284,7 +338,7 @@
       "fac": "prometheus",
       "name": "Argo",
       "kind": "Attack",
-      "desc": "March 1 to 3 troops into the next realm or across the sea, and earn 1 Glory.",
+      "desc": "March 1 to 3 troops into the next realm or across the sea, and gain 1 Aether.",
       "effect3d": false,
       "img": "assets/img/cards/fate_argo.webp"
     },
@@ -293,7 +347,7 @@
       "fac": "prometheus",
       "name": "Fire",
       "kind": "Build",
-      "desc": "Build or upgrade a Monument (2 Glory, or 4 for a Wonder). +1 Fracture.",
+      "desc": "Build a Monument or raise it 1 level. +1 Fracture.",
       "effect3d": true,
       "img": "assets/img/cards/fate_fire.webp"
     },
@@ -302,7 +356,7 @@
       "fac": "prometheus",
       "name": "Lion",
       "kind": "Rally",
-      "desc": "One of your realms gets 2 new troops, and you get +1 to your dice in your next battle, whether you attack or defend.",
+      "desc": "One of your realms gets 1 new troop, and you get +1 to your dice in your next battle, whether you attack or defend.",
       "effect3d": false,
       "img": "assets/img/cards/fate_lion.webp"
     },
@@ -311,7 +365,7 @@
       "fac": "prometheus",
       "name": "Trojan",
       "kind": "Strike",
-      "desc": "1 enemy troop switches sides and joins your Home. You earn 2 Glory.",
+      "desc": "1 enemy troop switches sides and joins your Home. You gain 1 Aether.",
       "effect3d": true,
       "img": "assets/img/cards/fate_trojan.webp"
     },
@@ -329,7 +383,7 @@
       "fac": "prometheus",
       "name": "Jar",
       "kind": "Aether",
-      "desc": "Open it and see: 2 Aether and 2 Glory, or 4 Glory, or 4 troops at Home and 1 Glory.",
+      "desc": "Open it and see: 4 Aether, or 4 troops at Home, or 2 of each.",
       "effect3d": false,
       "img": "assets/img/cards/fate_jar.webp"
     },
@@ -338,35 +392,27 @@
       "fac": "prometheus",
       "name": "Serpent",
       "kind": "Rally",
-      "desc": "3 new troops at your Home, and you earn 1 Glory.",
+      "desc": "3 new troops at your Home.",
       "effect3d": false,
       "img": "assets/img/cards/fate_serpent.webp"
-    }
-  ],
-  "battleCards": [
-    {
-      "id": "assault",
-      "name": "Assault",
-      "desc": "+1 to your dice for the whole battle.",
-      "img": "assets/img/cards/battle_assault.webp"
     },
     {
-      "id": "aegis",
-      "name": "Aegis Shield",
-      "desc": "The first roll you lose costs no troop.",
-      "img": "assets/img/cards/battle_aegis.webp"
+      "id": "sandals",
+      "fac": "prometheus",
+      "name": "Sandals",
+      "kind": "Attack",
+      "desc": "March 1 or 2 troops into the next realm. The Sandals are free if you play them first: you can still play 2 cards.",
+      "effect3d": false,
+      "img": "assets/img/cards/fate_sandals.webp"
     },
     {
-      "id": "ambush",
-      "name": "Ambush",
-      "desc": "Every hit gives +2 Glory instead of +1.",
-      "img": "assets/img/cards/battle_ambush.webp"
-    },
-    {
-      "id": "wrath",
-      "name": "Divine Wrath",
-      "desc": "Your first hit counts as 2.",
-      "img": "assets/img/cards/battle_wrath.webp"
+      "id": "banner",
+      "fac": "prometheus",
+      "name": "Banner",
+      "kind": "Rally",
+      "desc": "Each of your realms next to a rival's army gets 1 new troop, up to 2 realms.",
+      "effect3d": false,
+      "img": "assets/img/cards/fate_banner.webp"
     }
   ],
   "relics": [
@@ -374,393 +420,82 @@
       "id": "bolt",
       "name": "Thunderbolt of Zeus",
       "cost": 10,
-      "vp": 2,
+      "vp": 0,
       "tartarus": false,
-      "desc": "+2 Glory now and +1 to your dice in every battle.",
+      "desc": "+1 to your dice in every battle.",
       "img": "assets/img/cards/relic_bolt.webp"
     },
     {
       "id": "trident",
       "name": "Trident of Poseidon",
-      "cost": 10,
-      "vp": 2,
+      "cost": 11,
+      "vp": 0,
       "tartarus": false,
-      "desc": "+2 Glory now and +2 Aether every round.",
+      "desc": "+2 Aether every round.",
       "img": "assets/img/cards/relic_trident.webp"
     },
     {
       "id": "helm",
       "name": "Helm of Darkness",
-      "cost": 10,
-      "vp": 2,
+      "cost": 7,
+      "vp": 0,
       "tartarus": false,
-      "desc": "+2 Glory now and +1 to your dice whenever you defend.",
+      "desc": "+1 to your dice whenever you defend.",
       "img": "assets/img/cards/relic_helm.webp"
     },
     {
       "id": "scythe",
       "name": "Scythe of Kronos",
-      "cost": 11,
-      "vp": 3,
+      "cost": 7,
+      "vp": 0,
       "tartarus": false,
-      "desc": "+3 Glory now. Tearing down a rival Monument gives you 2 more Glory.",
+      "desc": "Every battle you win gives 1 more Glory.",
       "img": "assets/img/cards/relic_scythe.webp"
     },
     {
       "id": "pillar",
       "name": "Pillar of Atlas",
-      "cost": 9,
-      "vp": 2,
+      "cost": 6,
+      "vp": 0,
       "tartarus": false,
-      "desc": "+2 Glory now. Your Stone card raises 1 more troop.",
+      "desc": "Your Stone card raises 1 more troop.",
       "img": "assets/img/cards/relic_pillar.webp"
     },
     {
       "id": "crown",
       "name": "Crown of Helios",
-      "cost": 9,
-      "vp": 2,
+      "cost": 12,
+      "vp": 0,
       "tartarus": false,
-      "desc": "+2 Glory now and +1 Glory every round.",
+      "desc": "+2 Glory every round.",
       "img": "assets/img/cards/relic_crown.webp"
     },
     {
       "id": "cyclops",
       "name": "The Cyclopes",
       "cost": 10,
-      "vp": 3,
+      "vp": 0,
       "tartarus": true,
-      "desc": "+3 Glory now and +2 Aether every round.",
+      "desc": "+2 Aether every round.",
       "img": "assets/img/cards/relic_cyclops.webp"
     },
     {
       "id": "heka",
       "name": "Hekatonkheires",
       "cost": 11,
-      "vp": 3,
+      "vp": 0,
       "tartarus": true,
-      "desc": "+3 Glory now and +2 to your dice in every battle you start.",
+      "desc": "+2 to your dice in every battle you start.",
       "img": "assets/img/cards/relic_heka.webp"
     },
     {
       "id": "nike",
       "name": "Oath of Styx & Nike",
       "cost": 12,
-      "vp": 4,
+      "vp": 0,
       "tartarus": true,
-      "desc": "+4 Glory now and 1 more Fate Card every turn.",
+      "desc": "Draw 1 more Fate Card every turn.",
       "img": "assets/img/cards/relic_nike.webp"
-    }
-  ],
-  "oaths": [
-    {
-      "id": "prov_lord",
-      "name": "Sovereign of a Realm",
-      "vp": 6,
-      "desc": "Rule all 4 realms of any one Province.",
-      "gods": [
-        {
-          "id": "hera",
-          "name": "Hera"
-        },
-        {
-          "id": "themis",
-          "name": "Themis"
-        },
-        {
-          "id": "hemera",
-          "name": "Hemera"
-        },
-        {
-          "id": "orpheus",
-          "name": "Orpheus"
-        }
-      ],
-      "img": "assets/img/cards/oath_prov_lord.webp"
-    },
-    {
-      "id": "oracle_twin",
-      "name": "Voice of Both Oracles",
-      "vp": 6,
-      "desc": "Hold both Oak of Dodona and Delphic Crags simultaneously.",
-      "gods": [
-        {
-          "id": "apollo",
-          "name": "Apollo"
-        },
-        {
-          "id": "prometheus",
-          "name": "Prometheus"
-        }
-      ],
-      "img": "assets/img/cards/oath_oracle_twin.webp"
-    },
-    {
-      "id": "sea_master",
-      "name": "Thalassocracy",
-      "vp": 6,
-      "desc": "Rule at least 3 Pelagos (Sea) regions at the same time.",
-      "gods": [
-        {
-          "id": "okeanos",
-          "name": "Okeanos"
-        },
-        {
-          "id": "pontus",
-          "name": "Pontus"
-        }
-      ],
-      "img": "assets/img/cards/oath_sea_master.webp"
-    },
-    {
-      "id": "wonder_king",
-      "name": "Immortal Architect",
-      "vp": 6,
-      "desc": "Raise a level III Divine Wonder anywhere on the map.",
-      "gods": [
-        {
-          "id": "athena",
-          "name": "Athena"
-        },
-        {
-          "id": "rhea",
-          "name": "Rhea"
-        },
-        {
-          "id": "gaia",
-          "name": "Gaia"
-        },
-        {
-          "id": "chiron",
-          "name": "Chiron"
-        }
-      ],
-      "img": "assets/img/cards/oath_wonder_king.webp"
-    },
-    {
-      "id": "beast_bane",
-      "name": "Slayer of Monsters",
-      "vp": 6,
-      "desc": "Slay a Mythic Guardian (or Typhon).",
-      "gods": [
-        {
-          "id": "poseidon",
-          "name": "Poseidon"
-        },
-        {
-          "id": "artemis",
-          "name": "Artemis"
-        },
-        {
-          "id": "phoebe",
-          "name": "Phoebe"
-        },
-        {
-          "id": "heracles",
-          "name": "Heracles"
-        },
-        {
-          "id": "perseus",
-          "name": "Perseus"
-        },
-        {
-          "id": "theseus",
-          "name": "Theseus"
-        }
-      ],
-      "img": "assets/img/cards/oath_beast_bane.webp"
-    },
-    {
-      "id": "warlord",
-      "name": "Blood & Bronze",
-      "vp": 6,
-      "desc": "Win at least 3 battles against rival factions.",
-      "gods": [
-        {
-          "id": "hyperion",
-          "name": "Hyperion"
-        },
-        {
-          "id": "thanatos",
-          "name": "Thanatos"
-        },
-        {
-          "id": "nemesis",
-          "name": "Nemesis"
-        }
-      ],
-      "img": "assets/img/cards/oath_warlord.webp"
-    },
-    {
-      "id": "relic_hoard",
-      "name": "Keeper of Relics",
-      "vp": 6,
-      "desc": "Buy a Relic: open the Vault, page Relics. Gifts do not count.",
-      "gods": [
-        {
-          "id": "hades",
-          "name": "Hades"
-        },
-        {
-          "id": "hephaestus",
-          "name": "Hephaestus"
-        },
-        {
-          "id": "jason",
-          "name": "Jason"
-        }
-      ],
-      "img": "assets/img/cards/oath_relic_hoard.webp"
-    },
-    {
-      "id": "aether_lord",
-      "name": "Aether Sovereign",
-      "vp": 6,
-      "desc": "Amass 12 or more Aether at once.",
-      "gods": [
-        {
-          "id": "selene",
-          "name": "Selene"
-        },
-        {
-          "id": "mnemosyne",
-          "name": "Mnemosyne"
-        },
-        {
-          "id": "aether",
-          "name": "Aether"
-        },
-        {
-          "id": "pandora",
-          "name": "Pandora"
-        }
-      ],
-      "img": "assets/img/cards/oath_aether_lord.webp"
-    },
-    {
-      "id": "home_fortress",
-      "name": "Two Great Hosts",
-      "vp": 6,
-      "desc": "Have 6 troops in two different realms at once.",
-      "gods": [
-        {
-          "id": "atlas",
-          "name": "Atlas"
-        },
-        {
-          "id": "iapetus",
-          "name": "Iapetus"
-        },
-        {
-          "id": "nyx",
-          "name": "Nyx"
-        },
-        {
-          "id": "hypnos",
-          "name": "Hypnos"
-        },
-        {
-          "id": "achilles",
-          "name": "Achilles"
-        },
-        {
-          "id": "asclepius",
-          "name": "Asclepius"
-        }
-      ],
-      "img": "assets/img/cards/oath_home_fortress.webp"
-    },
-    {
-      "id": "peak_lord",
-      "name": "Lord of the Peaks",
-      "vp": 6,
-      "desc": "Rule 2 Mountain Peaks besides your Home.",
-      "gods": [
-        {
-          "id": "zeus",
-          "name": "Zeus"
-        },
-        {
-          "id": "coeus",
-          "name": "Coeus"
-        },
-        {
-          "id": "atalanta",
-          "name": "Atalanta"
-        }
-      ],
-      "img": "assets/img/cards/oath_peak_lord.webp"
-    },
-    {
-      "id": "army_vast",
-      "name": "Host of Thousands",
-      "vp": 6,
-      "desc": "Have 20 or more troops across the map.",
-      "gods": [
-        {
-          "id": "demeter",
-          "name": "Demeter"
-        }
-      ],
-      "img": "assets/img/cards/oath_army_vast.webp"
-    },
-    {
-      "id": "all_suits",
-      "name": "Balance of Elements",
-      "vp": 6,
-      "desc": "Rule a Sky, an Earth and a Sea realm at once.",
-      "gods": [
-        {
-          "id": "dionysus",
-          "name": "Dionysus"
-        },
-        {
-          "id": "helios",
-          "name": "Helios"
-        },
-        {
-          "id": "hecate",
-          "name": "Hecate"
-        },
-        {
-          "id": "uranus",
-          "name": "Uranus"
-        },
-        {
-          "id": "odysseus",
-          "name": "Odysseus"
-        }
-      ],
-      "img": "assets/img/cards/oath_all_suits.webp"
-    },
-    {
-      "id": "first_among",
-      "name": "First Among Gods",
-      "vp": 6,
-      "desc": "From your 3rd turn on, lead every rival by 5+ Glory.",
-      "gods": [
-        {
-          "id": "ares",
-          "name": "Ares"
-        },
-        {
-          "id": "aphrodite",
-          "name": "Aphrodite"
-        },
-        {
-          "id": "kronos",
-          "name": "Kronos"
-        },
-        {
-          "id": "erebus",
-          "name": "Erebus"
-        },
-        {
-          "id": "chaos",
-          "name": "Chaos"
-        }
-      ],
-      "img": "assets/img/cards/oath_first_among.webp"
     }
   ],
   "gifts": [
@@ -791,9 +526,9 @@
     {
       "id": "olympus_storm_anvil",
       "fac": "olympus",
-      "cost": 4,
+      "cost": 3,
       "name": "Olympian Armory",
-      "desc": "Each time you build or raise a Monument, 1 troop joins it.",
+      "desc": "Your battles can last 1 more roll.",
       "img": "assets/img/cards/gift_olympus_storm_anvil.webp"
     },
     {
@@ -817,7 +552,7 @@
       "fac": "olympus",
       "cost": 5,
       "name": "Paean of Apollo",
-      "desc": "+1 Glory every round.",
+      "desc": "1 troop joins your Home every round.",
       "img": "assets/img/cards/gift_olympus_golden_lyre.webp"
     },
     {
@@ -825,7 +560,7 @@
       "fac": "olympus",
       "cost": 4,
       "name": "Crown of the Aether",
-      "desc": "Each of your level III Monuments gives 3 more Glory every round.",
+      "desc": "Each of your level III Monuments gives 2 Aether every round.",
       "img": "assets/img/cards/gift_olympus_sky_sovereign.webp"
     },
     {
@@ -833,13 +568,13 @@
       "fac": "olympus",
       "cost": 5,
       "name": "Masterwork of Olympus",
-      "desc": "Each Relic you own gives 2 Glory every round.",
+      "desc": "Each Relic you own gives 1 Aether every round.",
       "img": "assets/img/cards/gift_olympus_master_smith.webp"
     },
     {
       "id": "olympus_ares_fury",
       "fac": "olympus",
-      "cost": 7,
+      "cost": 6,
       "name": "Wrath of Ares",
       "desc": "+1 to your dice in every battle you start.",
       "img": "assets/img/cards/gift_olympus_ares_fury.webp"
@@ -847,15 +582,15 @@
     {
       "id": "olympus_hearth_vow",
       "fac": "olympus",
-      "cost": 6,
+      "cost": 5,
       "name": "Hearth of Hestia",
-      "desc": "Each time you build or raise a Monument, you gain 4 more Glory.",
+      "desc": "+1 Glory every round.",
       "img": "assets/img/cards/gift_olympus_hearth_vow.webp"
     },
     {
       "id": "olympus_fate_scepter",
       "fac": "olympus",
-      "cost": 4,
+      "cost": 7,
       "name": "Scepter of Fate",
       "desc": "Draw 1 more Fate Card every turn.",
       "img": "assets/img/cards/gift_olympus_fate_scepter.webp"
@@ -879,7 +614,7 @@
     {
       "id": "titans_rhea_call",
       "fac": "titans",
-      "cost": 3,
+      "cost": 5,
       "name": "Call of Rhea",
       "desc": "Cards that raise troops raise 1 more.",
       "img": "assets/img/cards/gift_titans_rhea_call.webp"
@@ -905,13 +640,13 @@
       "fac": "titans",
       "cost": 4,
       "name": "Scorched Conquest",
-      "desc": "Tearing down a rival Monument gives you 4 more Glory.",
+      "desc": "Tearing down a rival Monument gives you 4 Aether.",
       "img": "assets/img/cards/gift_titans_scorched_earth.webp"
     },
     {
       "id": "titans_titan_tribute",
       "fac": "titans",
-      "cost": 5,
+      "cost": 6,
       "name": "Tithe of the Elders",
       "desc": "Each time you win a battle against a rival, you gain 2 Aether.",
       "img": "assets/img/cards/gift_titans_titan_tribute.webp"
@@ -919,15 +654,15 @@
     {
       "id": "titans_colossus_host",
       "fac": "titans",
-      "cost": 5,
+      "cost": 3,
       "name": "Legion of Othrys",
-      "desc": "Each time you win a battle against a rival, 1 troop joins your army there.",
+      "desc": "Your battles can last 1 more roll.",
       "img": "assets/img/cards/gift_titans_colossus_host.webp"
     },
     {
       "id": "titans_kronos_wrath",
       "fac": "titans",
-      "cost": 7,
+      "cost": 6,
       "name": "Fury of Kronos",
       "desc": "+1 to your dice in every battle you start.",
       "img": "assets/img/cards/gift_titans_kronos_wrath.webp"
@@ -935,23 +670,23 @@
     {
       "id": "titans_blood_scythe",
       "fac": "titans",
-      "cost": 7,
+      "cost": 5,
       "name": "Edge of the Harpe",
-      "desc": "Each time you win a battle against a rival, you gain 3 more Glory.",
+      "desc": "Each time you win a battle against a rival, you gain 1 more Glory.",
       "img": "assets/img/cards/gift_titans_blood_scythe.webp"
     },
     {
       "id": "titans_obsidian_scythe",
       "fac": "titans",
-      "cost": 6,
+      "cost": 5,
       "name": "Adamant Sickle",
-      "desc": "When you attack a rival, every hit gives 1 more Glory.",
+      "desc": "When you attack a rival, every troop that falls gives 1 Aether.",
       "img": "assets/img/cards/gift_titans_obsidian_scythe.webp"
     },
     {
       "id": "titans_time_hourglass",
       "fac": "titans",
-      "cost": 4,
+      "cost": 7,
       "name": "Hourglass of Kronos",
       "desc": "Draw 1 more Fate Card every turn.",
       "img": "assets/img/cards/gift_titans_time_hourglass.webp"
@@ -991,9 +726,9 @@
     {
       "id": "gaia_abyss_spawn",
       "fac": "gaia",
-      "cost": 4,
+      "cost": 3,
       "name": "Brood of Tartarus",
-      "desc": "+1 to your dice against monsters.",
+      "desc": "Your battles can last 1 more roll.",
       "img": "assets/img/cards/gift_gaia_abyss_spawn.webp"
     },
     {
@@ -1007,7 +742,7 @@
     {
       "id": "gaia_gaia_heart",
       "fac": "gaia",
-      "cost": 6,
+      "cost": 5,
       "name": "Heart of Gaia",
       "desc": "+1 Glory every round.",
       "img": "assets/img/cards/gift_gaia_gaia_heart.webp"
@@ -1025,7 +760,7 @@
       "fac": "gaia",
       "cost": 5,
       "name": "Harvest of Thanatos",
-      "desc": "Each time you slay a monster, you gain 6 more Glory.",
+      "desc": "Each time you slay a monster, you gain 3 Aether.",
       "img": "assets/img/cards/gift_gaia_death_harvest.webp"
     },
     {
@@ -1033,13 +768,13 @@
       "fac": "gaia",
       "cost": 5,
       "name": "Sovereignty of Gaia",
-      "desc": "+2 Glory every round while you rule 4 or more realms.",
+      "desc": "Each time you win a battle against a rival, you gain 1 more Glory.",
       "img": "assets/img/cards/gift_gaia_mother_earth.webp"
     },
     {
       "id": "gaia_nemesis_edge",
       "fac": "gaia",
-      "cost": 7,
+      "cost": 6,
       "name": "Blade of Nemesis",
       "desc": "+1 to your dice in every battle you start.",
       "img": "assets/img/cards/gift_gaia_nemesis_edge.webp"
@@ -1047,7 +782,7 @@
     {
       "id": "gaia_loom_of_night",
       "fac": "gaia",
-      "cost": 4,
+      "cost": 7,
       "name": "Loom of the Primordials",
       "desc": "Draw 1 more Fate Card every turn.",
       "img": "assets/img/cards/gift_gaia_loom_of_night.webp"
@@ -1057,7 +792,7 @@
       "fac": "prometheus",
       "cost": 3,
       "name": "Stratagem of Odysseus",
-      "desc": "1 more free Redraw every turn.",
+      "desc": "Redraw costs you 2 Aether less.",
       "img": "assets/img/cards/gift_prometheus_cunning_plan.webp"
     },
     {
@@ -1111,23 +846,23 @@
     {
       "id": "prometheus_trojan_guile",
       "fac": "prometheus",
-      "cost": 5,
+      "cost": 3,
       "name": "Guile of Ithaca",
-      "desc": "Each time you win a battle against a rival, you gain 2 Aether.",
+      "desc": "Your battles can last 1 more roll.",
       "img": "assets/img/cards/gift_prometheus_trojan_guile.webp"
     },
     {
       "id": "prometheus_flame_gift",
       "fac": "prometheus",
-      "cost": 6,
+      "cost": 5,
       "name": "Gift of Civilization",
-      "desc": "Each time you build or raise a Monument, you gain 3 more Glory.",
+      "desc": "+1 Glory every round.",
       "img": "assets/img/cards/gift_prometheus_flame_gift.webp"
     },
     {
       "id": "prometheus_heracles_club",
       "fac": "prometheus",
-      "cost": 7,
+      "cost": 6,
       "name": "Strength of Heracles",
       "desc": "+1 to your dice in every battle you start.",
       "img": "assets/img/cards/gift_prometheus_heracles_club.webp"
@@ -1135,15 +870,15 @@
     {
       "id": "prometheus_glory_kleos",
       "fac": "prometheus",
-      "cost": 8,
+      "cost": 5,
       "name": "Kleos of Achilles",
-      "desc": "Each time you win a battle against a rival, you gain 3 more Glory.",
+      "desc": "Each time you win a battle against a rival, you gain 1 more Glory.",
       "img": "assets/img/cards/gift_prometheus_glory_kleos.webp"
     },
     {
       "id": "prometheus_defiance_fate",
       "fac": "prometheus",
-      "cost": 4,
+      "cost": 7,
       "name": "Defiance of Fate",
       "desc": "Draw 1 more Fate Card every turn.",
       "img": "assets/img/cards/gift_prometheus_defiance_fate.webp"

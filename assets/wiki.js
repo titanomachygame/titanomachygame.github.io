@@ -47,13 +47,13 @@
 
   const SEARCH_INDEX = [
     { title: 'Wiki Home', cat: 'Start', href: 'index.html', desc: 'What the game is, latest news, factions and screenshots.' },
-    { title: 'How to Play', cat: 'Guide', href: 'how-to-play.html', desc: 'First to 75 Glory. Your turn, Monuments, battles, dice, Fracture, Tartarus, monsters, the Vault, Oaths, modes and tips.' },
-    { title: 'Factions & 48 Gods', cat: 'World', href: 'factions.html', desc: 'Every god with its power, Oath and play style.' },
-    { title: 'Map, 17 Realms & 4 Monsters', cat: 'World', href: 'map.html', desc: 'Interactive map, Provinces, Tartarus, Abyss Lord, Typhon, Wyrm, Kraken, Minotaur and Python.' },
-    { title: 'Cards & Divine Vault', cat: 'Cards', href: 'cards.html', desc: '38 Fate Cards, 4 battle cards, 48 gifts, 9 Relics and the Oaths.' },
+    { title: 'How to Play', cat: 'Guide', href: 'how-to-play.html', desc: 'First to 100 Glory in a Duel. Your turn, Monuments, battles, dice, Battle Blessing, Fracture, Tartarus, monsters, the Vault, modes and tips.' },
+    { title: 'Factions & 48 Gods', cat: 'World', href: 'factions.html', desc: 'Every god with its power and play style.' },
+    { title: 'Map, 17 Realms & 4 Monsters', cat: 'World', href: 'map.html', desc: 'Interactive map, the three Duel maps, Provinces, Tartarus, Abyss Lord, Guardians, Wyrm, Kraken, Minotaur and Python.' },
+    { title: 'Cards & Divine Vault', cat: 'Cards', href: 'cards.html', desc: '46 Fate Cards, 48 gifts and 9 Relics.' },
     { title: 'Sound of the Gods', cat: 'Audio', href: 'soundtrack.html', desc: 'When the 48 gods speak, and the war suites of Atlas Choir.' },
-    { title: 'News & Updates', cat: 'News', href: 'devlog.html', desc: 'Open beta 3.1.0 on Google Play, patch notes, and what is coming next.' },
-    { title: 'Support & FAQ', cat: 'Help', href: 'support.html', desc: 'Join the beta, offline play, Online Duel, saved wars, feedback and bug reports.' },
+    { title: 'News & Updates', cat: 'News', href: 'devlog.html', desc: 'Version 3.2.0 and patch notes.' },
+    { title: 'Support & FAQ', cat: 'Help', href: 'support.html', desc: 'Installing, offline play, Online Duel, saved wars, feedback and bug reports.' },
     { title: 'Privacy Policy', cat: 'Legal', href: 'privacy.html', desc: 'No accounts, no ads, no tracking. How Online Duel rooms work.' },
   ];
 
@@ -193,7 +193,7 @@
     extraLoaded = true;
     const added = [];
     const STYLE = { warrior: 'Warlord', builder: 'Architect', merchant: 'Treasurer', seer: 'Oracle' };
-    const FAC = { olympus: 'Olympians', titans: 'Titans', gaia: 'Gaia', prometheus: 'Prometheus' };
+    const FAC = { olympus: 'Olympians', titans: 'Titans', gaia: 'Primordials', prometheus: 'Prometheus' };
     try {
       const [gResp, mResp, cResp] = await Promise.all([
         fetch('assets/data/gods.json').catch(() => null),
@@ -233,10 +233,8 @@
           desc: x.desc,
         }));
         pushCat(cdata.fateCards, 'Fate Card', 'fate');
-        pushCat(cdata.battleCards, 'Battle card', 'battle');
         pushCat(cdata.gifts, 'Vault gift', 'gift');
         pushCat(cdata.relics, 'Relic', 'relic');
-        pushCat(cdata.oaths, 'Oath', 'oath');
       }
       if (added.length) {
         fullIndex = [...SEARCH_INDEX, ...added];

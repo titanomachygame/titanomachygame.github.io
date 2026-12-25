@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Cards, Vault Gifts and Relics | Titanomachy Wiki</title>
-  <meta name="description" content="Every card in Titanomachy: War of the Gods. 38 Fate Cards, 4 battle cards, 48 Divine Vault gifts, 9 Relics and the Oaths of the gods, with prices and effects.">
+  <meta name="description" content="Every card in Titanomachy: War of the Gods. 46 Fate Cards, 48 Divine Vault gifts and 9 Relics, with prices and effects.">
   <link rel="canonical" href="https://titanomachygame.github.io/cards.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -23,18 +23,16 @@
         <div class="filter-row" id="cat-filters">
           <span class="filter-label">Category</span>
           <button class="f-pill active" data-cat="all" type="button">All</button>
-          <button class="f-pill" data-cat="fate" type="button">Fate Cards (38)</button>
-          <button class="f-pill" data-cat="battle" type="button">Battle cards (4)</button>
+          <button class="f-pill" data-cat="fate" type="button">Fate Cards (46)</button>
           <button class="f-pill" data-cat="gift" type="button">Vault gifts (48)</button>
           <button class="f-pill" data-cat="relic" type="button">Relics (9)</button>
-          <button class="f-pill" data-cat="oath" type="button">Oaths (13)</button>
         </div>
         <div class="filter-row" id="fac-filters">
           <span class="filter-label">Faction</span>
           <button class="f-pill active" data-fac="all" type="button">All</button>
           <button class="f-pill" data-fac="olympus" type="button">⚡ Olympians</button>
           <button class="f-pill" data-fac="titans" type="button">🔥 Titans</button>
-          <button class="f-pill" data-fac="gaia" type="button">🌿 Gaia</button>
+          <button class="f-pill" data-fac="gaia" type="button">🌊 Primordials</button>
           <button class="f-pill" data-fac="prometheus" type="button">🔮 Prometheus</button>
         </div>
         <div class="roster-search-row">
@@ -56,7 +54,7 @@
   <script src="assets/wiki.js"></script>
   <script>
   (() => {
-    const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Gaia', prometheus: 'Prometheus' };
+    const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Primordials', prometheus: 'Prometheus' };
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
     const state = { cat: 'all', fac: 'all', q: '' };
@@ -109,7 +107,6 @@
                 </div>
                 <div class="chip-row" style="margin:4px 0">${badges.join('')}</div>
                 <p class="comp-desc">${esc(it.desc)}</p>
-                ${it.gods ? `<p class="comp-desc" style="margin-top:4px">Oath of ${it.gods.map(g => `<a href="factions.html#god-${esc(g.id)}">${esc(g.name)}</a>`).join(', ')}</p>` : ''}
               </div>
             </div>
           </article>
@@ -174,17 +171,14 @@
           fac: x.fac || null,
           kind: x.kind || null,
           effect3d: Boolean(x.effect3d),
-          gods: x.gods || null,
           cost: x.cost ?? null,
           vp: x.vp || null,
           tartarus: Boolean(x.tartarus),
           img: x.img || null,
         }));
         push(d.fateCards, 'fate', 'Fate Card');
-        push(d.battleCards, 'battle', 'Battle card');
         push(d.gifts, 'gift', 'Vault gift');
         push(d.relics, 'relic', 'Relic');
-        push(d.oaths, 'oath', 'Oath');
         // links such as cards.html?cat=gift open one category
         const cat = new URLSearchParams(location.search).get('cat');
         const pill = Array.from(document.querySelectorAll('#cat-filters .f-pill')).find(x => x.dataset.cat === cat);

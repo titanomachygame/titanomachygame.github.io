@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync Fate Cards, battle cards, Vault gifts, Relics and Oaths from the game into wiki/assets/."""
+"""Sync Fate Cards, Vault gifts and Relics from the game into wiki/assets/."""
 import json
 import subprocess
 
@@ -9,7 +9,7 @@ OUT = WIKI_DIR / "assets" / "img" / "cards"
 
 data = load(
     ["BATTLE", "DICE_FACES", "CORE_DICE", "FACTION_DICE", "AETHER_RUNES", "BUILD_RUNES", "MARCH_RUNES", "ENEMY_RUNES",
-     "DICE_TEXT", "CARD_FX", "TACTICS", "RELICS", "PROPHECIES", "PATRON_META", "PATRONS"],
+     "DICE_TEXT", "CARD_FX", "RELICS"],
     """(() => {
       const FACS = Object.keys(FACTION_DICE);
       // the same five groups as the in-game Codex
@@ -18,10 +18,7 @@ data = load(
       const card = (id, fac) => ({ id, fac, name: label(id), kind: kind(id), desc: DICE_TEXT[id], effect3d: !!CARD_FX[id] });
       const fateCards = [...CORE_DICE.map((id) => card(id, null)),
         ...FACS.flatMap((f) => FACTION_DICE[f].filter((id) => !CORE_DICE.includes(id)).map((id) => card(id, f)))];
-      const oaths = PROPHECIES.map((p) => ({ id: p.id, name: p.name, vp: p.vp, desc: p.desc,
-        gods: PATRONS.filter((g) => PATRON_META[g.id].q === p.id).map((g) => ({ id: g.id, name: g.name })) })).filter((o) => o.gods.length);
-      return { fateCards, battleCards: TACTICS.map(({ id, name, desc, img }) => ({ id, name, desc, img })),
-        relics: RELICS.map(({ id, name, cost, vp, tartarus, desc, img }) => ({ id, name, cost, vp, tartarus, desc, img })), oaths };
+      return { fateCards, relics: RELICS.map(({ id, name, cost, vp, tartarus, desc, img }) => ({ id, name, cost, vp, tartarus, desc, img })) };
     })()""",
 )
 
@@ -38,11 +35,9 @@ for r in data["relics"]:
 
 for c in data["fateCards"]:
     c["img"] = thumb(f"tita_rune_{c['id']}.webp", OUT / f"fate_{c['id']}.webp", 240)
-for key, prefix in (("battleCards", "battle"), ("relics", "relic"), ("gifts", "gift")):
+for key, prefix in (("relics", "relic"), ("gifts", "gift")):
     for x in data[key]:
         x["img"] = thumb(x["img"], OUT / f"{prefix}_{x['id']}.webp", 240)
-for o in data["oaths"]:
-    o["img"] = thumb(f"tita_card_proph_{o['id']}.webp", OUT / f"oath_{o['id']}.webp", 240)
 
 write("cards.json", data)
 counts = {k: len(v) for k, v in data.items()}

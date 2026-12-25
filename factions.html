@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Factions &amp; 48 Gods | Titanomachy Wiki</title>
-  <meta name="description" content="All 4 factions and 48 playable gods of Titanomachy: War of the Gods. See the power, Oath and play style of each god, and filter by faction.">
+  <meta name="description" content="All 4 factions and 48 playable gods of Titanomachy: War of the Gods. See the power and play style of each god, and filter by faction.">
   <link rel="canonical" href="https://titanomachygame.github.io/factions.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -16,7 +16,7 @@
     <main class="content">
       <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>Factions &amp; 48 Gods</span></nav>
       <h1 class="page-title">Factions &amp; 48 Gods</h1>
-      <p class="page-lead">Before a war you choose <strong>one of 48 gods</strong>, 12 in each faction. Your god gives you a power of its own and an Oath: one goal worth +6 Glory. All 48 are open in the beta.</p>
+      <p class="page-lead">Before a war you choose <strong>one of 48 gods</strong>, 12 in each faction. Your god gives you one power of its own, and your people a Battle Blessing: a reward for every battle you win. All 48 are free.</p>
 
       <h2>The Four Factions</h2>
       <div class="faction-grid" id="factions-grid">
@@ -30,7 +30,7 @@
           <button class="f-pill active" data-fac="all" type="button">All (48)</button>
           <button class="f-pill" data-fac="olympus" type="button">⚡ Olympians (12)</button>
           <button class="f-pill" data-fac="titans" type="button">🔥 Titans (12)</button>
-          <button class="f-pill" data-fac="gaia" type="button">🌿 Gaia (12)</button>
+          <button class="f-pill" data-fac="gaia" type="button">🌊 Primordials (12)</button>
           <button class="f-pill" data-fac="prometheus" type="button">🔮 Prometheus (12)</button>
         </div>
         <div class="filter-row" id="persona-filters">
@@ -42,7 +42,7 @@
           <button class="f-pill" data-persona="seer" type="button">👁️ Oracle</button>
         </div>
         <div class="roster-search-row">
-          <input class="roster-search" id="god-search" type="search" placeholder="Search a god, a power or an Oath">
+          <input class="roster-search" id="god-search" type="search" placeholder="Search a god or a power">
           <span class="roster-count" id="roster-count">Loading 48 gods…</span>
         </div>
       </div>
@@ -77,7 +77,7 @@
     const FAC_LABEL = {
       olympus: 'Olympians',
       titans: 'Titans',
-      gaia: 'Gaia',
+      gaia: 'Primordials',
       prometheus: 'Prometheus',
     };
     const STYLE = { warrior: 'Warlord', builder: 'Architect', merchant: 'Treasurer', seer: 'Oracle' };
@@ -96,7 +96,7 @@
       const list = patrons.filter(g => {
         if (state.fac !== 'all' && g.fac !== state.fac) return false;
         if (state.persona !== 'all' && g.persona !== state.persona) return false;
-        if (term && !(g.name + ' ' + g.title + ' ' + g.power + ' ' + g.oath.name + ' ' + g.oath.desc + ' ' + STYLE[g.persona] + ' ' + (FAC_LABEL[g.fac] || '')).toLowerCase().includes(term)) return false;
+        if (term && !(g.name + ' ' + g.title + ' ' + g.power + ' ' + STYLE[g.persona] + ' ' + (FAC_LABEL[g.fac] || '')).toLowerCase().includes(term)) return false;
         return true;
       });
 
@@ -121,7 +121,6 @@
             </div>
           </div>
           <div class="god-power">${esc(g.power)}</div>
-          <div class="god-power"><strong>Oath, +${g.oath.vp} Glory:</strong> ${esc(g.oath.desc)}</div>
         </article>
       `).join('');
     };

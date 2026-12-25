@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync the 4 factions and 48 gods (power, Oath, AI style, portraits) from the game into wiki/assets/."""
+"""Sync the 4 factions and 48 gods (power, AI style, portraits) from the game into wiki/assets/."""
 import shutil
 
 from gamedata import APP_DIR, WIKI_DIR, load, thumb, write
@@ -8,10 +8,9 @@ OUT = WIKI_DIR / "assets" / "img" / "gods"
 OUT.mkdir(parents=True, exist_ok=True)
 
 raw = load(
-    ["PROPHECIES", "PATRON_META", "FACTIONS", "PATRONS", "AI_PERSONA", "PERSONA_INFO"],
+    ["BLESS", "payTxt", "blessTxt", "PATRON_META", "FACTIONS", "PATRONS", "AI_PERSONA", "PERSONA_INFO"],
     """{ factions: FACTIONS, personas: PERSONA_INFO, patrons: PATRONS.map((p) => {
-      const q = PROPHECIES.find((x) => x.id === PATRON_META[p.id].q);
-      return { ...p, persona: AI_PERSONA[p.id], stats: PATRON_META[p.id].st, oath: { id: q.id, name: q.name, desc: q.desc, vp: q.vp } };
+      return { ...p, persona: AI_PERSONA[p.id], stats: PATRON_META[p.id].st };
     }) }""",
 )
 
@@ -32,7 +31,7 @@ for p in raw["patrons"]:
         img = thumb(p["img"], dst, 512, 85)
     if not p.get("persona"):
         raise RuntimeError(f"{p['id']} has no AI style")
-    patrons.append({k: p[k] for k in ("id", "fac", "name", "title", "color", "power", "persona", "stats", "oath")} | {"img": img})
+    patrons.append({k: p[k] for k in ("id", "fac", "name", "title", "color", "power", "persona", "stats")} | {"img": img})
 
 personas = [{"id": k, "name": v[0], "desc": v[1]} for k, v in raw["personas"].items()]
 write("gods.json", {"factions": factions, "personas": personas, "patrons": patrons})
