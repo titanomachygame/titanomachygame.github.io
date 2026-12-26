@@ -3,6 +3,7 @@
     home: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>',
     play: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>',
     gods: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>',
+    tiers: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16"/><path d="M5 20v-6h4v6"/><path d="M10 20V5h4v15"/><path d="M15 20v-9h4v9"/></svg>',
     map: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3-6-3z"/><path d="M9 4v13M15 7v13"/></svg>',
     cards: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="12" height="17" rx="2"/><path d="M16 7h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9"/></svg>',
     dev: '<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.7 3.7z"/></svg>',
@@ -23,6 +24,7 @@
       heading: 'World & Lore',
       items: [
         { label: 'Factions & 48 Gods', href: 'factions.html', icon: ICONS.gods, badge: '48' },
+        { label: 'God Tier List', href: 'tier-list.html', icon: ICONS.tiers },
         { label: 'Map & 17 Realms', href: 'map.html', icon: ICONS.map, badge: '17' },
         { label: 'Sound of the Gods', href: 'soundtrack.html', icon: ICONS.music, badge: '48' },
       ],
@@ -49,6 +51,7 @@
     { title: 'Wiki Home', cat: 'Start', href: 'index.html', desc: 'What the game is, latest news, factions and screenshots.' },
     { title: 'How to Play', cat: 'Guide', href: 'how-to-play.html', desc: 'First to 100 Glory in a Duel. Your turn, Monuments, battles, dice, Battle Blessing, Fracture, Tartarus, monsters, the Vault, modes and tips.' },
     { title: 'Factions & 48 Gods', cat: 'World', href: 'factions.html', desc: 'Every god with its power and play style.' },
+    { title: 'God Tier List', cat: 'World', href: 'tier-list.html', desc: 'All 48 gods ranked from S to C, from test wars of the current version.' },
     { title: 'Map, 17 Realms & 4 Monsters', cat: 'World', href: 'map.html', desc: 'Interactive map, the three Duel maps, Provinces, Tartarus, Abyss Lord, Guardians, Wyrm, Kraken, Minotaur and Python.' },
     { title: 'Cards & Divine Vault', cat: 'Cards', href: 'cards.html', desc: '46 Fate Cards, 48 gifts and 9 Relics.' },
     { title: 'Sound of the Gods', cat: 'Audio', href: 'soundtrack.html', desc: 'When the 48 gods speak, and the war suites of Atlas Choir.' },
