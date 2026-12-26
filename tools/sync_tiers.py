@@ -29,8 +29,11 @@ for k in gods:
     diff = (a - b) / math.sqrt(1 / na + 1 / nb) if nb else 0
     tag[k] = "Better in a Duel" if diff > 2.2 else "Better with four gods" if diff < -2.2 else ""
 sd = math.sqrt(sum(v * v for v in S.values()) / 48)
-T = [("S", "The strongest", "Hard to stop, even when you play them simply."), ("A", "Strong", "They win more than their share. A safe choice."), ("B", "Balanced", "The heart of the game. Your moves decide the war."), ("C", "Demanding", "They ask for a plan. Choose them for a challenge.")]
-def tier(v): return "S" if v > .20 else "A" if v > .05 else "B" if v > -.10 else "C"
+T = [("S+", "In a class of their own", "The strongest gods of this version.", .34), ("S", "The strongest", "Hard to stop, even when you play them simply.", .20),
+     ("A+", "Very strong", "They win much more than their share.", .09), ("A", "Strong", "A safe choice for any war.", .04),
+     ("B+", "Solid", "A little above the middle.", -.01), ("B", "Balanced", "The heart of the game. Your moves decide the war.", -.09),
+     ("C", "Demanding", "They ask for a plan.", -.19), ("D", "For the brave", "The hardest gods to win with. Choose them for a challenge.", -9)]
+def tier(v): return next(t[0] for t in T if v > t[3])
 R = {t[0]: sorted((k for k in gods if tier(S[k]) == t[0]), key=lambda k: -S[k]) for t in T}
 if __name__ == "__main__":
     for t in R: print(t, len(R[t]), ", ".join(f"{gods[k]['name']} {W['duel'][k][1]}/{W['duel'][k][0]} {W['four'].get(k,[0,0])[1]}/{W['four'].get(k,[0,0])[0]}{' *' + tag[k] if tag[k] else ''}" for k in R[t]))
@@ -40,12 +43,12 @@ if __name__ == "__main__":
         return f'''<a class="tier-god {g['fac']}" href="factions.html#god-{g['id']}" data-fac="{g['fac']}">
             <img src="{e(g['img'])}" alt="{e(g['name'])}" loading="lazy" width="68" height="68">
             <span class="tier-txt"><b>{e(g['name'])}</b><small>{FAC[g['fac']]}</small><span>{e(g['power'])}</span>{note}</span></a>'''
-    rows = "\n".join(f'''      <section class="tier-row tier-{t.lower()}" id="tier-{t.lower()}">
+    rows = "\n".join(f'''      <section class="tier-row tier-{t.lower().replace("+", "p")}" id="tier-{t.lower().replace("+", "p")}">
         <div class="tier-head"><span class="tier-mark">{t}</span><div><h2>{name}</h2><p>{say}</p></div></div>
         <div class="tier-gods">
           {"".join(card(k) for k in R[t])}
         </div>
-      </section>''' for t, name, say in T if R[t])
+      </section>''' for t, name, say, _ in T if R[t])
     best = "".join(f"<li><strong>{FAC[f]}:</strong> " + ", ".join(f'<a href="factions.html#god-{gods[k]["id"]}">{e(gods[k]["name"])}</a>' for k in sorted((k for k in gods if gods[k]["fac"] == f), key=lambda k: -S[k])[:3]) + "</li>" for f in FAC)
     total = (wars["duel"] + wars["four"]) // 100 * 100
     page = f'''<!doctype html>
@@ -54,7 +57,7 @@ if __name__ == "__main__":
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>God Tier List: All 48 Gods Ranked | Titanomachy Wiki</title>
-  <meta name="description" content="Tier list of the 48 gods of Titanomachy: War of the Gods, from S to C, ranked from more than {total:,} test wars of version {ver}.">
+  <meta name="description" content="Tier list of the 48 gods of Titanomachy: War of the Gods, from S+ to D, ranked from more than {total:,} test wars of version {ver}.">
   <link rel="canonical" href="https://titanomachygame.github.io/tier-list.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">

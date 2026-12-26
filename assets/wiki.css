@@ -1380,7 +1380,7 @@ h3 {
 
 /* God tier list (tier-list.html, made by tools/sync_tiers.py) */
 .tier-row { --t: var(--gold); margin: 26px 0; padding: 18px; background: var(--bg-card); border: 1px solid var(--border); border-top: 2px solid var(--t); border-radius: var(--radius); }
-.tier-s { --t: #ff7a4d; } .tier-a { --t: var(--gold); } .tier-b { --t: var(--gaia); } .tier-c { --t: #7f9bd8; }
+.tier-sp { --t: #ff5a45; } .tier-s { --t: #ff8a4d; } .tier-ap { --t: #ffd35c; } .tier-a { --t: #d9b45a; } .tier-bp { --t: #55d6a0; } .tier-b { --t: #49b3b8; } .tier-c { --t: #7f9bd8; } .tier-d { --t: #a58ad0; }
 .tier-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
 .tier-head h2 { margin: 0; border: 0; padding: 0; } .tier-head p { margin: 2px 0 0; color: var(--text-dim); }
 .tier-mark { flex: none; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 12px; border: 2px solid var(--t); color: var(--t); font: 700 32px/1 Georgia, serif; }
