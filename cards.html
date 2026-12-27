@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Cards, Vault Gifts and Relics | Titanomachy Wiki</title>
-  <meta name="description" content="Every card in Titanomachy: War of the Gods. 46 Fate Cards, 48 Divine Vault gifts and 9 Relics, with prices and effects.">
+  <title>168 Cards &amp; 48 Divine Blessings | Titanomachy Wiki</title>
+  <meta name="description" content="Every card in Titanomachy: War of the Gods v3.3.0 (The Divine War Update). 168 unique cards across 6 tiers (Copper, Silver, Gold, Platinum, Adamant, Divine) with Aether costs 1 to 10.">
   <link rel="canonical" href="https://titanomachygame.github.io/cards.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -14,18 +14,21 @@
   <div class="shell">
     <aside class="sidebar" id="wiki-sidebar"></aside>
     <main class="content">
-      <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>Cards &amp; Divine Vault</span></nav>
-      <h1 class="page-title">Cards &amp; Divine Vault</h1>
-      <p class="page-lead">Every card, gift and Relic in the game, in the same words you see on screen. A Fate Card belongs to everyone or to one faction. You buy gifts and Relics with Aether in the Divine Vault, one per turn.</p>
+      <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>168 Cards &amp; Tiers</span></nav>
+      <h1 class="page-title">168 Cards &amp; Divine Blessings</h1>
+      <p class="page-lead">Every card in <strong>version 3.3.0 (The Divine War Update)</strong>, in the exact words you see in battle. Each faction has <strong>30 unique cards</strong> across five tiers (Copper to Adamant, costing 1 to 10 Aether) plus <strong>12 permanent Divine god blessings</strong> (48 in total). Used Copper, Silver and Gold cards cycle through <strong>Acheron</strong>; Platinum, Adamant and Divine cards leave after one use.</p>
 
-      <h2>Browse the Cards</h2>
-      <div class="roster-controls" aria-label="Filter cards and boons">
-        <div class="filter-row" id="cat-filters">
-          <span class="filter-label">Category</span>
-          <button class="f-pill active" data-cat="all" type="button">All</button>
-          <button class="f-pill" data-cat="fate" type="button">Fate Cards (46)</button>
-          <button class="f-pill" data-cat="gift" type="button">Vault gifts (48)</button>
-          <button class="f-pill" data-cat="relic" type="button">Relics (9)</button>
+      <h2>Browse All 168 Cards</h2>
+      <div class="roster-controls" aria-label="Filter cards">
+        <div class="filter-row" id="tier-filters">
+          <span class="filter-label">Tier</span>
+          <button class="f-pill active" data-tier="all" type="button">All (168)</button>
+          <button class="f-pill" data-tier="C" type="button">Copper (44)</button>
+          <button class="f-pill" data-tier="S" type="button">Silver (36)</button>
+          <button class="f-pill" data-tier="G" type="button">Gold (20)</button>
+          <button class="f-pill" data-tier="P" type="button">Platinum (12)</button>
+          <button class="f-pill" data-tier="A" type="button">Adamant (8)</button>
+          <button class="f-pill" data-tier="D" type="button">Divine (48)</button>
         </div>
         <div class="filter-row" id="fac-filters">
           <span class="filter-label">Faction</span>
@@ -33,11 +36,11 @@
           <button class="f-pill" data-fac="olympus" type="button">⚡ Olympians</button>
           <button class="f-pill" data-fac="titans" type="button">🔥 Titans</button>
           <button class="f-pill" data-fac="gaia" type="button">🌊 Primordials</button>
-          <button class="f-pill" data-fac="prometheus" type="button">🔮 Prometheus</button>
+          <button class="f-pill" data-fac="prometheus" type="button">🔮 Heroes</button>
         </div>
         <div class="roster-search-row">
-          <input class="roster-search" id="card-search" type="search" placeholder="Search a name or an effect">
-          <span class="roster-count" id="card-count">Loading…</span>
+          <input class="roster-search" id="card-search" type="search" placeholder="Search a card name, god, or effect">
+          <span class="roster-count" id="card-count">Loading 168 cards…</span>
         </div>
       </div>
 
@@ -54,51 +57,55 @@
   <script src="assets/wiki.js"></script>
   <script>
   (() => {
-    const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Primordials', prometheus: 'Prometheus' };
+    const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Primordials', prometheus: 'Heroes' };
+    const TIER_STYLE = {
+      C: 'color:#d99a6c;border-color:rgba(217,154,108,.45)',
+      S: 'color:#cfd8e3;border-color:rgba(207,216,227,.45)',
+      G: 'color:#f5c542;border-color:rgba(245,197,66,.45)',
+      P: 'color:#7be6e0;border-color:rgba(123,230,224,.45)',
+      A: 'color:#f08a7a;border-color:rgba(240,138,122,.45)',
+      D: 'color:#d8b4ff;border-color:rgba(216,180,255,.5)',
+    };
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-    const state = { cat: 'all', fac: 'all', q: '' };
+    const state = { tier: 'all', fac: 'all', q: '' };
     let items = [];
 
     const grid = document.getElementById('comp-grid');
     const countEl = document.getElementById('card-count');
     const searchEl = document.getElementById('card-search');
+    const tierRow = document.getElementById('tier-filters');
     const facRow = document.getElementById('fac-filters');
 
     const render = () => {
-      // only Fate Cards and gifts belong to a faction
-      const canFilter = ['all', 'fate', 'gift'].includes(state.cat);
-      facRow.style.display = canFilter ? 'flex' : 'none';
-
       const term = state.q.trim().toLowerCase();
       const list = items.filter(it => {
-        if (state.cat !== 'all' && it.cat !== state.cat) return false;
-        if (canFilter && state.fac !== 'all' && it.fac !== state.fac) return false;
-        if (term && !(it.name + ' ' + it.desc + ' ' + it.label + ' ' + (it.kind || '') + ' ' + (FAC_LABEL[it.fac] || '')).toLowerCase().includes(term)) return false;
+        if (state.tier !== 'all' && it.tier !== state.tier) return false;
+        if (state.fac !== 'all' && it.fac !== state.fac) return false;
+        if (term && !(it.name + ' ' + it.desc + ' ' + it.tierName + ' ' + (FAC_LABEL[it.fac] || '')).toLowerCase().includes(term)) return false;
         return true;
       });
 
-      countEl.textContent = `Showing ${list.length} of ${items.length} entries`;
+      countEl.textContent = `Showing ${list.length} of ${items.length} cards`;
       if (!list.length) {
-        grid.innerHTML = '<div class="callout" style="grid-column:1/-1">No cards match your filter. Try a different keyword or category.</div>';
+        grid.innerHTML = '<div class="callout" style="grid-column:1/-1">No cards match your filter. Try a different keyword, tier or faction.</div>';
         return;
       }
 
       grid.innerHTML = list.map(it => {
-        const cls = it.fac ? `fac-${esc(it.fac)}` : `cat-${esc(it.cat)}`;
+        const cls = it.fac ? `fac-${esc(it.fac)}` : '';
         const badges = [];
-        badges.push(`<span class="g-tag">${esc(it.label)}</span>`);
+        badges.push(`<span class="g-tag" style="${TIER_STYLE[it.tier] || ''}">${esc(it.tierName)}</span>`);
         if (it.fac) badges.push(`<span class="g-tag">${esc(FAC_LABEL[it.fac] || it.fac)}</span>`);
-        if (it.kind) badges.push(`<span class="g-tag">${esc(it.kind)}</span>`);
-        if (it.effect3d) badges.push('<span class="g-tag">3D effect</span>');
-        if (it.cost != null) badges.push(`<span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">${it.cost} Aether</span>`);
-        if (it.vp) badges.push(`<span class="g-tag" style="color:#4ec283;border-color:rgba(78,194,131,.4)">+${it.vp} Glory</span>`);
-        if (it.tartarus) badges.push(`<span class="g-tag" style="color:#f08a7a;border-color:rgba(228,93,74,.4)">After Tartarus opens</span>`);
+        badges.push(`<span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">${it.cost} Aether</span>`);
+        if (it.permanent) badges.push('<span class="g-tag" style="color:#4ec283;border-color:rgba(78,194,131,.4)">Rest of the war</span>');
+        if (it.oneUse) badges.push('<span class="g-tag">One use</span>');
+        if (it.customVfx) badges.push('<span class="g-tag">Custom VFX &amp; SFX</span>');
         const thumb = it.img
-          ? `<img class="comp-thumb" src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" width="58" height="58" data-lb-img="${esc(it.img)}" data-lb-cap="${esc(it.name)} (${esc(it.label)}): ${esc(it.desc)}">`
+          ? `<img class="comp-thumb" src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" width="58" height="58" data-lb-img="${esc(it.img)}" data-lb-cap="${esc(it.name)} (${esc(it.tierName)}, ${it.cost} Aether): ${esc(it.desc)}">`
           : '';
         return `
-          <article class="comp-card ${cls}" id="${esc(it.anchor)}">
+          <article class="comp-card ${cls}" id="card-${esc(it.id)}">
             <div class="comp-card-art">
               ${thumb}
               <div class="comp-body">
@@ -134,11 +141,11 @@
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
-    document.getElementById('cat-filters').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-cat]');
+    tierRow.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-tier]');
       if (!b) return;
-      state.cat = b.dataset.cat;
-      document.querySelectorAll('#cat-filters .f-pill').forEach(x => x.classList.toggle('active', x === b));
+      state.tier = b.dataset.tier;
+      tierRow.querySelectorAll('.f-pill').forEach(x => x.classList.toggle('active', x === b));
       render();
     });
     facRow.addEventListener('click', (e) => {
@@ -151,9 +158,9 @@
     searchEl.addEventListener('input', () => { state.q = searchEl.value; render(); });
 
     window.addEventListener('hashchange', () => {
-      state.cat = 'all'; state.fac = 'all'; state.q = '';
+      state.tier = 'all'; state.fac = 'all'; state.q = '';
       searchEl.value = '';
-      document.querySelectorAll('#cat-filters .f-pill').forEach(x => x.classList.toggle('active', x.dataset.cat === 'all'));
+      tierRow.querySelectorAll('.f-pill').forEach(x => x.classList.toggle('active', x.dataset.tier === 'all'));
       facRow.querySelectorAll('.f-pill').forEach(x => x.classList.toggle('active', x.dataset.fac === 'all'));
       render();
       setTimeout(focusHash, 40);
@@ -162,27 +169,18 @@
     fetch('assets/data/cards.json')
       .then(r => r.json())
       .then(d => {
-        const push = (arr, cat, label) => (arr || []).forEach(x => items.push({
-          anchor: `${cat}-${x.id}`,
-          cat,
-          label,
-          name: x.name,
-          desc: x.desc,
-          fac: x.fac || null,
-          kind: x.kind || null,
-          effect3d: Boolean(x.effect3d),
-          cost: x.cost ?? null,
-          vp: x.vp || null,
-          tartarus: Boolean(x.tartarus),
-          img: x.img || null,
-        }));
-        push(d.fateCards, 'fate', 'Fate Card');
-        push(d.gifts, 'gift', 'Vault gift');
-        push(d.relics, 'relic', 'Relic');
-        // links such as cards.html?cat=gift open one category
-        const cat = new URLSearchParams(location.search).get('cat');
-        const pill = Array.from(document.querySelectorAll('#cat-filters .f-pill')).find(x => x.dataset.cat === cat);
-        if (pill && !location.hash) pill.click();
+        items = d.cards || [];
+        const params = new URLSearchParams(location.search);
+        const tier = params.get('tier');
+        const fac = params.get('fac');
+        if (tier && !location.hash) {
+          const pill = Array.from(tierRow.querySelectorAll('.f-pill')).find(x => x.dataset.tier === tier.toUpperCase());
+          if (pill) pill.click();
+        }
+        if (fac && !location.hash) {
+          const pill = Array.from(facRow.querySelectorAll('.f-pill')).find(x => x.dataset.fac === fac);
+          if (pill) pill.click();
+        }
         render();
         setTimeout(focusHash, 60);
       });

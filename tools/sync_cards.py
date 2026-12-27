@@ -1,44 +1,95 @@
 #!/usr/bin/env python3
-"""Sync Fate Cards, Vault gifts and Relics from the game into wiki/assets/."""
+"""Sync all 168 Aether Edition (v3.3.0) cards from aether/ into wiki/assets/."""
 import json
+import re
 import subprocess
+from pathlib import Path
 
-from gamedata import BOONS_JS, WIKI_DIR, load, number, thumb, write
+from gamedata import APP_DIR, WIKI_DIR, thumb, write
 
+AETHER_DIR = APP_DIR / "aether"
 OUT = WIKI_DIR / "assets" / "img" / "cards"
+OUT.mkdir(parents=True, exist_ok=True)
 
-data = load(
-    ["BATTLE", "DICE_FACES", "CORE_DICE", "FACTION_DICE", "AETHER_RUNES", "BUILD_RUNES", "MARCH_RUNES", "ENEMY_RUNES",
-     "DICE_TEXT", "CARD_FX", "RELICS"],
-    """(() => {
-      const FACS = Object.keys(FACTION_DICE);
-      // the same five groups as the in-game Codex
-      const kind = (id) => (id === 'stone' || BUILD_RUNES.has(id) ? 'Build' : MARCH_RUNES.has(id) ? 'Attack' : ENEMY_RUNES.has(id) ? 'Strike' : AETHER_RUNES.has(id) ? 'Aether' : 'Rally');
-      const label = (id) => DICE_FACES.find((d) => d.id === id).label;
-      const card = (id, fac) => ({ id, fac, name: label(id), kind: kind(id), desc: DICE_TEXT[id], effect3d: !!CARD_FX[id] });
-      const fateCards = [...CORE_DICE.map((id) => card(id, null)),
-        ...FACS.flatMap((f) => FACTION_DICE[f].filter((id) => !CORE_DICE.includes(id)).map((id) => card(id, f)))];
-      return { fateCards, relics: RELICS.map(({ id, name, cost, vp, tartarus, desc, img }) => ({ id, name, cost, vp, tartarus, desc, img })) };
-    })()""",
+TIER_NAME = {
+    "C": "Copper",
+    "S": "Silver",
+    "G": "Gold",
+    "P": "Platinum",
+    "A": "Adamant",
+    "D": "Divine",
+}
+
+# Load 168 cards from aether/decks.js
+node_code = (
+    "const d = require(process.argv[1]);"
+    "console.log(JSON.stringify(d.CARDS.map((c, idx) => ({idx, name: c.name, cost: c.cost, tier: c.tier, text: c.text, fac: c.fac}))));"
 )
-
 res = subprocess.run(
-    ["node", "-e", "const w={};new Function('window',require('fs').readFileSync(process.argv[1],'utf8'))(w);"
-     "console.log(JSON.stringify(w.TitanomachyBoons.ALL_BOONS.map(({id,fac,cost,name,desc,img})=>({id,fac,cost,name,desc,img}))))", str(BOONS_JS)],
-    capture_output=True, text=True, encoding="utf-8", check=True)
-data["gifts"] = json.loads(res.stdout)
+    ["node", "-e", node_code, str(AETHER_DIR / "decks.js")],
+    capture_output=True, text=True, encoding="utf-8", check=True,
+)
+raw_cards = json.loads(res.stdout)
 
-# The Vault asks for a little more than the number in the Relic list (relicCost in the game)
-extra = number(r"let cost = r\.cost \+ (\d+)")
-for r in data["relics"]:
-    r["cost"] += extra
+# Load chosen.json for divC (Divine cost)
+chosen = json.loads((AETHER_DIR / "chosen.json").read_text(encoding="utf-8"))
+div_cost = int(chosen.get("divC", 8))
 
-for c in data["fateCards"]:
-    c["img"] = thumb(f"tita_rune_{c['id']}.webp", OUT / f"fate_{c['id']}.webp", 240)
-for key, prefix in (("relics", "relic"), ("gifts", "gift")):
-    for x in data[key]:
-        x["img"] = thumb(x["img"], OUT / f"{prefix}_{x['id']}.webp", 240)
+# Import art mapping from aether/art.py
+art_ns = {"__file__": str(AETHER_DIR / "art.py")}
+exec((AETHER_DIR / "art.py").read_text(encoding="utf-8"), art_ns)
+art_map = art_ns["A"]
 
-write("cards.json", data)
-counts = {k: len(v) for k, v in data.items()}
-print(f"SYNCED CARDS: {counts}, total={sum(counts.values())}, imgs={sum(p.stat().st_size for p in OUT.glob('*.webp')) // 1024} KB")
+# Check which cards have custom VFX in aether/fx.js
+fx_text = (AETHER_DIR / "fx.js").read_text(encoding="utf-8")
+div_art_dir = APP_DIR / "www" / "img"
+
+
+def slugify(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+cards = []
+for c in raw_cards:
+    name = c["name"]
+    tier = c["tier"]
+    fac = c["fac"]
+    cost = div_cost if tier == "D" else int(c["cost"])
+    cid = f"{fac}-{slugify(name)}" if tier != "D" else f"divine-{slugify(name)}"
+
+    if tier == "D":
+        gid = name.lower()
+        dc_file = f"tita_dc_{gid}.webp"
+        src_img = dc_file if (div_art_dir / dc_file).exists() else f"tita_d_{gid}_win.webp"
+        dst_img = OUT / f"divine_{gid}.webp"
+    else:
+        art_key = art_map[name]
+        src_img = f"tita_{art_key}.webp"
+        dst_img = OUT / f"card_{fac}_{slugify(name)}.webp"
+
+    img_rel = thumb(src_img, dst_img, 240, 80)
+    cards.append({
+        "id": cid,
+        "name": name,
+        "fac": fac,
+        "tier": tier,
+        "tierName": TIER_NAME[tier],
+        "cost": cost,
+        "desc": c["text"],
+        "oneUse": tier in ("P", "A", "D"),
+        "permanent": c["text"].startswith("For the rest of the war"),
+        "customVfx": tier in ("A", "D"),
+        "img": img_rel,
+    })
+
+write("cards.json", {
+    "version": "3.3.0",
+    "tiers": [{"id": k, "name": v} for k, v in TIER_NAME.items()],
+    "cards": cards,
+})
+
+by_tier = {}
+for c in cards:
+    by_tier[c["tier"]] = by_tier.get(c["tier"], 0) + 1
+kb = sum(p.stat().st_size for p in OUT.glob("*.webp")) // 1024
+print(f"SYNCED CARDS (v3.3.0): total={len(cards)}, tiers={by_tier}, imgs={kb} KB")

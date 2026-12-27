@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Sync the 17 realms, 4 provinces, monsters, Guardians, the paintings of the Duel maps and the Abyss Lord from the game into wiki/assets/."""
-from gamedata import WIKI_DIR, load, thumb, write
+"""Sync the 17 realms, 4 provinces, monsters, Guardians, Duel maps (including The Flood), and v3.3.0 rules into wiki/assets/."""
+import json
+from gamedata import APP_DIR, WIKI_DIR, load, thumb, write
 
+AETHER_DIR = APP_DIR / "aether"
 OUT = WIKI_DIR / "assets" / "img" / "beasts"
 
 raw = load(
@@ -12,6 +14,9 @@ raw = load(
       rules: { monsterLives: BATTLE.mon, gateLives: BATTLE.gate, smallLives: BATTLE.small, winGlory: BATTLE.win, neutralTroops: HOST_N, abyssLives: ABYSS.hp,
         abyssReward: ABYSS_INFO.reward, tartarusDuel: FRACTURE_MAX, tartarusWar: FRACTURE_MAX_4P } }""",
 )
+
+chosen = json.loads((AETHER_DIR / "chosen.json").read_text(encoding="utf-8"))
+aether_maps = json.loads((AETHER_DIR / "maps.json").read_text(encoding="utf-8"))
 
 lair = {g["nid"]: g["id"] for g in raw["guardians"]}
 gate = {g["nid"]: g for g in raw["gates"]}
@@ -27,7 +32,6 @@ for n in raw["nodes"]:
     realms.append({
         "id": nid, "name": n["name"], "suit": n["suit"], "province": n["province"], "home": n.get("home"),
         "tartarus": bool(n.get("tartarus")), "x": n["x"], "y": n["y"], "traits": traits,
-        # who stands here when the war begins: every faction holds its Home and one near realm; Guardians hold the four realms around Tartarus
         "start": n.get("home") or (home_prov.get(n["province"]) if nid in raw["free"] and nid not in gate else None),
         "adj": list(raw["homes"].values()) if n.get("tartarus") else n["adj"],
         "monster": lair.get(nid), "guardian": gate[nid]["name"] if nid in gate else None,
@@ -39,15 +43,39 @@ for g in raw["guardians"]:
     info = raw["beastInfo"][g["id"]]
     beasts.append({
         "id": g["id"], "name": g["name"], "short": info["short"], "lairId": g["nid"], "homeFaction": raw["guardianHome"][g["nid"]],
-        "lives": raw["rules"]["monsterLives"], "prize": g["rewardText"],
-        "help": info["line"], "helpDesc": info["powerDesc"],
+        "lives": int(chosen.get("hBig", 4)), "prize": f"+{int(chosen.get('big', 8))} Glory",
+        "help": info["line"], "helpDesc": f"Slaying this monster grants +{int(chosen.get('big', 8))} Glory and opens its realm.",
         "img": thumb(f"tita_card_bound_{g['id']}.webp", OUT / f"bound_{g['id']}.webp", 420, 82),
     })
 
+rules = {
+    "version": "3.3.0",
+    "goalDuel": int(chosen.get("goal", 100)),
+    "goalFour": 80,
+    "winGloryDuel": int(chosen.get("win", 8)),
+    "winGloryFour": 4,
+    "smallLives": 3,
+    "smallGlory": int(chosen.get("small", 4)),
+    "monsterLives": int(chosen.get("hBig", 4)),
+    "monsterGlory": int(chosen.get("big", 8)),
+    "gateLives": 7,
+    "gateGlory": 8,
+    "abyssLives": int(chosen.get("hAbyss", 10)),
+    "abyssGloryDuel": int(chosen.get("abyss", 25)),
+    "abyssGloryFour": 15,
+    "tartarusRound": int(chosen.get("tart", 6)),
+    "boards": {
+        "titanomachy_small": len(aether_maps["titanomachy_small"]["nodes"]),
+        "flood_small": len(aether_maps["flood_small"]["nodes"]),
+        "four": len(aether_maps["four"]["nodes"]),
+    },
+}
+
 write("map.json", {
+    "version": "3.3.0",
     "provinces": [{**{k: p[k] for k in ("id", "name", "color", "nodes")}, "faction": home_prov.get(p["id"])} for p in raw["provinces"]],
-    "realms": realms, "beasts": beasts, "rules": raw["rules"],
+    "realms": realms, "beasts": beasts, "rules": rules,
 })
-for n in ("map", "map_a", "map_b"):
+for n in ("map", "map_a", "map_b", "map_flood"):
     thumb(f"tita_{n}.webp", WIKI_DIR / "assets" / "img" / f"{n}.webp", 1280, 82)
-print(f"SYNCED MAP: {len(realms)} realms, {len(raw['provinces'])} provinces, {len(beasts)} monsters, rules={raw['rules']}")
+print(f"SYNCED MAP (v3.3.0): {len(realms)} realms, {len(raw['provinces'])} provinces, {len(beasts)} monsters, rules={rules}")

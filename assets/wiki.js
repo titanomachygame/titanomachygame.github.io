@@ -32,7 +32,7 @@
     {
       heading: 'Compendium',
       items: [
-        { label: 'Cards & Divine Vault', href: 'cards.html', icon: ICONS.cards },
+        { label: '168 Cards & Tiers', href: 'cards.html', icon: ICONS.cards, badge: '168' },
       ],
     },
     {
@@ -49,14 +49,14 @@
 
   const SEARCH_INDEX = [
     { title: 'Wiki Home', cat: 'Start', href: 'index.html', desc: 'What the game is, latest news, factions and screenshots.' },
-    { title: 'How to Play', cat: 'Guide', href: 'how-to-play.html', desc: 'First to 100 Glory in a Duel. Your turn, Monuments, battles, dice, Battle Blessing, Fracture, Tartarus, monsters, the Vault, modes and tips.' },
-    { title: 'Factions & 48 Gods', cat: 'World', href: 'factions.html', desc: 'Every god with its power and play style.' },
-    { title: 'God Tier List', cat: 'World', href: 'tier-list.html', desc: 'All 48 gods ranked from S to C, from test wars of the current version.' },
-    { title: 'Map, 17 Realms & 4 Monsters', cat: 'World', href: 'map.html', desc: 'Interactive map, the three Duel maps, Provinces, Tartarus, Abyss Lord, Guardians, Wyrm, Kraken, Minotaur and Python.' },
-    { title: 'Cards & Divine Vault', cat: 'Cards', href: 'cards.html', desc: '46 Fate Cards, 48 gifts and 9 Relics.' },
+    { title: 'How to Play (v3.3.0)', cat: 'Guide', href: 'how-to-play.html', desc: 'Aether economy, 168 unique cards across 6 tiers, 48 permanent Divine blessings, Monuments, 3D battle-intro dice, Four Gods mode and Tartarus / Maelstrom finale.' },
+    { title: 'Factions & 48 Gods', cat: 'World', href: 'factions.html', desc: 'Every god with its permanent Divine blessing and play style.' },
+    { title: 'God Tier List', cat: 'World', href: 'tier-list.html', desc: 'All 48 gods ranked from S+ to D.' },
+    { title: 'Map, 17 Realms & Monsters', cat: 'World', href: 'map.html', desc: 'Interactive 17-realm map, Titanomachy and The Flood Duel boards, Four Gods mode, Tartarus, The Maelstrom, Abyss Lord and Guardians.' },
+    { title: '168 Cards & Divine Blessings', cat: 'Cards', href: 'cards.html', desc: 'All 168 unique cards across Copper, Silver, Gold, Platinum, Adamant and Divine tiers (costs 1 to 10 Aether).' },
     { title: 'Sound of the Gods', cat: 'Audio', href: 'soundtrack.html', desc: 'When the 48 gods speak, and the war suites of Atlas Choir.' },
-    { title: 'News & Updates', cat: 'News', href: 'devlog.html', desc: 'Version 3.2.0 and patch notes.' },
-    { title: 'Support & FAQ', cat: 'Help', href: 'support.html', desc: 'Installing, offline play, Online Duel, saved wars, feedback and bug reports.' },
+    { title: 'News & Updates', cat: 'News', href: 'devlog.html', desc: 'Version 3.3.0 (The Divine War Update) and full patch notes.' },
+    { title: 'Support & FAQ', cat: 'Help', href: 'support.html', desc: 'Installing, offline play, Faster Online Duels, saved wars, feedback and bug reports.' },
     { title: 'Privacy Policy', cat: 'Legal', href: 'privacy.html', desc: 'No accounts, no ads, no tracking. How Online Duel rooms work.' },
   ];
 
@@ -229,15 +229,12 @@
       }
       if (cResp && cResp.ok) {
         const cdata = await cResp.json();
-        const pushCat = (arr, label, prefix) => (arr || []).forEach(x => added.push({
+        (cdata.cards || []).forEach(x => added.push({
           title: x.name,
-          cat: label + (x.fac ? ` · ${FAC[x.fac]}` : ''),
-          href: `cards.html#${prefix}-${x.id}`,
+          cat: `${x.tierName} · ${FAC[x.fac] || x.fac} · ${x.cost} Aether`,
+          href: `cards.html#card-${x.id}`,
           desc: x.desc,
         }));
-        pushCat(cdata.fateCards, 'Fate Card', 'fate');
-        pushCat(cdata.gifts, 'Vault gift', 'gift');
-        pushCat(cdata.relics, 'Relic', 'relic');
       }
       if (added.length) {
         fullIndex = [...SEARCH_INDEX, ...added];

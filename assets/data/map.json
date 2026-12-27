@@ -1,4 +1,5 @@
 {
+  "version": "3.3.0",
   "provinces": [
     {
       "id": "heavens",
@@ -81,7 +82,7 @@
       "home": null,
       "tartarus": false,
       "x": 40,
-      "y": 29,
+      "y": 34,
       "traits": [
         "Monster lair",
         "Mountain Peak"
@@ -127,7 +128,7 @@
       "home": null,
       "tartarus": false,
       "x": 31.5,
-      "y": 47,
+      "y": 45,
       "traits": [
         "Guardian"
       ],
@@ -150,7 +151,7 @@
       "home": null,
       "tartarus": false,
       "x": 31,
-      "y": 64,
+      "y": 66,
       "traits": [
         "Guardian",
         "Mountain Peak"
@@ -264,8 +265,8 @@
       "province": "pelagos",
       "home": null,
       "tartarus": false,
-      "x": 66,
-      "y": 40,
+      "x": 67,
+      "y": 44,
       "traits": [
         "Guardian",
         "Mountain Peak",
@@ -358,8 +359,8 @@
       "province": "pelagos",
       "home": null,
       "tartarus": false,
-      "x": 58,
-      "y": 16,
+      "x": 71,
+      "y": 27,
       "traits": [
         "Coastal"
       ],
@@ -452,10 +453,10 @@
       "short": "Minotaur",
       "lairId": "ida",
       "homeFaction": "titans",
-      "lives": 5,
-      "prize": "+2 Aether",
+      "lives": 4,
+      "prize": "+8 Glory",
       "help": "+3 Aether",
-      "helpDesc": "At the start of every turn of yours: +3 Aether.",
+      "helpDesc": "Slaying this monster grants +8 Glory and opens its realm.",
       "img": "assets/img/beasts/bound_minotaur.webp"
     },
     {
@@ -464,10 +465,10 @@
       "short": "Python",
       "lairId": "delphi",
       "homeFaction": "prometheus",
-      "lives": 5,
-      "prize": "+2 Troops",
+      "lives": 4,
+      "prize": "+8 Glory",
       "help": "+1 to your dice when you attack",
-      "helpDesc": "+1 to your dice in every battle you start, against rivals and monsters.",
+      "helpDesc": "Slaying this monster grants +8 Glory and opens its realm.",
       "img": "assets/img/beasts/bound_python.webp"
     },
     {
@@ -476,10 +477,10 @@
       "short": "Kraken",
       "lairId": "cyclades",
       "homeFaction": "gaia",
-      "lives": 5,
-      "prize": "+3 Aether",
+      "lives": 4,
+      "prize": "+8 Glory",
       "help": "+1 troop at Home",
-      "helpDesc": "At the start of every turn of yours: +1 troop at your Home.",
+      "helpDesc": "Slaying this monster grants +8 Glory and opens its realm.",
       "img": "assets/img/beasts/bound_kraken.webp"
     },
     {
@@ -488,22 +489,33 @@
       "short": "Wyrm",
       "lairId": "thrace",
       "homeFaction": "olympus",
-      "lives": 5,
-      "prize": "Shield",
+      "lives": 4,
+      "prize": "+8 Glory",
       "help": "+2 Aether, +1 Fracture",
-      "helpDesc": "At the start of every turn of yours: +2 Aether, and +1 Fracture until Tartarus opens.",
+      "helpDesc": "Slaying this monster grants +8 Glory and opens its realm.",
       "img": "assets/img/beasts/bound_wyrm.webp"
     }
   ],
   "rules": {
-    "monsterLives": 5,
-    "gateLives": 7,
+    "version": "3.3.0",
+    "goalDuel": 100,
+    "goalFour": 80,
+    "winGloryDuel": 8,
+    "winGloryFour": 4,
     "smallLives": 3,
-    "winGlory": 3,
-    "neutralTroops": 5,
+    "smallGlory": 4,
+    "monsterLives": 4,
+    "monsterGlory": 8,
+    "gateLives": 7,
+    "gateGlory": 8,
     "abyssLives": 10,
-    "abyssReward": "+10 Glory & +3 Aether",
-    "tartarusDuel": 20,
-    "tartarusWar": 40
+    "abyssGloryDuel": 25,
+    "abyssGloryFour": 15,
+    "tartarusRound": 6,
+    "boards": {
+      "titanomachy_small": 11,
+      "flood_small": 11,
+      "four": 17
+    }
   }
 }
