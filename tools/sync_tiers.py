@@ -59,7 +59,7 @@ if __name__ == "__main__":
   <title>God Tier List: All 48 Gods Ranked | Titanomachy Wiki</title>
   <meta name="description" content="Tier list of the 48 gods of Titanomachy: War of the Gods, from S+ to D, ranked from more than {total:,} test wars of version {ver}.">
   <link rel="canonical" href="https://titanomachygame.github.io/tier-list.html">
-  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png?v=331">
   <link rel="stylesheet" href="assets/wiki.css">
 </head>
 <body>

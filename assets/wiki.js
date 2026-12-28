@@ -68,7 +68,7 @@
     topbar.innerHTML = `
       <button class="menu-btn" id="menu-toggle" aria-label="Open navigation">☰</button>
       <a class="brand" href="index.html">
-        <img src="assets/img/icon-192.webp" alt="Titanomachy icon" width="34" height="34">
+        <img src="assets/img/icon-192.webp?v=331" alt="Titanomachy icon" width="34" height="34">
         <span>
           <span class="brand-title">TITANOMACHY</span>
           <span class="brand-sub">Official Game Wiki</span>
