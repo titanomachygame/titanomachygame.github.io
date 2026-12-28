@@ -788,7 +788,7 @@
       "tier": "A",
       "tierName": "Adamant",
       "cost": 10,
-      "desc": "A whole rival army falls.",
+      "desc": "Up to 10 enemies fall in one rival realm, except at a Home.",
       "oneUse": true,
       "permanent": false,
       "customVfx": true,
