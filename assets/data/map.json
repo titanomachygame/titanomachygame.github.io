@@ -498,9 +498,9 @@
   ],
   "rules": {
     "version": "3.3.0",
-    "goalDuel": 100,
+    "goalDuel": 80,
     "goalFour": 80,
-    "winGloryDuel": 8,
+    "winGloryDuel": 4,
     "winGloryFour": 4,
     "smallLives": 3,
     "smallGlory": 4,
@@ -511,7 +511,7 @@
     "abyssLives": 10,
     "abyssGloryDuel": 25,
     "abyssGloryFour": 15,
-    "tartarusRound": 6,
+    "tartarusRound": 8,
     "boards": {
       "titanomachy_small": 11,
       "flood_small": 11,
