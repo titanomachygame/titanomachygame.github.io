@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>168 Cards &amp; 48 Divine Blessings | Titanomachy Wiki</title>
-  <meta name="description" content="Every card in Titanomachy: War of the Gods v3.3.1. 168 unique cards across 6 tiers (Copper, Silver, Gold, Platinum, Adamant, Divine) with Aether costs 1 to 10.">
+  <meta name="description" content="Every card in Titanomachy: War of the Gods v3.3.2. 168 unique cards for four factions, with Aether costs 1 to 10.">
   <link rel="canonical" href="https://titanomachygame.github.io/cards.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=331">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -14,21 +14,21 @@
   <div class="shell">
     <aside class="sidebar" id="wiki-sidebar"></aside>
     <main class="content">
-      <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>168 Cards &amp; Tiers</span></nav>
+      <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>168 Cards</span></nav>
       <h1 class="page-title">168 Cards &amp; Divine Blessings</h1>
-      <p class="page-lead">Every card in <strong>version 3.3.1</strong>, in the exact words you see in battle. Each faction has <strong>30 unique cards</strong> across five tiers (Copper to Adamant, costing 1 to 10 Aether) plus <strong>12 permanent Divine god blessings</strong> (48 in total). Used Copper, Silver and Gold cards cycle through <strong>Acheron</strong>; Platinum, Adamant and Divine cards leave after one use.</p>
+      <p class="page-lead">Every card in <strong>version 3.3.2</strong>, in the exact words you see in battle. Each faction has <strong>30 unique cards</strong> that cost 1 to 10 Aether plus <strong>12 permanent Divine god blessings</strong> (48 in total). Cards that cost up to 6 go to <strong>Acheron</strong> and return when your deck is empty. Cards that cost 7 or more, and the cards of the gods, work once in a war.</p>
 
       <h2>Browse All 168 Cards</h2>
       <div class="roster-controls" aria-label="Filter cards">
         <div class="filter-row" id="tier-filters">
-          <span class="filter-label">Tier</span>
+          <span class="filter-label">Cost</span>
           <button class="f-pill active" data-tier="all" type="button">All (168)</button>
-          <button class="f-pill" data-tier="C" type="button">Copper (44)</button>
-          <button class="f-pill" data-tier="S" type="button">Silver (36)</button>
-          <button class="f-pill" data-tier="G" type="button">Gold (20)</button>
-          <button class="f-pill" data-tier="P" type="button">Platinum (12)</button>
-          <button class="f-pill" data-tier="A" type="button">Adamant (8)</button>
-          <button class="f-pill" data-tier="D" type="button">Divine (48)</button>
+          <button class="f-pill" data-tier="C" type="button">1–2 Aether (44)</button>
+          <button class="f-pill" data-tier="S" type="button">3–4 Aether (36)</button>
+          <button class="f-pill" data-tier="G" type="button">5–6 Aether (20)</button>
+          <button class="f-pill" data-tier="P" type="button">7–8 Aether (12)</button>
+          <button class="f-pill" data-tier="A" type="button">9–10 Aether (8)</button>
+          <button class="f-pill" data-tier="D" type="button">Gods (48)</button>
         </div>
         <div class="filter-row" id="fac-filters">
           <span class="filter-label">Faction</span>
@@ -88,21 +88,21 @@
 
       countEl.textContent = `Showing ${list.length} of ${items.length} cards`;
       if (!list.length) {
-        grid.innerHTML = '<div class="callout" style="grid-column:1/-1">No cards match your filter. Try a different keyword, tier or faction.</div>';
+        grid.innerHTML = '<div class="callout" style="grid-column:1/-1">No cards match your filter. Try a different keyword, cost or faction.</div>';
         return;
       }
 
       grid.innerHTML = list.map(it => {
         const cls = it.fac ? `fac-${esc(it.fac)}` : '';
         const badges = [];
-        badges.push(`<span class="g-tag" style="${TIER_STYLE[it.tier] || ''}">${esc(it.tierName)}</span>`);
+        if (it.tier === 'D') badges.push(`<span class="g-tag" style="${TIER_STYLE.D}">God</span>`);
         if (it.fac) badges.push(`<span class="g-tag">${esc(FAC_LABEL[it.fac] || it.fac)}</span>`);
-        badges.push(`<span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">${it.cost} Aether</span>`);
+        badges.push(`<span class="g-tag" style="${TIER_STYLE[it.tier] || ''}">${it.cost} Aether</span>`);
         if (it.permanent) badges.push('<span class="g-tag" style="color:#4ec283;border-color:rgba(78,194,131,.4)">Rest of the war</span>');
         if (it.oneUse) badges.push('<span class="g-tag">One use</span>');
         if (it.customVfx) badges.push('<span class="g-tag">Custom VFX &amp; SFX</span>');
         const thumb = it.img
-          ? `<img class="comp-thumb" src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" width="58" height="58" data-lb-img="${esc(it.img)}" data-lb-cap="${esc(it.name)} (${esc(it.tierName)}, ${it.cost} Aether): ${esc(it.desc)}">`
+          ? `<img class="comp-thumb" src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" width="58" height="58" data-lb-img="${esc(it.img)}" data-lb-cap="${esc(it.name)} (${it.cost} Aether): ${esc(it.desc)}">`
           : '';
         return `
           <article class="comp-card ${cls}" id="card-${esc(it.id)}">

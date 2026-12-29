@@ -853,7 +853,7 @@
       "tier": "C",
       "tierName": "Copper",
       "cost": 1,
-      "desc": "If you win your next battle, the realm you take gets a Shield.",
+      "desc": "If you win your next battle, every realm of yours beside it gets a Shield.",
       "oneUse": false,
       "permanent": false,
       "customVfx": false,
