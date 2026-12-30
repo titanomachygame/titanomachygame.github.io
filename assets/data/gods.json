@@ -1,5 +1,5 @@
 {
-  "version": "3.3.0",
+  "version": "3.5.0",
   "factions": [
     {
       "id": "olympus",
@@ -591,7 +591,7 @@
       "name": "Hemera",
       "title": "Goddess of the Day",
       "color": "#fde047",
-      "power": "For the rest of the war: in your attacks, enemy Shields and Monuments do not protect.",
+      "power": "For the rest of the war: in your attacks, no Shield, Monument or bonus helps the enemy.",
       "divineCost": 8,
       "persona": "seer",
       "stats": [

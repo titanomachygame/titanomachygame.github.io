@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync the 17 realms, 4 provinces, monsters, Guardians, Duel maps (including The Flood), and v3.3.0 rules into wiki/assets/."""
+"""Sync the 17 realms, 4 provinces, monsters, Guardians, Duel maps (including The Flood), and v3.5.0 rules into wiki/assets/."""
 import json
 from gamedata import APP_DIR, WIKI_DIR, load, thumb, write
 
@@ -32,7 +32,7 @@ for n in raw["nodes"]:
     realms.append({
         "id": nid, "name": n["name"], "suit": n["suit"], "province": n["province"], "home": n.get("home"),
         "tartarus": bool(n.get("tartarus")), "x": n["x"], "y": n["y"], "traits": traits,
-        "start": n.get("home") or (home_prov.get(n["province"]) if nid in raw["free"] and nid not in gate else None),
+        "start": n.get("home"),  # since 3.5.0 a god starts with the Home alone
         "adj": list(raw["homes"].values()) if n.get("tartarus") else n["adj"],
         "monster": lair.get(nid), "guardian": gate[nid]["name"] if nid in gate else None,
         "small": small[nid]["name"] if nid in small else None,
@@ -49,13 +49,13 @@ for g in raw["guardians"]:
     })
 
 rules = {
-    "version": "3.3.0",
+    "version": "3.5.0",
     "goalDuel": int(chosen.get("goal", 100)),
     "goalFour": 80,
     "winGloryDuel": int(chosen.get("win", 8)),
     "winGloryFour": 4,
-    "smallLives": 3,
-    "smallGlory": int(chosen.get("small", 4)),
+    "smallLives": 2,  # every small monster on the boards of 3.5.0 is "tiny"
+    "smallGlory": int(chosen.get("tiny", 2)),
     "monsterLives": int(chosen.get("hBig", 4)),
     "monsterGlory": int(chosen.get("big", 8)),
     "gateLives": 7,
@@ -72,10 +72,10 @@ rules = {
 }
 
 write("map.json", {
-    "version": "3.3.0",
+    "version": "3.5.0",
     "provinces": [{**{k: p[k] for k in ("id", "name", "color", "nodes")}, "faction": home_prov.get(p["id"])} for p in raw["provinces"]],
     "realms": realms, "beasts": beasts, "rules": rules,
 })
 for n in ("map", "map_a", "map_b", "map_flood"):
     thumb(f"tita_{n}.webp", WIKI_DIR / "assets" / "img" / f"{n}.webp", 1280, 82)
-print(f"SYNCED MAP (v3.3.0): {len(realms)} realms, {len(raw['provinces'])} provinces, {len(beasts)} monsters, rules={rules}")
+print(f"SYNCED MAP (v3.5.0): {len(realms)} realms, {len(raw['provinces'])} provinces, {len(beasts)} monsters, rules={rules}")

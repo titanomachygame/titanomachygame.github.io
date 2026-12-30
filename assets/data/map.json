@@ -1,5 +1,5 @@
 {
-  "version": "3.3.0",
+  "version": "3.5.0",
   "provinces": [
     {
       "id": "heavens",
@@ -108,7 +108,7 @@
       "traits": [
         "Oracle"
       ],
-      "start": "olympus",
+      "start": null,
       "adj": [
         "olympus",
         "mycenae",
@@ -246,7 +246,7 @@
       "traits": [
         "Coastal"
       ],
-      "start": "prometheus",
+      "start": null,
       "adj": [
         "mycenae",
         "othrys",
@@ -364,7 +364,7 @@
       "traits": [
         "Coastal"
       ],
-      "start": "gaia",
+      "start": null,
       "adj": [
         "olympus",
         "thrace",
@@ -433,7 +433,7 @@
       "traits": [
         "Coastal"
       ],
-      "start": "titans",
+      "start": null,
       "adj": [
         "pontus",
         "othrys",
@@ -497,13 +497,13 @@
     }
   ],
   "rules": {
-    "version": "3.3.0",
+    "version": "3.5.0",
     "goalDuel": 80,
     "goalFour": 80,
     "winGloryDuel": 4,
     "winGloryFour": 4,
-    "smallLives": 3,
-    "smallGlory": 4,
+    "smallLives": 2,
+    "smallGlory": 2,
     "monsterLives": 4,
     "monsterGlory": 8,
     "gateLives": 7,

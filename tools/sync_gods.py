@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync the 4 factions and 48 gods (v3.3.0 permanent Divine blessings, titles, portraits) into wiki/assets/."""
+"""Sync the 4 factions and 48 gods (v3.5.0 permanent Divine blessings, titles, portraits) into wiki/assets/."""
 import json
 import shutil
 import subprocess
@@ -19,7 +19,7 @@ raw = load(
 )
 src_by_id = {p["id"]: p for p in raw["patrons"]}
 
-# Pull authoritative v3.3.0 48-god roster & permanent Divine blessings from aether/decks.js
+# Pull authoritative v3.5.0 48-god roster & permanent Divine blessings from aether/decks.js
 res = subprocess.run(
     [
         "node", "-e",
@@ -103,5 +103,5 @@ for g in aether_gods:
     })
 
 personas = [{"id": k, "name": v[0], "desc": v[1]} for k, v in raw["personas"].items()]
-write("gods.json", {"version": "3.3.0", "factions": factions, "personas": personas, "patrons": patrons})
-print(f"SYNCED GODS (v3.3.0): {len(factions)} factions, {len(patrons)} gods, imgs={sum(x.stat().st_size for x in OUT.glob('*.webp')) // 1024} KB")
+write("gods.json", {"version": "3.5.0", "factions": factions, "personas": personas, "patrons": patrons})
+print(f"SYNCED GODS (v3.5.0): {len(factions)} factions, {len(patrons)} gods, imgs={sum(x.stat().st_size for x in OUT.glob('*.webp')) // 1024} KB")
