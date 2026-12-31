@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync all 168 Aether Edition (v3.5.0) cards from aether/ into wiki/assets/."""
+"""Sync all 168 Aether Edition (v3.5.1) cards from aether/ into wiki/assets/."""
 import json
 import re
 import subprocess
@@ -83,7 +83,7 @@ for c in raw_cards:
     })
 
 write("cards.json", {
-    "version": "3.5.0",
+    "version": "3.5.1",
     "tiers": [{"id": k, "name": v} for k, v in TIER_NAME.items()],
     "cards": cards,
 })
@@ -92,4 +92,4 @@ by_tier = {}
 for c in cards:
     by_tier[c["tier"]] = by_tier.get(c["tier"], 0) + 1
 kb = sum(p.stat().st_size for p in OUT.glob("*.webp")) // 1024
-print(f"SYNCED CARDS (v3.5.0): total={len(cards)}, tiers={by_tier}, imgs={kb} KB")
+print(f"SYNCED CARDS (v3.5.1): total={len(cards)}, tiers={by_tier}, imgs={kb} KB")

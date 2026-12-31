@@ -1,12 +1,12 @@
 {
-  "version": "3.5.0",
+  "version": "3.5.1",
   "factions": [
     {
       "id": "olympus",
       "name": "The Olympians",
       "lead": "Wealth, Lightning & High Monuments",
       "color": "#f5c542",
-      "power": "30 unique Olympian cards & 12 permanent Divine blessings. Excels at Aether economy, targeted strikes, Shields, and Level IV Wonders.",
+      "power": "30 unique Olympian cards & 12 permanent Divine blessings. Excels at Aether economy, targeted strikes, Shields, and high Monuments.",
       "icon": "assets/img/gods/fac_olympus.webp"
     },
     {
@@ -159,7 +159,7 @@
       "name": "Hera",
       "title": "Queen of Olympus",
       "color": "#d8b4fe",
-      "power": "For the rest of the war: each of your Monuments gives +1 extra Glory every round.",
+      "power": "For the rest of the war: each of your Monuments gives +1 extra Glory every round, and all together they can give 6 instead of 4.",
       "divineCost": 8,
       "persona": "warrior",
       "stats": [

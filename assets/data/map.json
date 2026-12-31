@@ -1,5 +1,5 @@
 {
-  "version": "3.5.0",
+  "version": "3.5.1",
   "provinces": [
     {
       "id": "heavens",
@@ -497,7 +497,7 @@
     }
   ],
   "rules": {
-    "version": "3.5.0",
+    "version": "3.5.1",
     "goalDuel": 80,
     "goalFour": 80,
     "winGloryDuel": 4,
@@ -511,7 +511,7 @@
     "abyssLives": 10,
     "abyssGloryDuel": 25,
     "abyssGloryFour": 15,
-    "tartarusRound": 8,
+    "tartarusRound": 10,
     "boards": {
       "titanomachy_small": 11,
       "flood_small": 11,

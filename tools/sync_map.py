@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync the 17 realms, 4 provinces, monsters, Guardians, Duel maps (including The Flood), and v3.5.0 rules into wiki/assets/."""
+"""Sync the 17 realms, 4 provinces, monsters, Guardians, Duel maps (including The Flood), and v3.5.1 rules into wiki/assets/."""
 import json
 from gamedata import APP_DIR, WIKI_DIR, load, thumb, write
 
@@ -49,7 +49,7 @@ for g in raw["guardians"]:
     })
 
 rules = {
-    "version": "3.5.0",
+    "version": "3.5.1",
     "goalDuel": int(chosen.get("goal", 100)),
     "goalFour": 80,
     "winGloryDuel": int(chosen.get("win", 8)),
@@ -72,10 +72,10 @@ rules = {
 }
 
 write("map.json", {
-    "version": "3.5.0",
+    "version": "3.5.1",
     "provinces": [{**{k: p[k] for k in ("id", "name", "color", "nodes")}, "faction": home_prov.get(p["id"])} for p in raw["provinces"]],
     "realms": realms, "beasts": beasts, "rules": rules,
 })
 for n in ("map", "map_a", "map_b", "map_flood"):
     thumb(f"tita_{n}.webp", WIKI_DIR / "assets" / "img" / f"{n}.webp", 1280, 82)
-print(f"SYNCED MAP (v3.5.0): {len(realms)} realms, {len(raw['provinces'])} provinces, {len(beasts)} monsters, rules={rules}")
+print(f"SYNCED MAP (v3.5.1): {len(realms)} realms, {len(raw['provinces'])} provinces, {len(beasts)} monsters, rules={rules}")
