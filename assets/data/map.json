@@ -1,521 +1,893 @@
 {
-  "version": "3.5.1",
-  "provinces": [
+  "version": "4.0.0",
+  "boards": [
     {
-      "id": "heavens",
-      "name": "Northern Heavens",
-      "color": "#f5c542",
-      "nodes": [
-        "olympus",
-        "thrace",
-        "peneus",
-        "dodona"
+      "id": "titanomachy_small",
+      "name": "Titanomachy",
+      "img": "assets/img/map.webp",
+      "realms": [
+        {
+          "id": "olympus",
+          "name": "Mount Olympus",
+          "x": 21.5,
+          "y": 32,
+          "sea": false,
+          "home": "olympus",
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "thrace",
+            "dodona",
+            "peneus"
+          ],
+          "monster": null
+        },
+        {
+          "id": "thrace",
+          "name": "Thracian Peaks",
+          "x": 40,
+          "y": 34,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "olympus",
+            "aegean"
+          ],
+          "monster": {
+            "id": "wyrm",
+            "name": "Boreas Wyrm",
+            "lives": 2,
+            "glory": 2
+          }
+        },
+        {
+          "id": "dodona",
+          "name": "Oak of Dodona",
+          "x": 11,
+          "y": 47,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "olympus",
+            "delphi"
+          ],
+          "monster": {
+            "id": "sphinx",
+            "name": "Theban Sphinx",
+            "lives": 2,
+            "glory": 2
+          }
+        },
+        {
+          "id": "peneus",
+          "name": "Peneus Gorge",
+          "x": 31.5,
+          "y": 45,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": true,
+          "adj": [
+            "olympus"
+          ],
+          "monster": {
+            "id": "hydra",
+            "name": "Lernaean Hydra",
+            "lives": 2,
+            "glory": 2
+          }
+        },
+        {
+          "id": "delphi",
+          "name": "Delphic Crags",
+          "x": 8.5,
+          "y": 66,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "dodona",
+            "mycenae"
+          ],
+          "monster": {
+            "id": "python",
+            "name": "Python",
+            "lives": 5,
+            "glory": 5
+          }
+        },
+        {
+          "id": "mycenae",
+          "name": "Mycenae",
+          "x": 19,
+          "y": 84,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "delphi",
+            "corinth"
+          ],
+          "monster": {
+            "id": "typhon",
+            "name": "Typhon",
+            "lives": 10,
+            "glory": 10
+          }
+        },
+        {
+          "id": "corinth",
+          "name": "Isthmus of Corinth",
+          "x": 38.5,
+          "y": 82,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "mycenae",
+            "ida"
+          ],
+          "monster": {
+            "id": "chimera",
+            "name": "Chimera",
+            "lives": 5,
+            "glory": 5
+          }
+        },
+        {
+          "id": "thessaly",
+          "name": "Thessalian Plain",
+          "x": 64,
+          "y": 64,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": true,
+          "adj": [
+            "othrys"
+          ],
+          "monster": {
+            "id": "cerberus",
+            "name": "Cerberus",
+            "lives": 2,
+            "glory": 2
+          }
+        },
+        {
+          "id": "othrys",
+          "name": "Mount Othrys",
+          "x": 76.5,
+          "y": 87,
+          "sea": false,
+          "home": "titans",
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "euboea",
+            "ida",
+            "thessaly"
+          ],
+          "monster": null
+        },
+        {
+          "id": "ida",
+          "name": "Crete & Mt. Ida",
+          "x": 57,
+          "y": 88,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "corinth",
+            "othrys"
+          ],
+          "monster": {
+            "id": "minotaur",
+            "name": "Minotaur",
+            "lives": 2,
+            "glory": 2
+          }
+        },
+        {
+          "id": "tartarus",
+          "name": "Gates of Tartarus",
+          "x": 50.2,
+          "y": 58,
+          "sea": false,
+          "home": null,
+          "tartarus": true,
+          "safe": false,
+          "adj": [
+            "olympus",
+            "othrys"
+          ],
+          "monster": null
+        },
+        {
+          "id": "aegean",
+          "name": "Aegean Pelagos",
+          "x": 71,
+          "y": 27,
+          "sea": true,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "thrace",
+            "pontus"
+          ],
+          "monster": {
+            "id": "scylla",
+            "name": "Dread Scylla",
+            "lives": 5,
+            "glory": 5
+          }
+        },
+        {
+          "id": "pontus",
+          "name": "Shores of Okeanos",
+          "x": 86,
+          "y": 26,
+          "sea": true,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "aegean",
+            "cyclades"
+          ],
+          "monster": {
+            "id": "kraken",
+            "name": "Kraken",
+            "lives": 10,
+            "glory": 10
+          }
+        },
+        {
+          "id": "cyclades",
+          "name": "Cyclades Isles",
+          "x": 91.5,
+          "y": 49.5,
+          "sea": true,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "pontus",
+            "euboea"
+          ],
+          "monster": {
+            "id": "charybdis",
+            "name": "Charybdis",
+            "lives": 5,
+            "glory": 5
+          }
+        },
+        {
+          "id": "euboea",
+          "name": "Euboea Strait",
+          "x": 86,
+          "y": 70,
+          "sea": true,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "cyclades",
+            "othrys"
+          ],
+          "monster": {
+            "id": "karkinos",
+            "name": "Karkinos",
+            "lives": 2,
+            "glory": 2
+          }
+        }
       ],
-      "faction": "olympus"
+      "roads": [
+        [
+          "thrace",
+          "aegean",
+          55,
+          0
+        ]
+      ]
     },
     {
-      "id": "heartland",
-      "name": "Mortal Heartland",
-      "color": "#b56bff",
-      "nodes": [
-        "mycenae",
-        "delphi",
-        "corinth",
-        "parnassus"
+      "id": "flood_small",
+      "name": "The Flood",
+      "img": "assets/img/map_flood.webp",
+      "realms": [
+        {
+          "id": "olympus",
+          "name": "Drowned Olympus",
+          "x": 21.5,
+          "y": 32,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "dodona",
+            "thrace"
+          ],
+          "monster": {
+            "id": "typhon",
+            "name": "Typhon",
+            "lives": 10,
+            "glory": 10
+          }
+        },
+        {
+          "id": "thrace",
+          "name": "Thracian Isles",
+          "x": 40,
+          "y": 34,
+          "sea": true,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "olympus",
+            "aegean"
+          ],
+          "monster": {
+            "id": "wyrm",
+            "name": "Boreas Wyrm",
+            "lives": 5,
+            "glory": 5
+          }
+        },
+        {
+          "id": "dodona",
+          "name": "Last Oak of Dodona",
+          "x": 11,
+          "y": 47,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "delphi",
+            "olympus"
+          ],
+          "monster": {
+            "id": "python",
+            "name": "Python",
+            "lives": 5,
+            "glory": 5
+          }
+        },
+        {
+          "id": "delphi",
+          "name": "Delphic Cliffs",
+          "x": 8.5,
+          "y": 66,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "mycenae",
+            "dodona"
+          ],
+          "monster": {
+            "id": "chimera",
+            "name": "Chimera",
+            "lives": 2,
+            "glory": 2
+          }
+        },
+        {
+          "id": "mycenae",
+          "name": "Beacon of Mycenae",
+          "x": 19,
+          "y": 84,
+          "sea": false,
+          "home": "prometheus",
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "delphi",
+            "corinth",
+            "parnassus"
+          ],
+          "monster": null
+        },
+        {
+          "id": "parnassus",
+          "name": "Ark of Parnassus",
+          "x": 31,
+          "y": 66,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": true,
+          "adj": [
+            "mycenae"
+          ],
+          "monster": {
+            "id": "hydra",
+            "name": "Lernaean Hydra",
+            "lives": 2,
+            "glory": 2
+          }
+        },
+        {
+          "id": "corinth",
+          "name": "Sunken Isthmus",
+          "x": 38.5,
+          "y": 82,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "mycenae",
+            "ida"
+          ],
+          "monster": {
+            "id": "lion",
+            "name": "Nemean Lion",
+            "lives": 2,
+            "glory": 2
+          }
+        },
+        {
+          "id": "othrys",
+          "name": "Drowned Othrys",
+          "x": 76.5,
+          "y": 87,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "ida",
+            "euboea"
+          ],
+          "monster": {
+            "id": "cerberus",
+            "name": "Cerberus",
+            "lives": 10,
+            "glory": 10
+          }
+        },
+        {
+          "id": "ida",
+          "name": "Peaks of Crete",
+          "x": 57,
+          "y": 88,
+          "sea": false,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "corinth",
+            "othrys"
+          ],
+          "monster": {
+            "id": "minotaur",
+            "name": "Minotaur",
+            "lives": 5,
+            "glory": 5
+          }
+        },
+        {
+          "id": "tartarus",
+          "name": "The Maelstrom",
+          "x": 49.0,
+          "y": 59.5,
+          "sea": false,
+          "home": null,
+          "tartarus": true,
+          "safe": false,
+          "adj": [
+            "mycenae",
+            "pontus"
+          ],
+          "monster": null
+        },
+        {
+          "id": "aegean",
+          "name": "Stormy Aegean",
+          "x": 71,
+          "y": 27,
+          "sea": true,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "thrace",
+            "pontus"
+          ],
+          "monster": {
+            "id": "karkinos",
+            "name": "Karkinos",
+            "lives": 2,
+            "glory": 2
+          }
+        },
+        {
+          "id": "pontus",
+          "name": "Halls of Okeanos",
+          "x": 86,
+          "y": 26,
+          "sea": true,
+          "home": "gaia",
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "aegean",
+            "cyclades",
+            "thessaly"
+          ],
+          "monster": null
+        },
+        {
+          "id": "thessaly",
+          "name": "Thessalian Sea",
+          "x": 73,
+          "y": 63,
+          "sea": true,
+          "home": null,
+          "tartarus": false,
+          "safe": true,
+          "adj": [
+            "pontus"
+          ],
+          "monster": {
+            "id": "charybdis",
+            "name": "Charybdis",
+            "lives": 2,
+            "glory": 2
+          }
+        },
+        {
+          "id": "cyclades",
+          "name": "Lost Cyclades",
+          "x": 91.5,
+          "y": 49.5,
+          "sea": true,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "euboea",
+            "pontus"
+          ],
+          "monster": {
+            "id": "siren",
+            "name": "Siren Queen",
+            "lives": 2,
+            "glory": 2
+          }
+        },
+        {
+          "id": "euboea",
+          "name": "Euboea Narrows",
+          "x": 86,
+          "y": 70,
+          "sea": true,
+          "home": null,
+          "tartarus": false,
+          "safe": false,
+          "adj": [
+            "othrys",
+            "cyclades"
+          ],
+          "monster": {
+            "id": "kraken",
+            "name": "Kraken",
+            "lives": 5,
+            "glory": 5
+          }
+        }
       ],
-      "faction": "prometheus"
-    },
-    {
-      "id": "ironlands",
-      "name": "Volcanic Ironlands",
-      "color": "#ef3b39",
-      "nodes": [
-        "othrys",
-        "ida",
-        "euboea",
-        "thessaly"
-      ],
-      "faction": "titans"
-    },
-    {
-      "id": "pelagos",
-      "name": "Primordial Pelagos",
-      "color": "#1fc9c4",
-      "nodes": [
-        "pontus",
-        "cyclades",
-        "aegean",
-        "pelion"
-      ],
-      "faction": "gaia"
-    }
-  ],
-  "realms": [
-    {
-      "id": "olympus",
-      "name": "Mount Olympus",
-      "suit": "aether",
-      "province": "heavens",
-      "home": "olympus",
-      "tartarus": false,
-      "x": 21.5,
-      "y": 32,
-      "traits": [
-        "Home",
-        "Mountain Peak"
-      ],
-      "start": "olympus",
-      "adj": [
-        "thrace",
-        "aegean",
-        "dodona"
-      ],
-      "monster": null,
-      "guardian": null,
-      "small": null
-    },
-    {
-      "id": "thrace",
-      "name": "Thracian Peaks",
-      "suit": "aether",
-      "province": "heavens",
-      "home": null,
-      "tartarus": false,
-      "x": 40,
-      "y": 34,
-      "traits": [
-        "Monster lair",
-        "Mountain Peak"
-      ],
-      "start": null,
-      "adj": [
-        "olympus",
-        "aegean"
-      ],
-      "monster": "wyrm",
-      "guardian": null,
-      "small": null
-    },
-    {
-      "id": "dodona",
-      "name": "Oak of Dodona",
-      "suit": "aether",
-      "province": "heavens",
-      "home": null,
-      "tartarus": false,
-      "x": 11.5,
-      "y": 51,
-      "traits": [
-        "Oracle"
-      ],
-      "start": null,
-      "adj": [
-        "olympus",
-        "mycenae",
-        "delphi",
-        "peneus",
-        "parnassus"
-      ],
-      "monster": null,
-      "guardian": null,
-      "small": "Stymphalian Birds"
-    },
-    {
-      "id": "peneus",
-      "name": "Peneus Gorge",
-      "suit": "aether",
-      "province": "heavens",
-      "home": null,
-      "tartarus": false,
-      "x": 31.5,
-      "y": 45,
-      "traits": [
-        "Guardian"
-      ],
-      "start": null,
-      "adj": [
-        "aegean",
-        "dodona",
-        "pelion",
-        "parnassus"
-      ],
-      "monster": null,
-      "guardian": "Lernaean Hydra",
-      "small": null
-    },
-    {
-      "id": "parnassus",
-      "name": "Mount Parnassus",
-      "suit": "aether",
-      "province": "heartland",
-      "home": null,
-      "tartarus": false,
-      "x": 31,
-      "y": 66,
-      "traits": [
-        "Guardian",
-        "Mountain Peak"
-      ],
-      "start": null,
-      "adj": [
-        "dodona",
-        "peneus",
-        "thessaly",
-        "corinth"
-      ],
-      "monster": null,
-      "guardian": "Cerberus",
-      "small": null
-    },
-    {
-      "id": "thessaly",
-      "name": "Thessalian Plain",
-      "suit": "chthon",
-      "province": "ironlands",
-      "home": null,
-      "tartarus": false,
-      "x": 63,
-      "y": 68,
-      "traits": [
-        "Guardian"
-      ],
-      "start": null,
-      "adj": [
-        "pelion",
-        "parnassus",
-        "euboea",
-        "corinth"
-      ],
-      "monster": null,
-      "guardian": "Typhon",
-      "small": null
-    },
-    {
-      "id": "delphi",
-      "name": "Delphic Crags",
-      "suit": "aether",
-      "province": "heartland",
-      "home": null,
-      "tartarus": false,
-      "x": 8.5,
-      "y": 71,
-      "traits": [
-        "Monster lair",
-        "Oracle"
-      ],
-      "start": null,
-      "adj": [
-        "mycenae",
-        "dodona"
-      ],
-      "monster": "python",
-      "guardian": null,
-      "small": null
-    },
-    {
-      "id": "mycenae",
-      "name": "Mycenae",
-      "suit": "aether",
-      "province": "heartland",
-      "home": "prometheus",
-      "tartarus": false,
-      "x": 19,
-      "y": 84,
-      "traits": [
-        "Home"
-      ],
-      "start": "prometheus",
-      "adj": [
-        "delphi",
-        "dodona",
-        "corinth"
-      ],
-      "monster": null,
-      "guardian": null,
-      "small": null
-    },
-    {
-      "id": "corinth",
-      "name": "Isthmus of Corinth",
-      "suit": "aether",
-      "province": "heartland",
-      "home": null,
-      "tartarus": false,
-      "x": 38.5,
-      "y": 82,
-      "traits": [
-        "Coastal"
-      ],
-      "start": null,
-      "adj": [
-        "mycenae",
-        "othrys",
-        "ida",
-        "parnassus",
-        "thessaly"
-      ],
-      "monster": null,
-      "guardian": null,
-      "small": "Crommyonian Sow"
-    },
-    {
-      "id": "pelion",
-      "name": "Pelion Ridge",
-      "suit": "chthon",
-      "province": "pelagos",
-      "home": null,
-      "tartarus": false,
-      "x": 67,
-      "y": 44,
-      "traits": [
-        "Guardian",
-        "Mountain Peak",
-        "Coastal"
-      ],
-      "start": null,
-      "adj": [
-        "aegean",
-        "peneus",
-        "thessaly",
-        "euboea"
-      ],
-      "monster": null,
-      "guardian": "Kampe",
-      "small": null
-    },
-    {
-      "id": "othrys",
-      "name": "Mount Othrys",
-      "suit": "chthon",
-      "province": "ironlands",
-      "home": "titans",
-      "tartarus": false,
-      "x": 76.5,
-      "y": 87,
-      "traits": [
-        "Home",
-        "Mountain Peak"
-      ],
-      "start": "titans",
-      "adj": [
-        "ida",
-        "corinth",
-        "euboea"
-      ],
-      "monster": null,
-      "guardian": null,
-      "small": null
-    },
-    {
-      "id": "ida",
-      "name": "Crete & Mt. Ida",
-      "suit": "chthon",
-      "province": "ironlands",
-      "home": null,
-      "tartarus": false,
-      "x": 57,
-      "y": 88,
-      "traits": [
-        "Monster lair",
-        "Mountain Peak",
-        "Coastal"
-      ],
-      "start": null,
-      "adj": [
-        "othrys",
-        "corinth"
-      ],
-      "monster": "minotaur",
-      "guardian": null,
-      "small": null
-    },
-    {
-      "id": "tartarus",
-      "name": "Gates of Tartarus",
-      "suit": "chthon",
-      "province": null,
-      "home": null,
-      "tartarus": true,
-      "x": 49,
-      "y": 58,
-      "traits": [
-        "Tartarus"
-      ],
-      "start": null,
-      "adj": [
-        "olympus",
-        "othrys",
-        "pontus",
-        "mycenae"
-      ],
-      "monster": null,
-      "guardian": null,
-      "small": null
-    },
-    {
-      "id": "aegean",
-      "name": "Aegean Pelagos",
-      "suit": "pelagos",
-      "province": "pelagos",
-      "home": null,
-      "tartarus": false,
-      "x": 71,
-      "y": 27,
-      "traits": [
-        "Coastal"
-      ],
-      "start": null,
-      "adj": [
-        "olympus",
-        "thrace",
-        "pontus",
-        "peneus",
-        "pelion"
-      ],
-      "monster": null,
-      "guardian": null,
-      "small": "Karkinos"
-    },
-    {
-      "id": "pontus",
-      "name": "Shores of Okeanos",
-      "suit": "pelagos",
-      "province": "pelagos",
-      "home": "gaia",
-      "tartarus": false,
-      "x": 86,
-      "y": 26,
-      "traits": [
-        "Home",
-        "Coastal"
-      ],
-      "start": "gaia",
-      "adj": [
-        "cyclades",
-        "aegean",
-        "euboea"
-      ],
-      "monster": null,
-      "guardian": null,
-      "small": null
-    },
-    {
-      "id": "cyclades",
-      "name": "Cyclades Isles",
-      "suit": "pelagos",
-      "province": "pelagos",
-      "home": null,
-      "tartarus": false,
-      "x": 91.5,
-      "y": 49.5,
-      "traits": [
-        "Monster lair",
-        "Coastal"
-      ],
-      "start": null,
-      "adj": [
-        "pontus",
-        "euboea"
-      ],
-      "monster": "kraken",
-      "guardian": null,
-      "small": null
-    },
-    {
-      "id": "euboea",
-      "name": "Euboea Strait",
-      "suit": "pelagos",
-      "province": "ironlands",
-      "home": null,
-      "tartarus": false,
-      "x": 86,
-      "y": 70,
-      "traits": [
-        "Coastal"
-      ],
-      "start": null,
-      "adj": [
-        "pontus",
-        "othrys",
-        "cyclades",
-        "pelion",
-        "thessaly"
-      ],
-      "monster": null,
-      "guardian": null,
-      "small": "Wild Centaur"
+      "roads": [
+        [
+          "thrace",
+          "aegean",
+          55,
+          0
+        ]
+      ]
     }
   ],
   "beasts": [
     {
-      "id": "minotaur",
-      "name": "Minotaur of Crete",
-      "short": "Minotaur",
-      "lairId": "ida",
-      "homeFaction": "titans",
-      "lives": 4,
-      "prize": "+8 Glory",
-      "help": "+3 Aether",
-      "helpDesc": "Slaying this monster grants +8 Glory and opens its realm.",
-      "img": "assets/img/beasts/bound_minotaur.webp"
+      "id": "wyrm",
+      "name": "Boreas Wyrm",
+      "img": "assets/img/beasts/port_wyrm.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Thracian Peaks",
+          "lives": 2,
+          "glory": 2
+        },
+        {
+          "board": "The Flood",
+          "realm": "Thracian Isles",
+          "lives": 5,
+          "glory": 5
+        }
+      ]
     },
     {
-      "id": "python",
-      "name": "Python of Delphi",
-      "short": "Python",
-      "lairId": "delphi",
-      "homeFaction": "prometheus",
-      "lives": 4,
-      "prize": "+8 Glory",
-      "help": "+1 to your dice when you attack",
-      "helpDesc": "Slaying this monster grants +8 Glory and opens its realm.",
-      "img": "assets/img/beasts/bound_python.webp"
+      "id": "cerberus",
+      "name": "Cerberus",
+      "img": "assets/img/beasts/port_cerberus.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Thessalian Plain",
+          "lives": 2,
+          "glory": 2
+        },
+        {
+          "board": "The Flood",
+          "realm": "Drowned Othrys",
+          "lives": 10,
+          "glory": 10
+        }
+      ]
+    },
+    {
+      "id": "charybdis",
+      "name": "Charybdis",
+      "img": "assets/img/beasts/port_charybdis.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Cyclades Isles",
+          "lives": 5,
+          "glory": 5
+        },
+        {
+          "board": "The Flood",
+          "realm": "Thessalian Sea",
+          "lives": 2,
+          "glory": 2
+        }
+      ]
+    },
+    {
+      "id": "chimera",
+      "name": "Chimera",
+      "img": "assets/img/beasts/port_chimera.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Isthmus of Corinth",
+          "lives": 5,
+          "glory": 5
+        },
+        {
+          "board": "The Flood",
+          "realm": "Delphic Cliffs",
+          "lives": 2,
+          "glory": 2
+        }
+      ]
+    },
+    {
+      "id": "karkinos",
+      "name": "Karkinos",
+      "img": "assets/img/beasts/port_karkinos.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Euboea Strait",
+          "lives": 2,
+          "glory": 2
+        },
+        {
+          "board": "The Flood",
+          "realm": "Stormy Aegean",
+          "lives": 2,
+          "glory": 2
+        }
+      ]
+    },
+    {
+      "id": "hydra",
+      "name": "Lernaean Hydra",
+      "img": "assets/img/beasts/port_hydra.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Peneus Gorge",
+          "lives": 2,
+          "glory": 2
+        },
+        {
+          "board": "The Flood",
+          "realm": "Ark of Parnassus",
+          "lives": 2,
+          "glory": 2
+        }
+      ]
+    },
+    {
+      "id": "minotaur",
+      "name": "Minotaur",
+      "img": "assets/img/beasts/port_minotaur.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Crete & Mt. Ida",
+          "lives": 2,
+          "glory": 2
+        },
+        {
+          "board": "The Flood",
+          "realm": "Peaks of Crete",
+          "lives": 5,
+          "glory": 5
+        }
+      ]
+    },
+    {
+      "id": "lion",
+      "name": "Nemean Lion",
+      "img": "assets/img/beasts/port_lion.webp",
+      "lairs": [
+        {
+          "board": "The Flood",
+          "realm": "Sunken Isthmus",
+          "lives": 2,
+          "glory": 2
+        }
+      ]
+    },
+    {
+      "id": "siren",
+      "name": "Siren Queen",
+      "img": "assets/img/beasts/port_siren.webp",
+      "lairs": [
+        {
+          "board": "The Flood",
+          "realm": "Lost Cyclades",
+          "lives": 2,
+          "glory": 2
+        }
+      ]
+    },
+    {
+      "id": "sphinx",
+      "name": "Theban Sphinx",
+      "img": "assets/img/beasts/port_sphinx.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Oak of Dodona",
+          "lives": 2,
+          "glory": 2
+        }
+      ]
+    },
+    {
+      "id": "scylla",
+      "name": "Dread Scylla",
+      "img": "assets/img/beasts/port_scylla.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Aegean Pelagos",
+          "lives": 5,
+          "glory": 5
+        }
+      ]
     },
     {
       "id": "kraken",
-      "name": "Kraken of the Cyclades",
-      "short": "Kraken",
-      "lairId": "cyclades",
-      "homeFaction": "gaia",
-      "lives": 4,
-      "prize": "+8 Glory",
-      "help": "+1 troop at Home",
-      "helpDesc": "Slaying this monster grants +8 Glory and opens its realm.",
-      "img": "assets/img/beasts/bound_kraken.webp"
+      "name": "Kraken",
+      "img": "assets/img/beasts/port_kraken.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Shores of Okeanos",
+          "lives": 10,
+          "glory": 10
+        },
+        {
+          "board": "The Flood",
+          "realm": "Euboea Narrows",
+          "lives": 5,
+          "glory": 5
+        }
+      ]
     },
     {
-      "id": "wyrm",
-      "name": "Boreas Wyrm",
-      "short": "Wyrm",
-      "lairId": "thrace",
-      "homeFaction": "olympus",
-      "lives": 4,
-      "prize": "+8 Glory",
-      "help": "+2 Aether, +1 Fracture",
-      "helpDesc": "Slaying this monster grants +8 Glory and opens its realm.",
-      "img": "assets/img/beasts/bound_wyrm.webp"
+      "id": "python",
+      "name": "Python",
+      "img": "assets/img/beasts/port_python.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Delphic Crags",
+          "lives": 5,
+          "glory": 5
+        },
+        {
+          "board": "The Flood",
+          "realm": "Last Oak of Dodona",
+          "lives": 5,
+          "glory": 5
+        }
+      ]
+    },
+    {
+      "id": "typhon",
+      "name": "Typhon",
+      "img": "assets/img/beasts/port_typhon.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Mycenae",
+          "lives": 10,
+          "glory": 10
+        },
+        {
+          "board": "The Flood",
+          "realm": "Drowned Olympus",
+          "lives": 10,
+          "glory": 10
+        }
+      ]
+    },
+    {
+      "id": "cetus",
+      "name": "Cetus",
+      "img": "assets/img/beasts/port_cetus.webp",
+      "lairs": [
+        {
+          "board": "The Flood",
+          "realm": "The Maelstrom",
+          "lives": 20,
+          "glory": 20
+        }
+      ]
+    },
+    {
+      "id": "abyss",
+      "name": "The Abyss Lord",
+      "img": "assets/img/beasts/port_abyss.webp",
+      "lairs": [
+        {
+          "board": "Titanomachy",
+          "realm": "Gates of Tartarus",
+          "lives": 20,
+          "glory": 20
+        }
+      ]
     }
   ],
   "rules": {
-    "version": "3.5.1",
-    "goalDuel": 80,
-    "goalFour": 80,
-    "winGloryDuel": 4,
-    "winGloryFour": 4,
-    "smallLives": 2,
-    "smallGlory": 2,
-    "monsterLives": 4,
-    "monsterGlory": 8,
-    "gateLives": 7,
-    "gateGlory": 8,
-    "abyssLives": 10,
-    "abyssGloryDuel": 25,
-    "abyssGloryFour": 15,
-    "tartarusRound": 10,
-    "boards": {
-      "titanomachy_small": 11,
-      "flood_small": 11,
-      "four": 17
-    }
+    "goal": 50,
+    "win": 2,
+    "raze": 1,
+    "start": 10,
+    "carry": 5,
+    "marches": 3,
+    "march": 2,
+    "rolls": 5,
+    "full": 20,
+    "b1": 1,
+    "b2": 3,
+    "b3": 6,
+    "tart": 12,
+    "hAbyss": 20,
+    "abyss": 20,
+    "recMax": 2
   }
 }

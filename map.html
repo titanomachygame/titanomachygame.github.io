@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Map, 17 Realms &amp; 4 Monsters | Titanomachy Wiki</title>
-  <meta name="description" content="Interactive map of the 17 realms in Titanomachy: War of the Gods. See borders, starting realms, the two Duel maps, the monsters, the Guardians, and what happens when Tartarus opens.">
+  <title>The Two War Maps &amp; Monsters | Titanomachy Wiki</title>
+  <meta name="description" content="Interactive war maps of Titanomachy: War of the Gods. Titanomachy and The Flood, 15 realms each, with every road, every monster and the gates of Tartarus.">
   <link rel="canonical" href="https://titanomachygame.github.io/map.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png?v=331">
   <link rel="stylesheet" href="assets/wiki.css">
@@ -14,90 +14,33 @@
   <div class="shell">
     <aside class="sidebar" id="wiki-sidebar"></aside>
     <main class="content">
-      <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>Map &amp; 17 Realms</span></nav>
-      <h1 class="page-title">Map, 17 Realms &amp; 4 Monsters</h1>
-      <p class="page-lead">Greece is split into <strong>17 realms</strong>: four Provinces of four realms, and Tartarus in the middle. Tap a pin to see who starts there and where you can march.</p>
+      <nav class="breadcrumbs"><a href="index.html">Wiki</a> <span>/</span> <span>The Two War Maps</span></nav>
+      <h1 class="page-title">The Two War Maps</h1>
+      <p class="page-lead">Every war is one god against one, on a map of <strong>15 realms</strong>. Both sides are the same: two roads join the Homes, and one safe realm stands behind each Home. Choose a map and tap a realm to see its roads and its monster.</p>
 
-      <h2>Interactive Map</h2>
+      <div class="roster-controls" aria-label="Choose a map"><div class="filter-row" id="board-filters"></div></div>
       <div class="map-stage-wrap">
-        <div class="map-stage" id="map-stage">
-          <img src="assets/img/map.webp" alt="Titanomachy 17-realm strategic map" width="1280" height="720">
-        </div>
+        <div class="map-stage" id="map-stage"><img id="map-img" src="assets/img/map.webp" alt="War map with 15 realms" width="1280" height="720"></div>
       </div>
+      <section class="realm-inspector" id="realm-inspector" aria-live="polite"><div class="inspector-top"><h3>Tap a realm on the map</h3></div></section>
 
-      <section class="realm-inspector" id="realm-inspector" aria-live="polite">
-        <div class="inspector-top">
-          <h3>Select a Realm on the Map</h3>
-        </div>
-        <p style="margin:0;color:var(--text-dim);font-size:13.5px">Loading 17 realms…</p>
-      </section>
+      <h2>The Roads</h2>
+      <p>On each of the two roads between the Homes you meet monsters with <strong>2, 5, 10, 5 and 2 lives</strong>, in this order. Their Glory is as much as their lives, and their wounds stay, so you can weaken one and finish it on a later turn.</p>
 
-      <h2 id="duel-maps">Duel Boards &amp; Four Gods Mode</h2>
-      <p><strong>Version 3.5.1</strong> features two focused <strong>11-realm Duel boards</strong> — <em>Titanomachy</em> (Olympians vs Titans, with the Gates of Tartarus at the center) and <em>The Flood</em> (Primordials vs Heroes, with The Maelstrom at the center) — plus the full <strong>17-realm Four Gods board</strong> of each, where all four factions battle at once. In a Duel the winner of the first roll picks one of four corners for the Home, and the rival starts opposite. The routes are equally long for both sides.</p>
-      <div class="gallery-grid">
-        <button class="gallery-item" type="button" data-lightbox="assets/img/map.webp" data-caption="Titanomachy &amp; Four Gods: 17 realms centered on Tartarus">
-          <img src="assets/img/map.webp" alt="Titanomachy and Four Gods map with Mount Olympus, Mount Othrys and Tartarus" loading="lazy" width="1280" height="720">
-          <div class="gallery-cap">Titanomachy Duel &amp; Four Gods (17 realms)</div>
-        </button>
-        <button class="gallery-item" type="button" data-lightbox="assets/img/map_flood.webp" data-caption="The Flood: Primordials vs Heroes around The Maelstrom">
-          <img src="assets/img/map_flood.webp" alt="The Flood map with Drowned Olympus, Halls of Okeanos and The Maelstrom" loading="lazy" width="1280" height="720">
-          <div class="gallery-cap">The Flood Duel: Primordials vs Heroes (The Maelstrom)</div>
-        </button>
-      </div>
+      <h2>Behind Your Home</h2>
+      <p>One realm stands behind each Home, with no other road and a monster of 2 lives. A rival reaches it only through that Home, and no flying army lands there. It is the safest place for your Oracle.</p>
 
-      <h2>The Four Provinces</h2>
-      <p>Each people has its Home in one Province. In Four Gods it starts with its Home alone. A small monster, a big monster and a Guardian of Tartarus hold the other three realms.</p>
-      <div class="faction-grid" id="provinces-grid"></div>
+      <h2>Tartarus &amp; The Maelstrom</h2>
+      <p>The center is closed until <strong>round 12</strong>. Then only an army in a Home can march there. The <strong>Abyss Lord</strong> in Tartarus and <strong>Cetus</strong> in The Maelstrom have <strong>20 lives</strong> and give <strong>20 Glory</strong>. In a war where you must <em>hold</em> Tartarus, the realm itself is the prize.</p>
 
-      <h2>Acheron (Your Discard &amp; Cycle)</h2>
-      <p>The river <strong>Acheron</strong> on the edge of the board holds your played and discarded Copper, Silver and Gold cards. Whenever your deck runs empty, Acheron shuffles back into your deck — while Platinum, Adamant and Divine cards leave the war after one use. Browse all <a href="cards.html">168 cards</a>.</p>
+      <h2>Acheron</h2>
+      <p>The river on the edge of the map keeps your used cards that cost up to 6 Aether. When your deck is empty, they return to it. Cards that cost 7 or 9, and the cards of the gods, work once in a war. See all <a href="cards.html">168 cards</a>.</p>
 
-      <h2>Tartarus &amp; The Maelstrom Finale</h2>
-      <p>The center of the board — the <strong>Gates of Tartarus</strong> (or <strong>The Maelstrom</strong> on The Flood board) — is sealed at the start of the war. On <strong>Round 10</strong> it opens with a conquest finale: gates link it directly to every Home, and its lord wakes with <strong>10 lives</strong>: the <strong>Abyss Lord</strong> in Tartarus, the sea monster <strong>Cetus</strong> in the Maelstrom. Slaying either awards <strong>+25 Glory in a Duel</strong> (+15 in Four Gods).</p>
-
-      <h2>The Four Guardians</h2>
-      <p>In <strong>Four Gods</strong> mode, four Guardians stand around Tartarus: the <strong>Lernaean Hydra</strong> holds Peneus Gorge, <strong>Cerberus</strong> Mount Parnassus, <strong>Kampe</strong> Pelion Ridge and <strong>Typhon</strong> the Thessalian Plain. Each has 7 lives and awards <strong>+8 Glory</strong> when slain.</p>
-
-      <h2>The Four Gate Bosses</h2>
-      <p>In a <strong>Duel</strong>, a Gate Boss guards each corner where no god has a Home: the <strong>Chimera</strong> on Mount Olympus, <strong>Bronze Talos</strong> on Mount Othrys, the <strong>Theban Sphinx</strong> in Mycenae and <strong>Charybdis</strong> on the Shores of Okeanos. Each has 7 lives and awards <strong>+8 Glory</strong> when slain.</p>
-
-      <h2>Small &amp; Big Monsters</h2>
-      <p>Small monsters (such as the Stymphalian Birds, Crommyonian Sow, Karkinos and Wild Centaur) have <strong>2 lives</strong> and grant <strong>+2 Glory</strong>. Big monsters (Boreas Wyrm, Minotaur, Kraken, Python, Nemean Lion, Giant Geryon, Siren Queen and Dread Scylla) have <strong>4 lives</strong> and grant <strong>+8 Glory</strong> when slain, keeping their wounds between battles.</p>
-
-      <h2 id="the-four-monsters">The Great Monsters</h2>
-      <p>Every monster keeps its wounds between battles, so you can weaken it and finish it on a later turn. Slaying a great monster awards <strong>+8 Glory</strong> and clears its realm for your armies and Monuments.</p>
+      <h2 id="the-four-monsters">The Monsters</h2>
       <div class="beast-grid" id="beasts-grid"></div>
 
-      <h2>All 17 Realms Reference</h2>
-      <div class="roster-controls" aria-label="Filter realms">
-        <div class="filter-row" id="prov-filters">
-          <span class="filter-label">Province</span>
-          <button class="f-pill active" data-prov="all" type="button">All (17)</button>
-          <button class="f-pill" data-prov="heavens" type="button">Northern Heavens</button>
-          <button class="f-pill" data-prov="heartland" type="button">Mortal Heartland</button>
-          <button class="f-pill" data-prov="ironlands" type="button">Volcanic Ironlands</button>
-          <button class="f-pill" data-prov="pelagos" type="button">Primordial Pelagos</button>
-        </div>
-        <div class="filter-row" id="trait-filters">
-          <span class="filter-label">Trait</span>
-          <button class="f-pill active" data-trait="all" type="button">All Traits</button>
-          <button class="f-pill" data-trait="Home" type="button">🏛️ Home</button>
-          <button class="f-pill" data-trait="Monster lair" type="button">🐉 Monster lair</button>
-          <button class="f-pill" data-trait="Guardian" type="button">🛡️ Guardian</button>
-          <button class="f-pill" data-trait="Coastal" type="button">🌊 Coastal</button>
-          <button class="f-pill" data-trait="Mountain" type="button">⛰️ Mountain Peak</button>
-          <button class="f-pill" data-trait="Oracle" type="button">👁️ Oracle</button>
-        </div>
-      </div>
-
-      <div class="wiki-table-wrap">
-        <table class="wiki-table">
-          <thead>
-            <tr><th>Realm</th><th>Province</th><th>Type</th><th>At the start</th><th>Traits</th></tr>
-          </thead>
-          <tbody id="realms-tbody"></tbody>
-        </table>
-      </div>
+      <h2>All Realms</h2>
+      <div class="wiki-table-wrap"><table class="wiki-table"><thead><tr><th>Realm</th><th>At the start</th><th>Roads to</th></tr></thead><tbody id="realms-tbody"></tbody></table></div>
 
       <footer class="wiki-footer">
         <span>Next: <a href="cards.html">Cards &amp; Divine Vault →</a></span>
@@ -110,197 +53,47 @@
   <script src="assets/wiki.js"></script>
   <script>
   (() => {
-    const SUIT_LABEL = { aether: 'Sky', chthon: 'Earth', pelagos: 'Sea' };
-    const FAC_LABEL = { olympus: 'Olympians', titans: 'Titans', gaia: 'Primordials', prometheus: 'Prometheus & Heroes' };
+    const FAC = { olympus: 'Olympians', titans: 'Titans', gaia: 'Primordials', prometheus: 'Heroes' };
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-    const stage = document.getElementById('map-stage');
-    const inspector = document.getElementById('realm-inspector');
-    const provGrid = document.getElementById('provinces-grid');
-    const beastsGrid = document.getElementById('beasts-grid');
-    const tbody = document.getElementById('realms-tbody');
-
-    const startOf = (r) => r.tartarus ? 'Closed at the start' : r.monster ? 'Monster' : r.small ? 'Small monster: ' + r.small : r.guardian ? 'Guardian: ' + r.guardian : FAC_LABEL[r.start];
-    let realms = [], provinces = [], beasts = [];
-    let byId = {}, provById = {}, beastById = {};
-    let selectedId = 'olympus';
-    const filter = { prov: 'all', trait: 'all' };
-
-    const selectRealm = (id, scrollToMap = false) => {
-      const r = byId[id];
-      if (!r) return;
-      selectedId = id;
-      const adjSet = new Set(r.tartarus ? ['olympus', 'othrys', 'pontus', 'mycenae'] : r.adj);
-
-      stage.querySelectorAll('.map-pin').forEach(pin => {
-        const pid = pin.dataset.id;
-        pin.classList.toggle('is-selected', pid === id);
-        pin.classList.toggle('is-adj', adjSet.has(pid));
-      });
-
-      const pv = provById[r.province];
-      const beast = r.monster ? beastById[r.monster] : null;
-      const adjList = r.tartarus
-        ? ['olympus', 'othrys', 'pontus', 'mycenae']
-        : r.adj;
-
-      inspector.innerHTML = `
-        <div class="inspector-top">
-          <h3>${esc(r.name)}</h3>
-          <div class="chip-row" style="margin:0">
-            ${pv ? `<span class="g-tag">${esc(pv.name)}</span>` : ''}
-            <span class="g-tag">${esc(SUIT_LABEL[r.suit] || r.suit)}</span>
-            <span class="g-tag" style="color:var(--gold-bright);border-color:var(--border-gold)">${esc(startOf(r))}</span>
-          </div>
-        </div>
-        <p style="margin:0 0 8px;color:var(--text);font-size:14px">${r.tartarus ? 'No Monument can be built here.' : r.home ? 'A Home. It starts with a level I Monument.' : 'Build a Monument here to earn Glory every round: 1, 2 or 3, as much as its level.'}</p>
-        ${beast ? `<p style="margin:0 0 8px;color:#f08a7a;font-size:13px"><strong>Monster:</strong> <a href="#beast-${esc(beast.id)}">${esc(beast.name)}</a>, ${beast.lives} lives. Slay it for ${esc(beast.prize)}.</p>` : ''}
-        <div class="chip-row">
-          ${r.traits.map(t => `<span class="g-tag">${esc(t)}</span>`).join('')}
-        </div>
-        <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)">
-          <strong>${r.tartarus ? 'Gates, once Tartarus opens:' : 'Neighbouring realms:'}</strong>
-          <div class="chip-row">
-            ${adjList.map(aid => `<button class="adj-btn" type="button" data-jump="${esc(aid)}">${esc(byId[aid]?.name || aid)}</button>`).join('')}
-          </div>
-        </div>
-      `;
-
-      if (scrollToMap) {
-        stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+    const $ = (id) => document.getElementById(id);
+    const stage = $('map-stage'), box = $('realm-inspector'), tbody = $('realms-tbody');
+    let boards = [], board = null, byId = {}, sel = '', rules = {};
+    const startOf = (r) => r.home ? `Home of the ${FAC[r.home]}, with Walls` : r.tartarus ? `Closed until round ${rules.tart}` : `${r.monster.name}, ${r.monster.lives} lives`;
+    const pick = (id, go) => {
+      const r = byId[id]; if (!r) return; sel = id; const near = new Set(r.adj);
+      stage.querySelectorAll('.map-pin').forEach((p) => { p.classList.toggle('is-selected', p.dataset.id === id); p.classList.toggle('is-adj', near.has(p.dataset.id)); });
+      const tags = [r.sea && 'Sea realm', r.safe && 'Behind a Home', r.home && 'Home'].filter(Boolean);
+      const line = r.home ? `The ${FAC[r.home]} begin here with ${rules.start} troops and Walls.` : r.tartarus ? `${board.id === 'flood_small' ? 'Cetus' : 'The Abyss Lord'} waits here with ${rules.hAbyss} lives and ${rules.abyss} Glory. Nothing can be built here.` : `Slay ${r.monster.name} (${r.monster.lives} lives) for ${r.monster.glory} Glory, then build here.`;
+      box.innerHTML = `<div class="inspector-top"><h3>${esc(r.name)}</h3><div class="chip-row" style="margin:0">${tags.map((t) => `<span class="g-tag">${t}</span>`).join('')}</div></div>
+        <p style="margin:0 0 8px;color:var(--text);font-size:14px">${esc(line)}</p>
+        <div style="margin-top:10px;font-size:12.5px;color:var(--text-muted)"><strong>${r.tartarus ? 'Armies march here from:' : 'Roads to:'}</strong><div class="chip-row">${r.adj.map((a) => `<button class="adj-btn" type="button" data-jump="${esc(a)}">${esc(byId[a].name)}</button>`).join('')}</div></div>`;
+      if (go) stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
-
-    const renderTable = () => {
-      const list = realms.filter(r => {
-        if (filter.prov !== 'all' && r.province !== filter.prov) return false;
-        if (filter.trait !== 'all' && !r.traits.some(t => t.includes(filter.trait))) return false;
-        return true;
+    const show = (id, first) => {
+      board = boards.find((b) => b.id === id) || boards[0]; byId = Object.fromEntries(board.realms.map((r) => [r.id, r]));
+      $('board-filters').innerHTML = boards.map((b) => `<button class="f-pill${b === board ? ' active' : ''}" type="button" data-board="${b.id}">${esc(b.name)}</button>`).join('');
+      $('map-img').src = board.img; $('map-img').alt = `${board.name}, war map with 15 realms`;
+      stage.querySelectorAll('.map-pin,.map-roads').forEach((e) => e.remove());
+      const seen = new Set(), bend = (a, b) => (board.roads.find((c) => (c[0] === a && c[1] === b) || (c[0] === b && c[1] === a)) || []).slice(2);
+      const roads = board.realms.filter((r) => !r.tartarus).flatMap((r) => r.adj.map((a) => { const k = [r.id, a].sort().join(); if (seen.has(k)) return ''; seen.add(k); const o = byId[a], c = bend(r.id, a), m = [(r.x + o.x) / 2, (r.y + o.y) / 2]; return `<path d="M${r.x} ${r.y} Q${c.length ? c[0] : m[0]} ${c.length ? c[1] : m[1]} ${o.x} ${o.y}"/>`; }));
+      stage.insertAdjacentHTML('beforeend', `<svg class="map-roads" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#f5d48a;stroke-opacity:.75" aria-hidden="true">${roads.join('').replace(/<path /g, '<path vector-effect="non-scaling-stroke" stroke-width="2.5" ')}</svg>`);
+      board.realms.forEach((r) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'map-pin' + (r.home ? ' is-home' : '') + (r.tartarus ? ' is-tartarus' : ''); b.dataset.id = r.id; b.style.left = r.x + '%'; b.style.top = r.y + '%'; b.title = r.name;
+        b.innerHTML = `${r.home ? rules.start : r.tartarus ? rules.hAbyss : r.monster.lives}<span class="map-pin-label">${esc(r.name)}</span>`; b.onclick = () => pick(r.id); stage.appendChild(b);
       });
-      tbody.innerHTML = list.map(r => {
-        const pv = provById[r.province];
-        return `
-          <tr id="realm-${esc(r.id)}">
-            <td><strong><a href="#realm-${esc(r.id)}" data-pick="${esc(r.id)}">${esc(r.name)}</a></strong></td>
-            <td>${esc(pv ? pv.name : 'None')}</td>
-            <td>${esc(SUIT_LABEL[r.suit] || r.suit)}</td>
-            <td>${esc(startOf(r))}</td>
-            <td><div class="chip-row" style="margin:0">${r.traits.map(t => `<span class="g-tag">${esc(t)}</span>`).join('')}</div></td>
-          </tr>
-        `;
-      }).join('');
+      tbody.innerHTML = board.realms.map((r) => `<tr id="realm-${esc(r.id)}"><td><strong><a href="#" data-pick="${esc(r.id)}">${esc(r.name)}</a></strong></td><td>${esc(startOf(r))}</td><td>${r.tartarus ? 'Only from the Homes, once it opens' : esc(r.adj.map((a) => byId[a].name).join(', '))}</td></tr>`).join('');
+      pick(board.realms.find((r) => r.home).id);
     };
-
-    inspector.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-jump]');
-      if (btn) selectRealm(btn.dataset.jump, false);
+    $('board-filters').addEventListener('click', (e) => { const b = e.target.closest('[data-board]'); if (b) show(b.dataset.board); });
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-jump]'); if (b) pick(b.dataset.jump); });
+    tbody.addEventListener('click', (e) => { const a = e.target.closest('[data-pick]'); if (a) { e.preventDefault(); pick(a.dataset.pick, true); } });
+    $('beasts-grid').addEventListener('click', (e) => { const i = e.target.closest('[data-lb-img]'), lb = document.querySelector('.lightbox'); if (!i || !lb) return; lb.querySelector('img').src = i.dataset.lbImg; lb.querySelector('.lightbox-cap').textContent = i.dataset.lbCap; lb.classList.add('open'); });
+    fetch('assets/data/map.json').then((r) => r.json()).then((d) => {
+      boards = d.boards; rules = d.rules;
+      $('beasts-grid').innerHTML = d.beasts.map((b) => `<article class="beast-card" id="beast-${esc(b.id)}"><img class="beast-art" src="${esc(b.img)}" alt="${esc(b.name)}" loading="lazy" data-lb-img="${esc(b.img)}" data-lb-cap="${esc(b.name)}"><div class="beast-body"><h3>${esc(b.name)}</h3>${b.lairs.map((l) => `<div class="beast-rule"><strong>${esc(l.board)}:</strong> ${esc(l.realm)}, ${l.lives} lives, ${l.glory} Glory.</div>`).join('')}</div></article>`).join('');
+      show(location.hash === '#the-flood' ? 'flood_small' : 'titanomachy_small');
+      if (location.hash.startsWith('#realm-')) pick(location.hash.slice(7), true);
     });
-
-    tbody.addEventListener('click', (e) => {
-      const a = e.target.closest('[data-pick]');
-      if (!a) return;
-      e.preventDefault();
-      selectRealm(a.dataset.pick, true);
-    });
-
-    document.getElementById('prov-filters').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-prov]');
-      if (!btn) return;
-      filter.prov = btn.dataset.prov;
-      document.querySelectorAll('#prov-filters .f-pill').forEach(b => b.classList.toggle('active', b === btn));
-      renderTable();
-    });
-
-    document.getElementById('trait-filters').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-trait]');
-      if (!btn) return;
-      filter.trait = btn.dataset.trait;
-      document.querySelectorAll('#trait-filters .f-pill').forEach(b => b.classList.toggle('active', b === btn));
-      renderTable();
-    });
-
-    beastsGrid.addEventListener('click', (e) => {
-      const img = e.target.closest('[data-lb-img]');
-      if (!img) return;
-      const lb = document.querySelector('.lightbox');
-      if (!lb) return;
-      lb.querySelector('img').src = img.dataset.lbImg;
-      lb.querySelector('.lightbox-cap').textContent = img.dataset.lbCap || '';
-      lb.classList.add('open');
-    });
-
-    const handleHash = () => {
-      if (location.hash.startsWith('#realm-')) {
-        const rid = location.hash.slice(7);
-        if (byId[rid]) selectRealm(rid, true);
-      } else if (location.hash.startsWith('#beast-')) {
-        const el = document.getElementById(location.hash.slice(1));
-        if (el) {
-          document.querySelectorAll('.beast-card.highlight').forEach(x => x.classList.remove('highlight'));
-          el.classList.add('highlight');
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      }
-    };
-    window.addEventListener('hashchange', handleHash);
-
-    fetch('assets/data/map.json')
-      .then(r => r.json())
-      .then(data => {
-        realms = data.realms || [];
-        provinces = data.provinces || [];
-        beasts = data.beasts || [];
-        byId = Object.fromEntries(realms.map(r => [r.id, r]));
-        provById = Object.fromEntries(provinces.map(p => [p.id, p]));
-        beastById = Object.fromEntries(beasts.map(b => [b.id, b]));
-
-        // Pins on map
-        realms.forEach(r => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'map-pin' + (r.home ? ' is-home' : '') + (r.tartarus ? ' is-tartarus' : '');
-          btn.dataset.id = r.id;
-          btn.style.left = r.x + '%';
-          btn.style.top = r.y + '%';
-          btn.title = r.name;
-          btn.innerHTML = `${r.home ? '🏛️' : r.tartarus ? '🔥' : r.monster ? '🐉' : '•'}<span class="map-pin-label">${esc(r.name)}</span>`;
-          btn.addEventListener('click', () => selectRealm(r.id, false));
-          stage.appendChild(btn);
-        });
-
-        // Provinces
-        provGrid.innerHTML = provinces.map(p => `
-          <div class="faction-card" style="border-top-color:${esc(p.color)}">
-            <h3>${esc(p.name)}</h3>
-            <div class="faction-meta">Home Province of ${esc(FAC_LABEL[p.faction])}</div>
-            <div class="chip-row">
-              ${p.nodes.map(nid => `<button class="adj-btn" type="button" data-prov-jump="${esc(nid)}">${esc(byId[nid]?.name || nid)}</button>`).join('')}
-            </div>
-          </div>
-        `).join('');
-        provGrid.addEventListener('click', (e) => {
-          const b = e.target.closest('[data-prov-jump]');
-          if (b) selectRealm(b.dataset.provJump, true);
-        });
-
-        // Beasts
-        beastsGrid.innerHTML = beasts.map(b => `
-          <article class="beast-card" id="beast-${esc(b.id)}">
-            <img class="beast-art" src="${esc(b.img)}" alt="${esc(b.name)} card" loading="lazy"
-                 data-lb-img="${esc(b.img)}" data-lb-cap="${esc(b.name)}: ${esc(b.helpDesc)}">
-            <div class="beast-body">
-              <h3>${esc(b.name)}</h3>
-              <div class="beast-sub">Lair: ${esc(byId[b.lairId]?.name || b.lairId)} · ${b.lives} lives</div>
-              <div class="beast-rule"><strong>When you slay it:</strong> +3 Glory and ${esc(b.prize)}.</div>
-              <div class="beast-rule">${esc(b.helpDesc)}</div>
-            </div>
-          </article>
-        `).join('');
-
-        renderTable();
-        selectRealm('olympus', false);
-        setTimeout(handleHash, 50);
-      });
   })();
   </script>
 </body>

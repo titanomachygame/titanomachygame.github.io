@@ -1,12 +1,12 @@
 {
-  "version": "3.5.1",
+  "version": "4.0.0",
   "factions": [
     {
       "id": "olympus",
       "name": "The Olympians",
-      "lead": "Wealth, Lightning & High Monuments",
+      "lead": "Wealth, Lightning & Golden Halls",
       "color": "#f5c542",
-      "power": "30 unique Olympian cards & 12 permanent Divine blessings. Excels at Aether economy, targeted strikes, Shields, and high Monuments.",
+      "power": "30 unique Olympian cards & 12 permanent Divine blessings. Excels at Aether, strikes from afar, Walls and free buildings.",
       "icon": "assets/img/gods/fac_olympus.webp"
     },
     {
@@ -14,7 +14,7 @@
       "name": "Titans of Othrys",
       "lead": "Raw Force, Siege & Acheron Mastery",
       "color": "#ef3b39",
-      "power": "30 unique Titan cards & 12 permanent Divine blessings. Excels at relentless attacks, Monument shattering, and reclaiming cards from Acheron.",
+      "power": "30 unique Titan cards & 12 permanent Divine blessings. Excels at great battles, fire and earthquakes, and cards that come back from Acheron.",
       "icon": "assets/img/gods/fac_titans.webp"
     },
     {
@@ -22,7 +22,7 @@
       "name": "The Primordials",
       "lead": "Sea Dominion, Traps & Disruption",
       "color": "#1fc9c4",
-      "power": "30 unique Primordial cards & 12 permanent Divine blessings. Excels at coastal power, defensive traps, Aether theft, and rival hexes.",
+      "power": "30 unique Primordial cards & 12 permanent Divine blessings. Excels at the sea, sleep and fog, stolen Aether, and cards that bend the rules of fate.",
       "icon": "assets/img/gods/fac_gaia.webp"
     },
     {
@@ -30,7 +30,7 @@
       "name": "Prometheus & Heroes",
       "lead": "Momentum, Monster Slaying & Guile",
       "color": "#b56bff",
-      "power": "30 unique Hero cards & 12 permanent Divine blessings. Excels at monster hunts, swift marches, fallen-troop recovery, and battle tricks.",
+      "power": "30 unique Hero cards & 12 permanent Divine blessings. Excels at monster hunts, tricks of war, long marches and a second Home.",
       "icon": "assets/img/gods/fac_prometheus.webp"
     }
   ],
@@ -64,7 +64,7 @@
       "title": "King of the Gods",
       "color": "#ffe28a",
       "power": "For the rest of the war: at the start of your turn, 1 enemy falls in every rival realm beside yours.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         5,
@@ -80,7 +80,7 @@
       "title": "Goddess of Wisdom",
       "color": "#f0d48a",
       "power": "For the rest of the war: your armies roll +1 when defending, and every realm you take in battle gets a Shield.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "builder",
       "stats": [
         3,
@@ -96,7 +96,7 @@
       "title": "God of the Sea",
       "color": "#6ad8c4",
       "power": "For the rest of the war: +1 to your dice on coastal and sea realms, and rivals pay 2 more Aether to attack them.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         4,
@@ -112,7 +112,7 @@
       "title": "God of Light",
       "color": "#ffd275",
       "power": "For the rest of the war: every card you play gives 2 Aether back (up to its cost).",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         2,
@@ -128,7 +128,7 @@
       "title": "Lord of the Underworld",
       "color": "#a985e6",
       "power": "For the rest of the war: whenever any troop falls in your battles, you gain 1 Aether.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "merchant",
       "stats": [
         3,
@@ -144,7 +144,7 @@
       "title": "God of War",
       "color": "#e05344",
       "power": "For the rest of the war: +1 to your dice when attacking, and every realm you take in battle gets 1 extra troop.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         5,
@@ -159,8 +159,8 @@
       "name": "Hera",
       "title": "Queen of Olympus",
       "color": "#d8b4fe",
-      "power": "For the rest of the war: each of your Monuments gives +1 extra Glory every round, and all together they can give 6 instead of 4.",
-      "divineCost": 8,
+      "power": "For the rest of the war: every card your rival plays gives you 1 Aether.",
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         3,
@@ -175,8 +175,8 @@
       "name": "Artemis",
       "title": "Goddess of the Hunt",
       "color": "#a5f3fc",
-      "power": "For the rest of the war: 1 extra march each turn against a monster; vs monsters, 1 life falls before dice and ties win.",
-      "divineCost": 8,
+      "power": "For the rest of the war: 1 extra march each turn against a monster, and equal dice win for you there.",
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         5,
@@ -191,8 +191,8 @@
       "name": "Hephaestus",
       "title": "God of the Forge",
       "color": "#fb923c",
-      "power": "For the rest of the war: your Monuments cost 3 less Aether and do not wait a round to rise again.",
-      "divineCost": 8,
+      "power": "For the rest of the war: your buildings cost 2 less Aether, and your Walls take 1 more hit.",
+      "divineCost": 10,
       "persona": "builder",
       "stats": [
         2,
@@ -208,7 +208,7 @@
       "title": "Goddess of Love",
       "color": "#f9a8d4",
       "power": "For the rest of the war: before every battle against a rival, 1 enemy troop defects to your army.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "merchant",
       "stats": [
         2,
@@ -224,7 +224,7 @@
       "title": "God of Wine",
       "color": "#c084fc",
       "power": "For the rest of the war: at the start of your turn, 1 troop leaves the largest rival army and joins your Home.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "merchant",
       "stats": [
         3,
@@ -240,7 +240,7 @@
       "title": "Goddess of the Harvest",
       "color": "#86efac",
       "power": "For the rest of the war: at the start of your turn, 1 troop joins your weakest realm and 1 extra joins your Home.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "builder",
       "stats": [
         3,
@@ -256,7 +256,7 @@
       "title": "King of the Titans",
       "color": "#e87344",
       "power": "For the rest of the war: your first march each turn is free, and you gain +1 Aether every round.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "builder",
       "stats": [
         4,
@@ -272,7 +272,7 @@
       "title": "Bearer of the Sky",
       "color": "#d98448",
       "power": "For the rest of the war: your Home rolls +2 in defense, and rivals pay 2 more Aether to attack any of your realms.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "builder",
       "stats": [
         5,
@@ -287,8 +287,8 @@
       "name": "Hyperion",
       "title": "Titan of Light",
       "color": "#f59e0b",
-      "power": "For the rest of the war: rivals pay 1 more Aether to march and 1 more Aether to build Monuments.",
-      "divineCost": 8,
+      "power": "For the rest of the war: rivals pay 1 more Aether to march and 1 more Aether to build.",
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         5,
@@ -304,7 +304,7 @@
       "title": "Mother of the Gods",
       "color": "#fb7185",
       "power": "For the rest of the war: 2 extra troops join your Home at the start of every turn.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "builder",
       "stats": [
         3,
@@ -319,8 +319,8 @@
       "name": "Helios",
       "title": "God of the Sun",
       "color": "#fcd34d",
-      "power": "For the rest of the war: every battle you win gives +2 extra Glory.",
-      "divineCost": 8,
+      "power": "For the rest of the war: your attacks have 3 more rolls.",
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         4,
@@ -336,7 +336,7 @@
       "title": "Goddess of Magic",
       "color": "#2dd4bf",
       "power": "For the rest of the war: rival cards cost 1 more Aether.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         4,
@@ -352,7 +352,7 @@
       "title": "Goddess of the Moon",
       "color": "#cbd5e1",
       "power": "For the rest of the war: rivals carry 1 fewer troop on every march.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         3,
@@ -367,8 +367,8 @@
       "name": "Iapetus",
       "title": "Father of Prometheus",
       "color": "#ef4444",
-      "power": "For the rest of the war: your hits deal 2 damage against realms with a Monument, and taking one gives +3 Glory.",
-      "divineCost": 8,
+      "power": "For the rest of the war: the buildings you conquer stay standing and become yours. An Oracle only if you have none.",
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         5,
@@ -384,7 +384,7 @@
       "title": "Goddess of Justice",
       "color": "#fde68a",
       "power": "For the rest of the war: rivals get no dice bonuses in any battle.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "builder",
       "stats": [
         2,
@@ -400,7 +400,7 @@
       "title": "Goddess of Memory",
       "color": "#93c5fd",
       "power": "For the rest of the war: at the start of your turn, pick 1 card from Acheron and take it back to your hand.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         3,
@@ -416,7 +416,7 @@
       "title": "Titan of Wisdom",
       "color": "#60a5fa",
       "power": "For the rest of the war: every card you discard gives you 2 Aether.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         3,
@@ -432,7 +432,7 @@
       "title": "Titan of Prophecy",
       "color": "#fef08a",
       "power": "For the rest of the war: your first card each turn costs 2 less Aether, and you draw 1 extra card every round.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "builder",
       "stats": [
         2,
@@ -447,8 +447,8 @@
       "name": "Okeanos",
       "title": "River of the World",
       "color": "#52b8c4",
-      "power": "For the rest of the war: your marches can jump between sea realms, and every sea realm you rule gives +1 Aether.",
-      "divineCost": 8,
+      "power": "For the rest of the war: your marches can jump between sea realms, and every sea realm you rule gives +1 Aether, up to 4.",
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         3,
@@ -463,8 +463,8 @@
       "name": "Gaia",
       "title": "Mother Earth",
       "color": "#6bc4a6",
-      "power": "For the rest of the war: at the start of your turn, 1 troop joins every realm where you have a Monument.",
-      "divineCost": 8,
+      "power": "For the rest of the war: at the start of your turn, 1 troop joins every realm where you have a building.",
+      "divineCost": 10,
       "persona": "builder",
       "stats": [
         3,
@@ -480,7 +480,7 @@
       "title": "Goddess of Night",
       "color": "#818cf8",
       "power": "For the rest of the war: rivals gain 2 fewer Aether at the start of their turn.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         3,
@@ -495,8 +495,8 @@
       "name": "Erebus",
       "title": "God of Darkness",
       "color": "#94a3b8",
-      "power": "For the rest of the war: the leading rival pays double Aether to march and recruit.",
-      "divineCost": 8,
+      "power": "For the rest of the war: the leading rival pays double Aether to march and build.",
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         3,
@@ -512,7 +512,7 @@
       "title": "Father Sky",
       "color": "#38bdf8",
       "power": "For the rest of the war: your marches cost 1 less Aether and carry 2 more troops.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         3,
@@ -528,7 +528,7 @@
       "title": "God of Death",
       "color": "#cbd5e1",
       "power": "For the rest of the war: in every battle you start, 1 enemy falls before the dice.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         5,
@@ -544,7 +544,7 @@
       "title": "Goddess of Revenge",
       "color": "#f87171",
       "power": "For the rest of the war: whenever you lose a troop in defense, 1 attacker falls with it.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         4,
@@ -560,7 +560,7 @@
       "title": "First of All Things",
       "color": "#c084fc",
       "power": "For the rest of the war: at the start of your turn, gain 2 Aether and draw 1 extra card.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         4,
@@ -576,7 +576,7 @@
       "title": "God of the Bright Air",
       "color": "#7dd3fc",
       "power": "For the rest of the war: at the start of your turn, gain 3 Aether.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "merchant",
       "stats": [
         2,
@@ -591,8 +591,8 @@
       "name": "Hemera",
       "title": "Goddess of the Day",
       "color": "#fde047",
-      "power": "For the rest of the war: in your attacks, no Shield, Monument or bonus helps the enemy.",
-      "divineCost": 8,
+      "power": "For the rest of the war: in your attacks, no Shield, Walls or bonus helps the enemy.",
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         4,
@@ -607,8 +607,8 @@
       "name": "Pontus",
       "title": "The Ancient Sea",
       "color": "#2dd4bf",
-      "power": "For the rest of the war: at the start of your turn, 1 troop joins every sea realm you rule.",
-      "divineCost": 8,
+      "power": "For the rest of the war: at the start of your turn, 1 troop joins each of your 3 weakest sea realms.",
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         3,
@@ -623,8 +623,8 @@
       "name": "Hypnos",
       "title": "God of Sleep",
       "color": "#c4b5fd",
-      "power": "For the rest of the war: battles against your armies last only 2 rolls instead of 3.",
-      "divineCost": 8,
+      "power": "For the rest of the war: battles against your armies end after 3 rolls.",
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         4,
@@ -639,8 +639,8 @@
       "name": "Prometheus",
       "title": "Bringer of Fire",
       "color": "#f5a14c",
-      "power": "For the rest of the war: your first Monument each round costs 2 less Aether, and recruiting a troop costs 1 Aether.",
-      "divineCost": 8,
+      "power": "For the rest of the war: your Barracks recruit for 1 Aether, and up to 4 troops a round.",
+      "divineCost": 10,
       "persona": "builder",
       "stats": [
         4,
@@ -655,8 +655,8 @@
       "name": "Heracles",
       "title": "Hero of the Twelve Labors",
       "color": "#f59e0b",
-      "power": "For the rest of the war: +1 to your dice against monsters, and every hit against a monster takes 2 lives.",
-      "divineCost": 8,
+      "power": "For the rest of the war: +1 to your dice against monsters, and they lose 1 life before every battle.",
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         5,
@@ -672,7 +672,7 @@
       "title": "Hero of Troy",
       "color": "#fbbf24",
       "power": "For the rest of the war: the first roll you lose in every battle you start costs no troop.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         5,
@@ -688,7 +688,7 @@
       "title": "King of Ithaca",
       "color": "#60a5fa",
       "power": "For the rest of the war: every new realm you enter gives you 2 Aether.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         4,
@@ -703,8 +703,8 @@
       "name": "Perseus",
       "title": "Slayer of Medusa",
       "color": "#93c5fd",
-      "power": "For the rest of the war: enemy Shields give no dice bonus against you, and slaying a monster gives +3 extra Glory.",
-      "divineCost": 8,
+      "power": "For the rest of the war: once each turn, a march of yours can fly over one realm.",
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         4,
@@ -720,7 +720,7 @@
       "title": "The First Woman",
       "color": "#fde047",
       "power": "For the rest of the war: at the start of your turn, gain 1 Aether, 1 troop at Home, and 1 extra card.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "merchant",
       "stats": [
         3,
@@ -736,7 +736,7 @@
       "title": "Singer of Thrace",
       "color": "#f472b6",
       "power": "For the rest of the war: after every battle you win, up to 2 of your fallen troops return to that realm.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         2,
@@ -751,8 +751,8 @@
       "name": "Theseus",
       "title": "Slayer of the Minotaur",
       "color": "#38bdf8",
-      "power": "For the rest of the war: every monster you slay leaves a level I Monument of yours in its realm.",
-      "divineCost": 8,
+      "power": "For the rest of the war: every monster you slay leaves Walls of yours in its realm.",
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         4,
@@ -768,7 +768,7 @@
       "title": "The Swift Huntress",
       "color": "#4ade80",
       "power": "For the rest of the war: once each turn, winning an attack gives you 1 extra free march this turn.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "warrior",
       "stats": [
         4,
@@ -784,7 +784,7 @@
       "title": "Captain of the Argo",
       "color": "#facc15",
       "power": "For the rest of the war: every battle you win gives you 3 Aether.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "builder",
       "stats": [
         4,
@@ -800,7 +800,7 @@
       "title": "Teacher of Heroes",
       "color": "#86efac",
       "power": "For the rest of the war: in every battle you start, you roll 3 dice and keep the best 2.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "seer",
       "stats": [
         3,
@@ -816,7 +816,7 @@
       "title": "God of Healing",
       "color": "#34d399",
       "power": "For the rest of the war: at the start of your turn, up to 2 of your fallen troops return Home.",
-      "divineCost": 8,
+      "divineCost": 10,
       "persona": "builder",
       "stats": [
         3,

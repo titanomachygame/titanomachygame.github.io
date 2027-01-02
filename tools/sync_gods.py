@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync the 4 factions and 48 gods (v3.5.1 permanent Divine blessings, titles, portraits) into wiki/assets/."""
+"""Sync the 4 factions and 48 gods (v4.0.0 permanent Divine blessings, titles, portraits) into wiki/assets/."""
 import json
 import shutil
 import subprocess
@@ -19,7 +19,7 @@ raw = load(
 )
 src_by_id = {p["id"]: p for p in raw["patrons"]}
 
-# Pull authoritative v3.5.1 48-god roster & permanent Divine blessings from aether/decks.js
+# Pull authoritative v4.0.0 48-god roster & permanent Divine blessings from aether/decks.js
 res = subprocess.run(
     [
         "node", "-e",
@@ -34,27 +34,27 @@ aether_gods = json.loads(res.stdout)
 FAC_V330 = {
     "olympus": {
         "name": "The Olympians",
-        "lead": "Wealth, Lightning & High Monuments",
+        "lead": "Wealth, Lightning & Golden Halls",
         "color": "#f5c542",
-        "power": "30 unique Olympian cards & 12 permanent Divine blessings. Excels at Aether economy, targeted strikes, Shields, and high Monuments.",
+        "power": "30 unique Olympian cards & 12 permanent Divine blessings. Excels at Aether, strikes from afar, Walls and free buildings.",
     },
     "titans": {
         "name": "Titans of Othrys",
         "lead": "Raw Force, Siege & Acheron Mastery",
         "color": "#ef3b39",
-        "power": "30 unique Titan cards & 12 permanent Divine blessings. Excels at relentless attacks, Monument shattering, and reclaiming cards from Acheron.",
+        "power": "30 unique Titan cards & 12 permanent Divine blessings. Excels at great battles, fire and earthquakes, and cards that come back from Acheron.",
     },
     "gaia": {
         "name": "The Primordials",
         "lead": "Sea Dominion, Traps & Disruption",
         "color": "#1fc9c4",
-        "power": "30 unique Primordial cards & 12 permanent Divine blessings. Excels at coastal power, defensive traps, Aether theft, and rival hexes.",
+        "power": "30 unique Primordial cards & 12 permanent Divine blessings. Excels at the sea, sleep and fog, stolen Aether, and cards that bend the rules of fate.",
     },
     "prometheus": {
         "name": "Prometheus & Heroes",
         "lead": "Momentum, Monster Slaying & Guile",
         "color": "#b56bff",
-        "power": "30 unique Hero cards & 12 permanent Divine blessings. Excels at monster hunts, swift marches, fallen-troop recovery, and battle tricks.",
+        "power": "30 unique Hero cards & 12 permanent Divine blessings. Excels at monster hunts, tricks of war, long marches and a second Home.",
     },
 }
 
@@ -96,12 +96,12 @@ for g in aether_gods:
         "title": p.get("title") or FALLBACK_TITLE.get(gid, g["name"]),
         "color": p.get("color") or FAC_V330[g["fac"]]["color"],
         "power": g["text"],
-        "divineCost": 8,
+        "divineCost": 10,
         "persona": p.get("persona") or "seer",
         "stats": p.get("stats") or [5, 5, 5],
         "img": img,
     })
 
 personas = [{"id": k, "name": v[0], "desc": v[1]} for k, v in raw["personas"].items()]
-write("gods.json", {"version": "3.5.1", "factions": factions, "personas": personas, "patrons": patrons})
-print(f"SYNCED GODS (v3.5.1): {len(factions)} factions, {len(patrons)} gods, imgs={sum(x.stat().st_size for x in OUT.glob('*.webp')) // 1024} KB")
+write("gods.json", {"version": "4.0.0", "factions": factions, "personas": personas, "patrons": patrons})
+print(f"SYNCED GODS (v4.0.0): {len(factions)} factions, {len(patrons)} gods, imgs={sum(x.stat().st_size for x in OUT.glob('*.webp')) // 1024} KB")

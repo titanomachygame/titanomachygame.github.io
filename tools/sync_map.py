@@ -1,81 +1,32 @@
 #!/usr/bin/env python3
-"""Sync the 17 realms, 4 provinces, monsters, Guardians, Duel maps (including The Flood), and v3.5.1 rules into wiki/assets/."""
+"""Sync the two war maps (v4.0.0, 15 realms each), their monsters and the rules into wiki/assets/. The old one (17 realms): archive/before_4.0.0/sync_map.py"""
 import json
-from gamedata import APP_DIR, WIKI_DIR, load, thumb, write
+import re
+from gamedata import APP_DIR, WIKI_DIR, thumb, write
 
-AETHER_DIR = APP_DIR / "aether"
+AETHER = APP_DIR / "aether"
+maps = json.loads((AETHER / "maps.json").read_text(encoding="utf-8"))
+chosen = json.loads((AETHER / "chosen.json").read_text(encoding="utf-8"))
+NAME = dict(re.findall(r"(\w+): '([^']+)'", re.search(r"const BEAST = \{(.*?)\};", (AETHER / "game.js").read_text(encoding="utf-8"), re.S).group(1)))
+LIVES = {"tiny": chosen["hTiny"], "big": chosen["hBig"], "gate": chosen["hGate"]}
+GLORY = {"tiny": chosen["tiny"], "big": chosen["big"], "gate": chosen["gate"]}
 OUT = WIKI_DIR / "assets" / "img" / "beasts"
-
-raw = load(
-    ["BATTLE", "FRACTURE_MAX", "ABYSS", "ABYSS_INFO", "WYRM_AE", "NODES", "PROVINCES", "GATE_GUARDS", "GUARDIANS_INIT",
-     "GUARDIAN_HOME", "SMALL_ART", "SMALL_BEASTS", "HOST_N", "BLESS", "payTxt", "blessTxt", "BEAST_INFO", "COASTAL_NODES", "GATE_HOMES", "DRAFT_POOL", "FACTIONS"],
-    """{ nodes: NODES, provinces: PROVINCES, guardians: GUARDIANS_INIT.filter((g) => !g.gate), gates: GATE_GUARDS, small: SMALL_BEASTS, guardianHome: GUARDIAN_HOME,
-      beastInfo: BEAST_INFO, coastal: COASTAL_NODES, homes: GATE_HOMES, free: DRAFT_POOL, factions: FACTIONS.map((f) => [f.id, f.name]),
-      rules: { monsterLives: BATTLE.mon, gateLives: BATTLE.gate, smallLives: BATTLE.small, winGlory: BATTLE.win, neutralTroops: HOST_N, abyssLives: ABYSS.hp,
-        abyssReward: ABYSS_INFO.reward, tartarusDuel: FRACTURE_MAX, tartarusWar: FRACTURE_MAX_4P } }""",
-)
-
-chosen = json.loads((AETHER_DIR / "chosen.json").read_text(encoding="utf-8"))
-aether_maps = json.loads((AETHER_DIR / "maps.json").read_text(encoding="utf-8"))
-
-lair = {g["nid"]: g["id"] for g in raw["guardians"]}
-gate = {g["nid"]: g for g in raw["gates"]}
-small = {g["nid"]: g for g in raw["small"]}
-home_prov = {n["province"]: n["home"] for n in raw["nodes"] if n.get("home")}
-
-realms = []
-for n in raw["nodes"]:
-    nid = n["id"]
-    traits = [t for t, on in (
-        ("Home", n.get("home")), ("Monster lair", nid in lair), ("Guardian", nid in gate), ("Tartarus", n.get("tartarus")),
-        ("Mountain Peak", n.get("peak")), ("Coastal", nid in raw["coastal"]), ("Oracle", n.get("oracle"))) if on]
-    realms.append({
-        "id": nid, "name": n["name"], "suit": n["suit"], "province": n["province"], "home": n.get("home"),
-        "tartarus": bool(n.get("tartarus")), "x": n["x"], "y": n["y"], "traits": traits,
-        "start": n.get("home"),  # since 3.5.0 a god starts with the Home alone
-        "adj": list(raw["homes"].values()) if n.get("tartarus") else n["adj"],
-        "monster": lair.get(nid), "guardian": gate[nid]["name"] if nid in gate else None,
-        "small": small[nid]["name"] if nid in small else None,
-    })
-
-beasts = []
-for g in raw["guardians"]:
-    info = raw["beastInfo"][g["id"]]
-    beasts.append({
-        "id": g["id"], "name": g["name"], "short": info["short"], "lairId": g["nid"], "homeFaction": raw["guardianHome"][g["nid"]],
-        "lives": int(chosen.get("hBig", 4)), "prize": f"+{int(chosen.get('big', 8))} Glory",
-        "help": info["line"], "helpDesc": f"Slaying this monster grants +{int(chosen.get('big', 8))} Glory and opens its realm.",
-        "img": thumb(f"tita_card_bound_{g['id']}.webp", OUT / f"bound_{g['id']}.webp", 420, 82),
-    })
-
-rules = {
-    "version": "3.5.1",
-    "goalDuel": int(chosen.get("goal", 100)),
-    "goalFour": 80,
-    "winGloryDuel": int(chosen.get("win", 8)),
-    "winGloryFour": 4,
-    "smallLives": 2,  # every small monster on the boards of 3.5.0 is "tiny"
-    "smallGlory": int(chosen.get("tiny", 2)),
-    "monsterLives": int(chosen.get("hBig", 4)),
-    "monsterGlory": int(chosen.get("big", 8)),
-    "gateLives": 7,
-    "gateGlory": 8,
-    "abyssLives": int(chosen.get("hAbyss", 10)),
-    "abyssGloryDuel": int(chosen.get("abyss", 25)),
-    "abyssGloryFour": 15,
-    "tartarusRound": int(chosen.get("tart", 6)),
-    "boards": {
-        "titanomachy_small": len(aether_maps["titanomachy_small"]["nodes"]),
-        "flood_small": len(aether_maps["flood_small"]["nodes"]),
-        "four": len(aether_maps["four"]["nodes"]),
-    },
-}
-
-write("map.json", {
-    "version": "3.5.1",
-    "provinces": [{**{k: p[k] for k in ("id", "name", "color", "nodes")}, "faction": home_prov.get(p["id"])} for p in raw["provinces"]],
-    "realms": realms, "beasts": beasts, "rules": rules,
-})
-for n in ("map", "map_a", "map_b", "map_flood"):
-    thumb(f"tita_{n}.webp", WIKI_DIR / "assets" / "img" / f"{n}.webp", 1280, 82)
-print(f"SYNCED MAP (v3.5.1): {len(realms)} realms, {len(raw['provinces'])} provinces, {len(beasts)} monsters, rules={rules}")
+BOARDS = [("titanomachy_small", "Titanomachy", "tita_map.webp", "map.webp", "abyss", "The Abyss Lord"), ("flood_small", "The Flood", "tita_map_flood.webp", "map_flood.webp", "cetus", "Cetus")]
+beasts, boards = {}, []
+for key, name, src, dst, lord, lord_name in BOARDS:
+    realms = []
+    for n in maps[key]["nodes"]:
+        home = next(iter(n.get("start") or {}), None)
+        tart = n["id"] == "tartarus"
+        mon = n.get("mon")
+        if mon:
+            b = beasts.setdefault(mon["id"], {"id": mon["id"], "name": NAME[mon["id"]], "img": thumb(f"tita_port_{mon['id']}.webp", OUT / f"port_{mon['id']}.webp", 420, 82), "lairs": []})
+            b["lairs"].append({"board": name, "realm": n["name"], "lives": LIVES[mon["kind"]], "glory": GLORY[mon["kind"]]})
+        realms.append({"id": n["id"], "name": n["name"], "x": n["x"], "y": n["y"], "sea": bool(n.get("sea")), "home": home, "tartarus": tart, "safe": bool(n.get("safe")),
+                       "adj": [m["id"] for m in maps[key]["nodes"] if m.get("start")] if tart else n["adj"],
+                       "monster": mon and {"id": mon["id"], "name": NAME[mon["id"]], "lives": LIVES[mon["kind"]], "glory": GLORY[mon["kind"]]}})
+    beasts[lord] = {"id": lord, "name": lord_name, "img": thumb(f"tita_port_{lord}.webp", OUT / f"port_{lord}.webp", 420, 82), "lairs": [{"board": name, "realm": next(r["name"] for r in realms if r["tartarus"]), "lives": chosen["hAbyss"], "glory": chosen["abyss"]}]}
+    boards.append({"id": key, "name": name, "img": thumb(src, WIKI_DIR / "assets" / "img" / dst, 1280, 82), "realms": realms, "roads": maps[key].get("curves", [])})
+rules = {k: chosen[k] for k in ("goal", "win", "raze", "start", "carry", "marches", "march", "rolls", "full", "b1", "b2", "b3", "tart", "hAbyss", "abyss", "recMax")}
+write("map.json", {"version": "4.0.0", "boards": boards, "beasts": sorted(beasts.values(), key=lambda b: (min(l["lives"] for l in b["lairs"]), b["name"])), "rules": rules})
+print("SYNCED MAP (v4.0.0):", [(b["name"], len(b["realms"])) for b in boards], len(beasts), "monsters", rules)

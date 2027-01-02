@@ -25,7 +25,7 @@
       items: [
         { label: 'Factions & 48 Gods', href: 'factions.html', icon: ICONS.gods, badge: '48' },
         { label: 'God Tier List', href: 'tier-list.html', icon: ICONS.tiers },
-        { label: 'Map & 17 Realms', href: 'map.html', icon: ICONS.map, badge: '17' },
+        { label: 'The Two War Maps', href: 'map.html', icon: ICONS.map, badge: '2' },
         { label: 'Sound of the Gods', href: 'soundtrack.html', icon: ICONS.music, badge: '48' },
       ],
     },
@@ -49,13 +49,13 @@
 
   const SEARCH_INDEX = [
     { title: 'Wiki Home', cat: 'Start', href: 'index.html', desc: 'What the game is, latest news, factions and screenshots.' },
-    { title: 'How to Play (v3.5.1)', cat: 'Guide', href: 'how-to-play.html', desc: 'Aether economy, 168 unique cards, 48 permanent Divine blessings, Monuments, 3D battle-intro dice, Four Gods mode and Tartarus / Maelstrom finale.' },
+    { title: 'How to Play (v4.0.0)', cat: 'Guide', href: 'how-to-play.html', desc: 'Goal, Aether, marches, Walls, Barracks and the Oracle, battles, 168 unique cards, Tartarus and the second way to win.' },
     { title: 'Factions & 48 Gods', cat: 'World', href: 'factions.html', desc: 'Every god with its permanent Divine blessing and play style.' },
     { title: 'God Tier List', cat: 'World', href: 'tier-list.html', desc: 'All 48 gods ranked from S+ to D.' },
-    { title: 'Map, 17 Realms & Monsters', cat: 'World', href: 'map.html', desc: 'Interactive 17-realm map, Titanomachy and The Flood Duel boards, Four Gods mode, Tartarus, The Maelstrom, Abyss Lord and Guardians.' },
+    { title: 'The Two War Maps & Monsters', cat: 'World', href: 'map.html', desc: 'Interactive maps of Titanomachy and The Flood, 15 realms each, with every road and every monster.' },
     { title: '168 Cards & Divine Blessings', cat: 'Cards', href: 'cards.html', desc: 'All 168 unique cards with costs from 1 to 10 Aether.' },
     { title: 'Sound of the Gods', cat: 'Audio', href: 'soundtrack.html', desc: 'When the 48 gods speak, and the war suites of Atlas Choir.' },
-    { title: 'News & Updates', cat: 'News', href: 'devlog.html', desc: 'Version 3.5.1 (Fight for Your Glory) and full patch notes.' },
+    { title: 'News & Updates', cat: 'News', href: 'devlog.html', desc: 'Version 4.0.0 (One God Against One) and full patch notes.' },
     { title: 'Support & FAQ', cat: 'Help', href: 'support.html', desc: 'Installing, offline play, Faster Online Duels, saved wars, feedback and bug reports.' },
     { title: 'Privacy Policy', cat: 'Legal', href: 'privacy.html', desc: 'No accounts, no ads, no tracking. How Online Duel rooms work.' },
   ];
@@ -218,7 +218,7 @@
           title: r.name,
           cat: 'Realm',
           href: `map.html#realm-${r.id}`,
-          desc: r.tartarus ? 'Opens late in the war. The Abyss Lord wakes there.' : ['Build a Monument here to earn every round.', ...r.traits].join(' · '),
+          desc: r.tartarus ? 'Opens late in the war. The Abyss Lord wakes there.' : (r.traits || []).join(' · ') || 'A realm of the map: its roads, its monster, its place.',
         }));
         (mdata.beasts || []).forEach(b => added.push({
           title: b.name,
