@@ -196,7 +196,7 @@
     extraLoaded = true;
     const added = [];
     const STYLE = { warrior: 'Warlord', builder: 'Architect', merchant: 'Treasurer', seer: 'Oracle' };
-    const FAC = { olympus: 'Olympians', titans: 'Titans', gaia: 'Primordials', prometheus: 'Prometheus' };
+    const FAC = { olympus: 'Olympians', titans: 'Titans', gaia: 'Primordials', prometheus: 'Heroes' };
     try {
       const [gResp, mResp, cResp] = await Promise.all([
         fetch('assets/data/gods.json').catch(() => null),
