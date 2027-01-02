@@ -214,17 +214,17 @@
       }
       if (mResp && mResp.ok) {
         const mdata = await mResp.json();
-        (mdata.realms || []).forEach(r => added.push({
+        (mdata.boards || []).forEach(m => m.realms.forEach(r => added.push({
           title: r.name,
-          cat: 'Realm',
-          href: `map.html#realm-${r.id}`,
-          desc: r.tartarus ? 'Opens late in the war. The Abyss Lord wakes there.' : (r.traits || []).join(' · ') || 'A realm of the map: its roads, its monster, its place.',
-        }));
+          cat: `Realm · ${m.name}`,
+          href: m.id === 'flood_small' ? 'map.html#the-flood' : `map.html#realm-${r.id}`,
+          desc: r.tartarus ? 'Opens late in the war. The last boss waits there.' : 'Roads to ' + r.adj.map(i => (m.realms.find(x => x.id === i) || {}).name).filter(Boolean).join(', ') + '.',
+        })));
         (mdata.beasts || []).forEach(b => added.push({
           title: b.name,
-          cat: `Monster · ${b.lives} lives`,
+          cat: `Monster · ${Math.max(...b.lairs.map(l => l.lives))} lives`,
           href: `map.html#beast-${b.id}`,
-          desc: b.helpDesc,
+          desc: b.lairs.map(l => `${l.realm} (${l.board})`).join(' · '),
         }));
       }
       if (cResp && cResp.ok) {
